@@ -1,0 +1,5 @@
+##fileformat=VCFv4.1
+##fileDate=2024-01-07
+##source=synthetic test fixture (not real ClinVar data)
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+11	101	1001	A	G	.	.	CLNDN=Disease_A;CLNREVSTAT=criteria_provided,_single_submitter;CLNSIG=Uncertain_significance;GENEINFO=GENEA:1

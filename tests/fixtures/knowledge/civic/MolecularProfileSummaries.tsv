@@ -1,0 +1,5 @@
+name	molecular_profile_id	variant_ids
+GENEA M1V	1	1
+GENEA G5R	2	2
+GENEA M1V AND GENEA G5R	3	1,2
+GENEB X9Y	4	3

@@ -1,0 +1,57 @@
+{
+  "note": "Produced by the committed fit code (src/veritum/tools/msi.py: fit, predict, confusion, as run by `veritum context fit-msi`) applied to the saved feature tables.",
+  "tcga_published_samples": 1134,
+  "tcga_without_pass_calls": 326,
+  "tcga_validation": {
+    "all": {
+      "n": 808,
+      "positives": 187,
+      "tp": 164,
+      "fn": 23,
+      "tn": 593,
+      "fp": 28,
+      "sensitivity": 0.8770053475935828,
+      "specificity": 0.9549114331723028
+    },
+    "COAD": {
+      "n": 38,
+      "positives": 10,
+      "tp": 10,
+      "fn": 0,
+      "tn": 23,
+      "fp": 5,
+      "sensitivity": 1.0,
+      "specificity": 0.8214285714285714
+    },
+    "ESCA": {
+      "n": 80,
+      "positives": 2,
+      "tp": 2,
+      "fn": 0,
+      "tn": 78,
+      "fp": 0,
+      "sensitivity": 1.0,
+      "specificity": 1.0
+    },
+    "STAD": {
+      "n": 414,
+      "positives": 82,
+      "tp": 80,
+      "fn": 2,
+      "tn": 331,
+      "fp": 1,
+      "sensitivity": 0.975609756097561,
+      "specificity": 0.9969879518072289
+    },
+    "UCEC": {
+      "n": 276,
+      "positives": 93,
+      "tp": 72,
+      "fn": 21,
+      "tn": 161,
+      "fp": 22,
+      "sensitivity": 0.7741935483870968,
+      "specificity": 0.8797814207650273
+    }
+  }
+}

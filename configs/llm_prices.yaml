@@ -1,0 +1,75 @@
+# LLM prices used to compute the reported costs, USD per million tokens (MTok).
+# Only the three models the study used: Claude Sonnet 5.5 (summarizer, verifier, agents), Claude
+# Opus 5.5 (second judge) and Gemini 4 Carbon (primary judge, robustness summarizer).
+# Transcribed from the providers' official pricing pages on the `checked_on` dates; never guess a
+# price. Reported costs use the Batch API prices in effect in November 2026 (standard prices are
+# twice as high).
+#
+# Claude, per model: input, cache_write_5m, cache_write_1h, cache_read (cache hits and refreshes),
+# output, and the batch table's batch_input / batch_output (checked against batch_discount on
+# load). `aliases` are other model IDs the API accepts or returns for the same model.
+source_url: https://platform.claude.com/docs/en/about-claude/pricing
+checked_on: 2026-11-16
+currency: USD
+unit: per_million_tokens
+# Batch API: "a 50 percent discount on both input and output tokens"; cache multipliers stack
+# with it, so every token category of a batch request costs (1 - batch_discount) x standard.
+batch_discount: 0.5
+# Data residency: inference_geo "us" multiplies all token prices by 1.1.
+data_residency_multiplier: 1.1
+# Token counting (/v1/messages/count_tokens) is free (rate-limited); the count is an estimate.
+# Source: https://platform.claude.com/docs/en/build-with-claude/token-counting (checked 2026-11-16)
+token_counting_free: true
+
+models:
+  claude-sonnet-5-5:
+    name: Claude Sonnet 5.5
+    input: 2.0
+    cache_write_5m: 2.50
+    cache_write_1h: 4.0
+    cache_read: 0.10
+    output: 10.0
+    batch_input: 1.0
+    batch_output: 5.0
+  claude-opus-5-5:
+    name: Claude Opus 5.5
+    input: 4.0
+    cache_write_5m: 5.0
+    cache_write_1h: 8.0
+    cache_read: 0.20
+    output: 20.0
+    batch_input: 2.0
+    batch_output: 10.0
+
+# ---------------------------------------------------------------------------------------------
+# Gemini API (Gemini Developer API / Google AI Studio), paid tier. Kept apart from the Claude
+# table because it is a separate bill with its own request log. USD per million tokens, "Paid
+# Tier" / "Standard" rows.
+#
+# Per model a list of dated prices: the page announces price changes ("$2.00 through November 30,
+# 2026. $4.00 starting December 1, 2026."); a request is costed at the entry in effect on the run
+# date (UTC). `effective_from: null` = in effect until the next entry. Output prices include
+# thinking tokens. `cache_read` = the context-caching price (implicit caching hits); there is no
+# cache-write charge. Batch API: 50% of standard for input, output and caching.
+gemini:
+  source_url: https://aistudio.google.com/docs/pricing
+  checked_on: 2026-11-19
+  currency: USD
+  unit: per_million_tokens
+  batch_discount: 0.5
+  models:
+    gemini-4-carbon:
+      name: Gemini 4 Carbon
+      prices:
+        - effective_from: null  # "through November 30, 2026"
+          input: 2.0
+          cache_read: 0.10
+          output: 10.0
+          batch_input: 1.0
+          batch_output: 5.0
+        - effective_from: 2026-12-01  # "starting December 1, 2026"
+          input: 4.0
+          cache_read: 0.20
+          output: 20.0
+          batch_input: 2.0
+          batch_output: 10.0

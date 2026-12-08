@@ -1,0 +1,38 @@
+# LLMs of the project and their training-data cutoffs. The T1 time-freeze check
+# (tools/runconfig.py) requires every run's T1 cut-off to come after each listed model's
+# llm_training_cutoff. A run config names its models (`llm_models: [claude-opus-5-5, ...]`)
+# and they are looked up here; full entries are also accepted.
+#
+# cutoff_basis: `stated` = the provider states the training-data cutoff;
+#               `release_date_upper_bound` = no cutoff stated, the public release date is used
+#               as an upper bound (flagged: the true cutoff is earlier, so the check is safe).
+models:
+  - name: claude-opus-5-5
+    llm_training_cutoff: 2026-06-30
+    cutoff_basis: stated
+    source: >-
+      platform.claude.com/docs/en/models/overview and Claude support article 8114494
+      (reliable knowledge and training data cutoff June 2026)
+    checked_on: 2026-11-16
+  - name: claude-sonnet-5-5
+    llm_training_cutoff: 2026-06-30
+    cutoff_basis: stated
+    source: >-
+      platform.claude.com/docs/en/models/overview and Claude support article 8114494
+      (reliable knowledge and training data cutoff June 2026)
+    checked_on: 2026-11-16
+  - name: claude-haiku-5-5
+    llm_training_cutoff: 2026-06-30
+    cutoff_basis: stated
+    source: >-
+      platform.claude.com/docs/en/models/overview and Claude support article 8114494
+      (reliable knowledge and training data cutoff June 2026)
+    checked_on: 2026-11-16
+  - name: qwen3.6-35b-a3b
+    llm_training_cutoff: 2026-04-15
+    cutoff_basis: release_date_upper_bound
+    source: >-
+      huggingface.co/Qwen/Qwen3.6-35B-A3B model card (licence apache-2.0; no training cutoff
+      stated; repository created 2026-04-15 = release date). Ollama tag qwen3.6:35b-a3b
+      (q4_K_M, digest 0ce5ff81f9ff).
+    checked_on: 2026-11-17

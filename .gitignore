@@ -1,0 +1,27 @@
+# data, caches, runs: never committed
+/data/
+/cache/
+/runs/
+*.sqlite
+*.parquet
+# secrets
+.env
+.env.*
+# python
+__pycache__/
+*.pyc
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+/dist/
+# misc
+.DS_Store
+notebooks/**/*.ipynb_checkpoints
+
+# local rebuild checks and figure outputs
+rebuild-check/
+figures/output/
+figures/node_modules/
+figures/data/*.png
+/out/

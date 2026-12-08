@@ -1,0 +1,18 @@
+# Never in the image: data, caches, run outputs, keys, local tooling.
+data/
+cache/
+runs/
+dist/
+.env
+.env.*
+.git/
+.venv/
+.claude/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+**/__pycache__/
+notebooks/
+rebuild-check/
+figures/node_modules/
+figures/output/

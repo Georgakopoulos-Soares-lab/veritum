@@ -1,0 +1,89 @@
+# Drug name normalization (veritum.tools.drugs; brief S3). The one place where therapy names from
+# CIViC and from FDA labels are made comparable, so the same drug matches across sources.
+#
+# normalize(name):
+#   1. lower case, collapse spaces, drop a trailing parenthesis ("(human recombinant)");
+#   2. drop an FDA naming prefix (`prefixes`: "ado-", "fam-") and a biosimilar or biologic
+#      suffix of four lower-case letters after a hyphen ("-anns", "-nxki", "-vmjw");
+#   3. drop trailing salt and form words (`salt_words`: "imatinib mesylate" -> "imatinib");
+#   4. apply `aliases` (exact, after steps 1-3).
+# Combinations (CIViC interaction type Combination or Sequential, an FDA indication "in
+# combination with ...", a fixed-dose combination label) are one entry: names sorted and joined
+# by " + ". Substitutes are separate entries.
+prefixes: [ado-, fam-]
+salt_words:
+  - acetate
+  - anhydrous
+  - besylate
+  - bismesylate
+  - calcium
+  - camsylate
+  - citrate
+  - dihydrochloride
+  - dimaleate
+  - dimesylate
+  - disodium
+  - ditosylate
+  - fumarate
+  - hemipentahydrate
+  - heptahydrate
+  - hydrate
+  - hydrobromide
+  - hydrochloride
+  - malate
+  - maleate
+  - mesylate
+  - monohydrate
+  - monohydrochloride
+  - phosphate
+  - potassium
+  - sodium
+  - succinate
+  - sulfate
+  - tartrate
+  - tosylate
+# Exact replacements after the rules above (synonyms, brand names that some label records carry
+# instead of a generic name, CIViC spellings).
+aliases:
+  ado-trastuzumab emtansine: trastuzumab emtansine
+  t-dm1: trastuzumab emtansine
+  t-dxd: trastuzumab deruxtecan
+  paclitaxel protein-bound: nab-paclitaxel
+  nab paclitaxel: nab-paclitaxel
+  tremelimumab-actl: tremelimumab
+  osimertinib mesylate: osimertinib
+  rydapt: midostaurin
+  tibsovo: ivosidenib
+  tafinlar: dabrafenib
+  mekinist: trametinib
+  gleevec: imatinib
+  lynparza: olaparib
+  rubraca: rucaparib
+  zejula: niraparib
+  talzenna: talazoparib
+  tarceva: erlotinib
+  tykerb: lapatinib
+  ibrance: palbociclib
+  kisqali: ribociclib
+  itovebi: inavolisib
+  exkivity: mobocertinib
+  vizimpro: dacomitinib
+  alunbrig: brigatinib
+  gavreto: pralsetinib
+  truseltiq: infigratinib
+  iclusig: ponatinib
+  sprycel: dasatinib
+  welireg: belzutifan
+  pluvicto: lutetium lu 177 vipivotide tetraxetan
+  arimidex: anastrozole
+  aromasin: exemestane
+  nolvadex: tamoxifen
+  soltamox: tamoxifen
+  xeloda: capecitabine
+  vesanoid: tretinoin
+  trisenox: arsenic trioxide
+  rituxan: rituximab
+  imatinib oral: imatinib
+# Parts of a fixed-dose product that are not therapies (dropped from a label's drug list:
+# "nivolumab and hyaluronidase-nvhy" -> nivolumab).
+excipients: [hyaluronidase, berahyaluronidase alfa]

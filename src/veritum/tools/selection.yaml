@@ -1,0 +1,39 @@
+# Tumor context, background and selection-level settings.
+# Thresholds live here, not in code. Impact is never changed by any of this.
+
+# What counts as a "high-impact" possible SNV (the background) and hit (observed).
+# Missense SNVs scored by AlphaMissense use its pathogenicity; every other SNV uses the
+# AlphaGenome AVI percentile (genome-wide). 0.564 is AlphaMissense's own likely-pathogenic cut-off.
+impact:
+  alphamissense_min: 0.564
+  avi_percentile_min: 0.99
+
+background:
+  # Context-aware model (b) needs at least this many SNVs in the territory for a spectrum.
+  min_snvs_spectrum: 50
+  # Below this many SNVs neither model runs (selection level `insufficient` unless a
+  # hotspot / curated assertion / IntOGen criterion applies).
+  min_snvs_rate: 5
+  # Added to each of the 96 channel counts before the spectrum is normalized.
+  spectrum_pseudocount: 0.5
+
+# selection.level mapping (decision 4, 2026-11-16).
+levels:
+  strong_p: 0.001     # with an IntOGen driver for this cancer type
+  moderate_p: 0.01
+  weak_p: 0.05
+
+# Mutation-based MSI call (decision 1): MSI-H if TMB >= tmb_min and the share of indels that
+# are 1-bp indels at a homopolymer of >= homopolymer_min reference bases is >= hp_fraction_min.
+# Fitted on MSK-CHORD (msi_type Instable vs Stable) by `veritum context fit-msi`, choosing the
+# thresholds with the largest Youden J, before any test-slice run. MSK-CHORD data are not
+# shipped: to refit, download msk_chord_2024 from cBioPortal (CC BY-NC-ND 4.0).
+msi:
+  homopolymer_min: 5
+  tmb_min: 11.0
+  hp_fraction_min: 0.30
+  # Fitted 2026-11-16 (`veritum context fit-msi`): MSK-CHORD 21,795 samples with msi_type
+  # Instable (699) or Stable; sensitivity 0.960, specificity 0.987 (Youden J 0.947).
+  # Validated on the 808 TCGA samples with a published call and PASS MC3 calls: sensitivity
+  # 0.877, specificity 0.955 (per-cancer-type numbers in data/processed/context/msi_fit.json).
+  fitted_on: msk_chord_2024 msi_type (Instable vs Stable)

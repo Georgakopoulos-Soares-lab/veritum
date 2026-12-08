@@ -1,0 +1,5 @@
+# Where VERITUM reads its data: its own folder data/ (gitignored; filled by
+# `veritum data setup`, docs/data.md). Relative to the repo root; override with the environment variable
+# VERITUM_DATA_DIR. The folder must be named `data` (manifest check). VERITUM never writes
+# outside this repo (veritum/guard.py), so an override outside the repo is read only.
+data_dir: data

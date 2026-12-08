@@ -1,0 +1,14 @@
+group,arm,value,low,high
+Evidence records (Jaccard),1,95.09,93.07,96.87
+Evidence records (Jaccard),2,65.93,63.74999999999999,68.24
+Evidence records (Jaccard),3,100.0,100.0,100.0
+Evidence records (Jaccard),4,100.0,100.0,100.0
+Evidence records (Jaccard),5,100.0,100.0,100.0
+Cited records (Jaccard),1,88.36,85.6,91.13
+Cited records (Jaccard),2,64.79,62.660000000000004,67.04
+Cited records (Jaccard),3,91.95,90.95,92.95
+Cited records (Jaccard),5,91.81,90.79,92.83
+Cited in all 3 runs,1,72.67,66.34,78.81
+Cited in all 3 runs,2,50.660000000000004,48.25,53.25
+Cited in all 3 runs,3,82.45,80.01,84.89
+Cited in all 3 runs,5,82.32000000000001,79.80000000000001,84.74000000000001

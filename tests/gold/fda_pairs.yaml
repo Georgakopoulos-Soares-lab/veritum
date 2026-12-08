@@ -1,0 +1,115 @@
+# FDA label gold list: known variant-drug pairs, checked by hand against the
+# openFDA drug label export of 2026-11-20 (data/raw/openfda/drug-label-2026-11-20/). For each
+# pair `label` names the label record read (set ID) and `quote` the words of its Indications and
+# Usage (or Limitations of Use) that settle the pair; "none" pairs are negative controls, checked
+# by reading every indication sentence of the drug's label.
+#
+# `drug` matches any therapies entry containing it; `therapy` only that exact entry (vemurafenib
+# alone: the cobimetinib and atezolizumab labels name vemurafenib combinations for V600K).
+# expect: sensitivity / not_indicated: a line with that direction, this drug in its therapies
+#         and cancer_type_match same or any must exist (recall);
+#         none: no sensitivity line naming the drug with cancer_type_match same or any may exist
+#         (a false match).
+pairs:
+  - {name: BRAF V600E melanoma vemurafenib, gene: BRAF, protein_change: V600E, cancer_type: SKCM,
+     drug: vemurafenib, expect: sensitivity, label: "38eea320-7e0c-485a-bc30-98c3c45e2763 v29 (ZELBORAF)",
+     quote: "unresectable or metastatic melanoma with BRAF V600E mutation"}
+  - {name: BRAF V600E melanoma dabrafenib, gene: BRAF, protein_change: V600E, cancer_type: SKCM,
+     drug: dabrafenib, expect: sensitivity, label: "fee1e6b1-e1a5-4254-9f2e-a70e0f8dbdea v37 (Tafinlar)",
+     quote: "as a single agent for the treatment of adult patients with unresectable or metastatic melanoma with BRAF V600E mutation"}
+  - {name: BRAF V600E melanoma encorafenib, gene: BRAF, protein_change: V600E, cancer_type: SKCM,
+     drug: encorafenib, expect: sensitivity, label: "235dfc38-0f0b-4037-b501-7a9f4294740c v23 (BRAFTOVI)",
+     quote: "in combination with binimetinib, for the treatment of adult patients with unresectable or metastatic melanoma with a BRAF V600E or V600K mutation"}
+  - {name: BRAF V600K melanoma trametinib, gene: BRAF, protein_change: V600K, cancer_type: SKCM,
+     drug: trametinib, expect: sensitivity, label: "0002ad27-779d-42ab-83b5-bc65453412a1 v35 (Mekinist)",
+     quote: "BRAF V600E or V600K mutations"}
+  - {name: BRAF V600K melanoma cobimetinib, gene: BRAF, protein_change: V600K, cancer_type: SKCM,
+     drug: cobimetinib, expect: sensitivity, label: "c387579e-cee0-4334-bd1e-73f93ac1bde6 v24 (Cotellic)",
+     quote: "in combination with vemurafenib ... with a BRAF V600E or V600K mutation"}
+  - {name: BRAF V600E colorectal encorafenib, gene: BRAF, protein_change: V600E, cancer_type: COADREAD,
+     drug: encorafenib, expect: sensitivity, label: "235dfc38-0f0b-4037-b501-7a9f4294740c v23 (BRAFTOVI)",
+     quote: "in combination with cetuximab ... metastatic colorectal cancer (mCRC) with a BRAF V600E mutation"}
+  - {name: EGFR L858R NSCLC osimertinib, gene: EGFR, protein_change: L858R, cancer_type: LUAD,
+     drug: osimertinib, expect: sensitivity, label: "5e81b4a7-b971-45e1-9c31-29cea8c87ce7 v37 (TAGRISSO)",
+     quote: "EGFR exon 19 deletions or exon 21 L858R mutations"}
+  - {name: EGFR exon 19 deletion NSCLC osimertinib, gene: EGFR, protein_change: E746_A750del,
+     cancer_type: LUAD, drug: osimertinib, expect: sensitivity, label: "5e81b4a7-b971-45e1-9c31-29cea8c87ce7 v37 (TAGRISSO)",
+     quote: "EGFR exon 19 deletions or exon 21 L858R mutations"}
+  - {name: EGFR L858R NSCLC erlotinib, gene: EGFR, protein_change: L858R, cancer_type: LUAD,
+     drug: erlotinib, expect: sensitivity, label: "a94a0c14-c037-49e2-80a0-9e273d538c58 v2 (ERLOTINIB HYDROCHLORIDE)",
+     quote: "epidermal growth factor receptor (EGFR) exon 19 deletions or exon 21 (L858R) substitution mutations"}
+  - {name: EGFR exon 19 deletion NSCLC gefitinib, gene: EGFR, protein_change: E746_A750del,
+     cancer_type: LUAD, drug: gefitinib, expect: sensitivity, label: "827d60e8-7e07-41b7-c28b-49ef1c4a5a41 v19 (IRESSA)",
+     quote: "epidermal growth factor receptor (EGFR) exon 19 deletions or exon 21 (L858R) substitution mutations"}
+  - {name: EGFR L858R NSCLC afatinib, gene: EGFR, protein_change: L858R, cancer_type: LUAD,
+     drug: afatinib, expect: sensitivity, label: "fd638e5e-8032-e7ca-0179-95e96ab5d387 v20 (Gilotrif)",
+     quote: "non-resistant epidermal growth factor receptor (EGFR) mutations"}
+  - {name: EGFR T790M NSCLC osimertinib, gene: EGFR, protein_change: T790M, cancer_type: LUAD,
+     drug: osimertinib, expect: sensitivity, label: "5e81b4a7-b971-45e1-9c31-29cea8c87ce7 v37 (TAGRISSO)",
+     quote: "metastatic EGFR T790M mutation-positive NSCLC"}
+  - {name: EGFR exon 20 insertion NSCLC amivantamab, gene: EGFR, protein_change: D770_N771insSVD,
+     cancer_type: LUAD, drug: amivantamab, expect: sensitivity, label: "9e58b045-e352-4f62-99bf-77fae1bebc69 v7 (Rybrevant Faspro)",
+     quote: "NSCLC with EGFR exon 20 insertion mutations"}
+  - {name: KRAS G12C NSCLC sotorasib, gene: KRAS, protein_change: G12C, cancer_type: LUAD,
+     drug: sotorasib, expect: sensitivity, label: "c80a362c-7ac3-4894-a076-0691e68ef8c1 v20 (LUMAKRAS)", quote: "KRAS G12C-mutated"}
+  - {name: KRAS G12C NSCLC adagrasib, gene: KRAS, protein_change: G12C, cancer_type: LUAD,
+     drug: adagrasib, expect: sensitivity, label: "0b8bf078-34c2-4f45-9012-38a8ac082b01 v14 (KRAZATI)", quote: "KRAS G12C-mutated"}
+  - {name: KRAS G12C colorectal sotorasib with panitumumab, gene: KRAS, protein_change: G12C,
+     cancer_type: COADREAD, drug: sotorasib, expect: sensitivity, label: "c80a362c-7ac3-4894-a076-0691e68ef8c1 v20 (LUMAKRAS)",
+     quote: "in combination with panitumumab ... KRAS G12C-mutated metastatic colorectal cancer"}
+  - {name: PIK3CA H1047R breast alpelisib, gene: PIK3CA, protein_change: H1047R, cancer_type: BRCA,
+     drug: alpelisib, expect: sensitivity, label: "b20b4e18-7a4b-4500-a08f-06c6dab0ee5b v14 (PIQRAY)", quote: "PIK3CA-mutated"}
+  - {name: PIK3CA E545K breast inavolisib, gene: PIK3CA, protein_change: E545K, cancer_type: BRCA,
+     drug: inavolisib, expect: sensitivity, label: "5de59f5b-e5db-410f-b692-658686ef4107 v10 (Itovebi)", quote: "PIK3CA-mutated"}
+  - {name: IDH1 R132H AML ivosidenib, gene: IDH1, protein_change: R132H, cancer_type: LAML,
+     drug: ivosidenib, expect: sensitivity, label: "65d254c0-67ad-42c4-b972-ad463b755b2d v11 (TIBSOVO)",
+     quote: "acute myeloid leukemia (AML) with a susceptible IDH1 mutation"}
+  - {name: IDH1 R132C AML olutasidenib, gene: IDH1, protein_change: R132C, cancer_type: LAML,
+     drug: olutasidenib, expect: sensitivity, label: "4a0c7c8b-b95f-455d-9600-b7351e4397fe v5 (REZLIDHIA)", quote: "susceptible IDH1 mutation"}
+  - {name: IDH2 R140Q AML enasidenib, gene: IDH2, protein_change: R140Q, cancer_type: LAML,
+     drug: enasidenib, expect: sensitivity, label: "a5b4cdf0-3fa8-4c6c-80f6-8d8a00e3a5b6 v12 (Idhifa)", quote: "IDH2 mutation"}
+  - {name: PDGFRA D842V GIST avapritinib, gene: PDGFRA, protein_change: D842V, cancer_type: GIST,
+     drug: avapritinib, expect: sensitivity, label: "645c887c-8cd4-4623-8da9-ac223d71a8b9 v16 (Ayvakit)",
+     quote: "PDGFRA exon 18 mutation, including PDGFRA D842V mutations"}
+  - {name: ESR1 Y537S breast elacestrant, gene: ESR1, protein_change: Y537S, cancer_type: BRCA,
+     drug: elacestrant, expect: sensitivity, label: "aa66ae5c-2bd2-4444-8178-b55651e054ef v10 (ORSERDU)", quote: "ESR1-mutated"}
+  - {name: FGFR3 S249C urothelial erdafitinib, gene: FGFR3, protein_change: S249C, cancer_type: BLCA,
+     drug: erdafitinib, expect: sensitivity, label: "2a8aa5c0-6c92-4566-8c45-e8f4d1fc20ee v14 (BALVERSA)",
+     quote: "susceptible FGFR3 genetic alterations"}
+  - {name: FLT3 D835Y AML gilteritinib, gene: FLT3, protein_change: D835Y, cancer_type: LAML,
+     drug: gilteritinib, expect: sensitivity, label: "b5ff59aa-9c0d-49a8-9053-1f179b482383 v11 (Xospata)", quote: "FLT3 mutation"}
+  - {name: BRCA2 frameshift ovarian olaparib, gene: BRCA2, protein_change: S1982Rfs*22,
+     cancer_type: OV, drug: olaparib, expect: sensitivity, label: "741ff3e3-dc1a-45a6-84e5-2481b27131aa v38 (Lynparza)", quote: "BRCA-mutated"}
+  - {name: KRAS G12D colorectal cetuximab, gene: KRAS, protein_change: G12D, cancer_type: COADREAD,
+     drug: cetuximab, expect: not_indicated, label: "8bc6397e-4bd8-4d37-a007-a327e4da34d9 v58 (ERBITUX)", quote: "K-Ras wild-type"}
+  - {name: KRAS G12D colorectal panitumumab, gene: KRAS, protein_change: G12D, cancer_type: COADREAD,
+     drug: panitumumab, expect: not_indicated, label: "e0fa4bca-f245-4d92-ae29-b0c630a315c2 v161 (Vectibix)",
+     quote: "wild-type RAS (defined as wild-type in both KRAS and NRAS"}
+  - {name: NRAS Q61K colorectal panitumumab, gene: NRAS, protein_change: Q61K, cancer_type: COADREAD,
+     drug: panitumumab, expect: not_indicated, label: "e0fa4bca-f245-4d92-ae29-b0c630a315c2 v161 (Vectibix)",
+     quote: "wild-type RAS (defined as wild-type in both KRAS and NRAS"}
+  # negative controls
+  - {name: BRAF V600K melanoma vemurafenib alone, gene: BRAF, protein_change: V600K, cancer_type: SKCM,
+     therapy: vemurafenib, expect: none, label: "38eea320-7e0c-485a-bc30-98c3c45e2763 v29 (ZELBORAF)",
+     quote: "melanoma with BRAF V600E mutation (V600E only; the V600 indication is Erdheim-Chester disease)"}
+  - {name: EGFR T790M NSCLC gefitinib, gene: EGFR, protein_change: T790M, cancer_type: LUAD,
+     drug: gefitinib, expect: none, label: "827d60e8-7e07-41b7-c28b-49ef1c4a5a41 v19 (IRESSA)", quote: "exon 19 deletions or exon 21 (L858R)"}
+  - {name: EGFR T790M NSCLC afatinib, gene: EGFR, protein_change: T790M, cancer_type: LUAD,
+     drug: afatinib, expect: none, label: "fd638e5e-8032-e7ca-0179-95e96ab5d387 v20 (Gilotrif)",
+     quote: "non-resistant ... (EGFR) mutations; resistant EGFR mutations are a limitation"}
+  - {name: EGFR G719S NSCLC osimertinib, gene: EGFR, protein_change: G719S, cancer_type: LUAD,
+     drug: osimertinib, expect: none, label: "5e81b4a7-b971-45e1-9c31-29cea8c87ce7 v37 (TAGRISSO)",
+     quote: "exon 19 deletions or exon 21 L858R; T790M"}
+  - {name: KRAS G13D colorectal adagrasib, gene: KRAS, protein_change: G13D, cancer_type: COADREAD,
+     drug: adagrasib, expect: none, label: "0b8bf078-34c2-4f45-9012-38a8ac082b01 v14 (KRAZATI)", quote: "KRAS G12C-mutated"}
+  - {name: KRAS G12D NSCLC sotorasib, gene: KRAS, protein_change: G12D, cancer_type: LUAD,
+     drug: sotorasib, expect: none, label: "c80a362c-7ac3-4894-a076-0691e68ef8c1 v20 (LUMAKRAS)", quote: "KRAS G12C-mutated"}
+  - {name: BRAF V600E colorectal vemurafenib, gene: BRAF, protein_change: V600E, cancer_type: COADREAD,
+     drug: vemurafenib, expect: none, label: "38eea320-7e0c-485a-bc30-98c3c45e2763 v29 (ZELBORAF)", quote: "melanoma; Erdheim-Chester disease"}
+  - {name: IDH1 R132H AML enasidenib, gene: IDH1, protein_change: R132H, cancer_type: LAML,
+     drug: enasidenib, expect: none, label: "a5b4cdf0-3fa8-4c6c-80f6-8d8a00e3a5b6 v12 (Idhifa)", quote: "IDH2 mutation"}
+  - {name: PIK3CA H1047R colorectal alpelisib, gene: PIK3CA, protein_change: H1047R,
+     cancer_type: COADREAD, drug: alpelisib, expect: none, label: "b20b4e18-7a4b-4500-a08f-06c6dab0ee5b v14 (PIQRAY)", quote: "breast cancer"}
+  - {name: BRAF V600E melanoma lifileucel, gene: BRAF, protein_change: V600E, cancer_type: SKCM,
+     drug: lifileucel, expect: none, label: "91b0c63a-9a7e-46d0-a562-dc0d7d7867f3 v3 (AMTAGVI; second record 4121bd3f-2d6e-3bdd-e063-6294a90a3088 v4)",
+     quote: "previously treated with ... and if BRAF V600 mutation positive, a BRAF inhibitor (prior therapy, not a biomarker of lifileucel)"}

@@ -1,0 +1,19 @@
+VERITUM
+
+This product includes material adapted from Google DeepMind science-skills
+(https://github.com/google-deepmind/science-skills, commit 370f8f33,
+skills/alphagenome_variant_impact_score/scripts/alphagenome_atlas_avi.py),
+Copyright 2026 Google LLC, licensed under the Apache License, Version 2.0
+(http://www.apache.org/licenses/LICENSE-2.0): the AVI feature display names and the
+CDF-to-tail-quantile / Phred conversion in src/veritum/tools/avi.py.
+
+The literature tools in src/veritum/tools/literature/ follow patterns of the same
+repository's skills pubmed_database, literature_search_europepmc and literature_search_biorxiv
+(commit 370f8f33, Apache License 2.0): per-service request rates, efetch abstract parsing with
+section labels, JATS title/abstract/body extraction, and preprint lookup by DOI. No code was
+copied verbatim.
+
+This repository contains no AlphaGenome outputs (the AlphaGenome and AVI lines of the
+planted-error fixtures in tests/fixtures/s5_planted/ carry synthetic numbers). AlphaGenome
+outputs are only in the data deposit (docs/deposit.md); results that contain them ship with
+docs/ALPHAGENOME_OUTPUT_NOTICE.txt.

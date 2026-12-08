@@ -1,0 +1,747 @@
+{
+  "$defs": {
+    "Conflict": {
+      "additionalProperties": false,
+      "description": "Lines that disagree, described by code.",
+      "properties": {
+        "line_ids": {
+          "items": {
+            "examples": [
+              "L01"
+            ],
+            "pattern": "^L\\d{2,}$",
+            "type": "string"
+          },
+          "minItems": 2,
+          "title": "Line Ids",
+          "type": "array"
+        },
+        "description": {
+          "maxLength": 600,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "oncogenicity",
+            "therapy"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "line_ids",
+        "description",
+        "kind"
+      ],
+      "title": "Conflict",
+      "type": "object"
+    },
+    "EvidenceLine": {
+      "additionalProperties": false,
+      "description": "One piece of evidence, one line of text written by code from a tool output.",
+      "properties": {
+        "line_id": {
+          "examples": [
+            "L01"
+          ],
+          "pattern": "^L\\d{2,}$",
+          "title": "Line Id",
+          "type": "string"
+        },
+        "section": {
+          "enum": [
+            "known",
+            "population",
+            "predicted",
+            "measured",
+            "literature",
+            "therapy",
+            "tumor_context",
+            "germline"
+          ],
+          "title": "Section",
+          "type": "string"
+        },
+        "source": {
+          "examples": [
+            "CIViC"
+          ],
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "source_record_id": {
+          "examples": [
+            "EID:8075"
+          ],
+          "minLength": 1,
+          "title": "Source Record Id",
+          "type": "string"
+        },
+        "tool_call_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tool Call Id"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quote"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "record_date": {
+          "description": "Date of the record, or of the source release.",
+          "format": "date",
+          "title": "Record Date",
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "supports_oncogenic",
+            "against_oncogenic",
+            "neutral",
+            "sensitivity",
+            "resistance",
+            "not_indicated",
+            "not_assessed"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "strength": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "supporting",
+                "moderate",
+                "strong"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Strength"
+        },
+        "cancer_type_match": {
+          "enum": [
+            "same",
+            "other",
+            "any",
+            "not_applicable"
+          ],
+          "title": "Cancer Type Match",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 600,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "therapies": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Therapy names of a therapy line (read by the therapy conflict rule).",
+          "title": "Therapies"
+        },
+        "match_level": {
+          "anyOf": [
+            {
+              "enum": [
+                "exact",
+                "codon",
+                "exon",
+                "class",
+                "gene"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How the record covers the variant (CIViC and FDA label lines): exact, codon, exon, class, or gene (FDA gene-level indications only).",
+          "title": "Match Level"
+        }
+      },
+      "required": [
+        "line_id",
+        "section",
+        "source",
+        "source_record_id",
+        "record_date",
+        "direction",
+        "cancer_type_match",
+        "text"
+      ],
+      "title": "EvidenceLine",
+      "type": "object"
+    },
+    "NotCovered": {
+      "additionalProperties": false,
+      "description": "A source that was asked and had nothing to say. Never a direction, never 'benign'.",
+      "properties": {
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "tool_call_id": {
+          "minLength": 1,
+          "title": "Tool Call Id",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "not_found",
+            "not_covered",
+            "refused",
+            "error"
+          ],
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "tool_call_id",
+        "reason"
+      ],
+      "title": "NotCovered",
+      "type": "object"
+    },
+    "Query": {
+      "additionalProperties": false,
+      "description": "The variant as given to the collector: MAF-style alleles (as in the lifted mutation\ntables), with the gene and protein change as given (None when not given).",
+      "properties": {
+        "chrom": {
+          "pattern": "^chr([1-9]|1[0-9]|2[0-2]|X|Y|M)$",
+          "title": "Chrom",
+          "type": "string"
+        },
+        "pos": {
+          "minimum": 1,
+          "title": "Pos",
+          "type": "integer"
+        },
+        "ref": {
+          "pattern": "^([ACGTN]+|-)$",
+          "title": "Ref",
+          "type": "string"
+        },
+        "alt": {
+          "pattern": "^([ACGTN]+|-)$",
+          "title": "Alt",
+          "type": "string"
+        },
+        "gene": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gene"
+        },
+        "protein_change": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Protein Change"
+        }
+      },
+      "required": [
+        "chrom",
+        "pos",
+        "ref",
+        "alt"
+      ],
+      "title": "Query",
+      "type": "object"
+    },
+    "Quote": {
+      "additionalProperties": false,
+      "description": "An exact sentence from a source record, with where it was found.",
+      "properties": {
+        "identifier": {
+          "examples": [
+            "PMID:12345678"
+          ],
+          "minLength": 1,
+          "title": "Identifier",
+          "type": "string"
+        },
+        "sentence": {
+          "minLength": 1,
+          "title": "Sentence",
+          "type": "string"
+        },
+        "field": {
+          "examples": [
+            "abstract"
+          ],
+          "minLength": 1,
+          "title": "Field",
+          "type": "string"
+        },
+        "start": {
+          "description": "Character offset of the sentence in the field.",
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "description": "Offset just after the sentence (exclusive).",
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "verification": {
+          "enum": [
+            "verified",
+            "id_not_found",
+            "quote_not_found",
+            "retracted"
+          ],
+          "title": "Verification",
+          "type": "string"
+        }
+      },
+      "required": [
+        "identifier",
+        "sentence",
+        "field",
+        "start",
+        "end",
+        "verification"
+      ],
+      "title": "Quote",
+      "type": "object"
+    },
+    "SentenceVerdict": {
+      "additionalProperties": false,
+      "description": "The verifier's check of one summary sentence against its cited lines.",
+      "properties": {
+        "sentence_id": {
+          "examples": [
+            "S01"
+          ],
+          "pattern": "^S\\d{2,}$",
+          "title": "Sentence Id",
+          "type": "string"
+        },
+        "verdict": {
+          "enum": [
+            "supported",
+            "unsupported",
+            "contradicted",
+            "not_enough_information"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        },
+        "checker_model": {
+          "minLength": 1,
+          "title": "Checker Model",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 600,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "kept",
+            "revised",
+            "dropped"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sentence_id",
+        "verdict",
+        "checker_model",
+        "reason",
+        "action"
+      ],
+      "title": "SentenceVerdict",
+      "type": "object"
+    },
+    "SummarySentence": {
+      "additionalProperties": false,
+      "description": "One summary sentence; it cites at least one evidence line.",
+      "properties": {
+        "sentence_id": {
+          "examples": [
+            "S01"
+          ],
+          "pattern": "^S\\d{2,}$",
+          "title": "Sentence Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 600,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "cites": {
+          "items": {
+            "examples": [
+              "L01"
+            ],
+            "pattern": "^L\\d{2,}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Cites",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "finding",
+            "conflict",
+            "uncertainty"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sentence_id",
+        "text",
+        "cites",
+        "kind"
+      ],
+      "title": "SummarySentence",
+      "type": "object"
+    },
+    "ToolCall": {
+      "additionalProperties": false,
+      "description": "Log record for one tool invocation; reports cite these by `id`.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "tool": {
+          "title": "Tool",
+          "type": "string"
+        },
+        "tool_version": {
+          "title": "Tool Version",
+          "type": "string"
+        },
+        "inputs": {
+          "additionalProperties": true,
+          "title": "Inputs",
+          "type": "object"
+        },
+        "inputs_hash": {
+          "title": "Inputs Hash",
+          "type": "string"
+        },
+        "outputs": {
+          "additionalProperties": true,
+          "title": "Outputs",
+          "type": "object"
+        },
+        "model_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Model Version"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        },
+        "finished_at": {
+          "format": "date-time",
+          "title": "Finished At",
+          "type": "string"
+        },
+        "as_of": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "As Of"
+        },
+        "data_release_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Data Release Date"
+        },
+        "freezable": {
+          "anyOf": [
+            {
+              "enum": [
+                "snapshot",
+                "static",
+                "model"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Freezable"
+        },
+        "released_after_cutoff": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Released After Cutoff"
+        }
+      },
+      "required": [
+        "id",
+        "tool",
+        "tool_version",
+        "inputs",
+        "inputs_hash",
+        "outputs",
+        "model_version",
+        "started_at",
+        "finished_at"
+      ],
+      "title": "ToolCall",
+      "type": "object"
+    },
+    "Variant": {
+      "additionalProperties": false,
+      "description": "A small variant on GRCh38, 1-based position.",
+      "properties": {
+        "chrom": {
+          "pattern": "^chr([1-9]|1[0-9]|2[0-2]|X|Y|M)$",
+          "title": "Chrom",
+          "type": "string"
+        },
+        "pos": {
+          "minimum": 1,
+          "title": "Pos",
+          "type": "integer"
+        },
+        "ref": {
+          "pattern": "^[ACGT]+$",
+          "title": "Ref",
+          "type": "string"
+        },
+        "alt": {
+          "pattern": "^[ACGT]+$",
+          "title": "Alt",
+          "type": "string"
+        },
+        "build": {
+          "const": "GRCh38",
+          "default": "GRCh38",
+          "title": "Build",
+          "type": "string"
+        }
+      },
+      "required": [
+        "chrom",
+        "pos",
+        "ref",
+        "alt"
+      ],
+      "title": "Variant",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The evidence report for one variant in one tumor.",
+  "properties": {
+    "report_id": {
+      "minLength": 1,
+      "title": "Report Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.2.0",
+      "default": "1.2.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "query": {
+      "$ref": "#/$defs/Query",
+      "description": "The variant, gene and protein change as given."
+    },
+    "variant": {
+      "$ref": "#/$defs/Variant",
+      "description": "The variant written VCF-style (GRCh38)."
+    },
+    "sample_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sample Id"
+    },
+    "cancer_type": {
+      "examples": [
+        "COADREAD"
+      ],
+      "pattern": "^[A-Z][A-Z0-9_]*$",
+      "title": "Cancer Type",
+      "type": "string"
+    },
+    "as_of": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "As Of"
+    },
+    "lines": {
+      "items": {
+        "$ref": "#/$defs/EvidenceLine"
+      },
+      "title": "Lines",
+      "type": "array"
+    },
+    "not_covered": {
+      "items": {
+        "$ref": "#/$defs/NotCovered"
+      },
+      "title": "Not Covered",
+      "type": "array"
+    },
+    "conflicts": {
+      "items": {
+        "$ref": "#/$defs/Conflict"
+      },
+      "title": "Conflicts",
+      "type": "array"
+    },
+    "summary": {
+      "items": {
+        "$ref": "#/$defs/SummarySentence"
+      },
+      "title": "Summary",
+      "type": "array"
+    },
+    "verdicts": {
+      "items": {
+        "$ref": "#/$defs/SentenceVerdict"
+      },
+      "title": "Verdicts",
+      "type": "array"
+    },
+    "tool_calls": {
+      "items": {
+        "$ref": "#/$defs/ToolCall"
+      },
+      "title": "Tool Calls",
+      "type": "array"
+    },
+    "models": {
+      "description": "Model IDs as returned by the API (empty: no LLM).",
+      "items": {
+        "type": "string"
+      },
+      "title": "Models",
+      "type": "array"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "report_id",
+    "query",
+    "variant",
+    "cancer_type",
+    "lines",
+    "tool_calls",
+    "created_at"
+  ],
+  "title": "VariantReport",
+  "type": "object"
+}

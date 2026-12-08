@@ -1,0 +1,87 @@
+[project]
+name = "veritum"
+version = "0.1.0"
+description = "VERITUM: Verified Evidence Reports for Interpreting TUMor Variants (research use only)"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Akshatha Nayak" }]
+dependencies = [
+    "alphagenome>=0.11.0",
+    "anthropic>=2.9.0",
+    "certifi>=2026.10.23",
+    "google-genai==3.6.1",
+    "liftover>=1.5.0",
+    "mcp>=2.3.0",
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.1",
+    "pyarrow>=26.0.1",
+    "pydantic>=2",
+    "pyyaml",
+    "typer",
+    "xlrd>=2.0.2",
+]
+
+[project.scripts]
+veritum = "veritum.cli:app"
+
+[dependency-groups]
+dev = [
+    "mypy",
+    "pytest",
+    "ruff",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/veritum"]
+
+# The source release: the repo as tracked (code, configs, schemas, docs, examples, tests),
+# never data, caches, runs, keys or local tooling (also kept out by .gitignore).
+[tool.hatch.build.targets.sdist]
+exclude = [".claude", ".env", ".env.*", "data", "cache", "runs", "dist", "notebooks"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Figure 5's HTML and CSS template: long lines kept as written.
+"figures/report_fig.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+plugins = ["pydantic.mypy"]
+
+# These ship no type hints; stub packages would be new dependencies.
+[[tool.mypy.overrides]]
+module = ["yaml", "pandas", "pandas.*", "pyarrow", "pyarrow.*", "openpyxl"]
+ignore_missing_imports = true
+
+# AlphaGenome ships no type hints; alphagenome_research is installed only where the released
+# model runs (a local GPU).
+[[tool.mypy.overrides]]
+module = [
+    "alphagenome",
+    "alphagenome.*",
+    "alphagenome_research",
+    "alphagenome_research.*",
+    "anndata",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# `analysis/` (analysis code, outside src/) is imported from the repo root.
+pythonpath = ["."]
+# `live` tests call a paid API (Claude API); run them on purpose with `pytest -m live`.
+addopts = "-m 'not live'"
+markers = ["live: calls a paid API; deselected by default, run with -m live"]

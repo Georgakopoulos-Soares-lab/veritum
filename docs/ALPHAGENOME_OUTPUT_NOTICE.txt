@@ -1,0 +1,14 @@
+Legally Binding Terms of Use
+
+By using this information, you agree to AlphaGenome Output Terms of Use found at https://deepmind.google.com/science/alphagenome/output-terms
+
+This release contains outputs of Google DeepMind's AlphaGenome (AlphaGenome API, AlphaGenome
+Atlas including AlphaGenome Variant Impact (AVI) scores, and/or the released AlphaGenome model)
+and derivatives of those outputs. Modifications made in VERITUM: AlphaGenome outputs were reformatted and summarized per variant and gene (for example
+AVI percentiles and Phred values derived from the AVI quantile, the name of the top AVI
+modality, per-gene sums of AVI percentiles, and per-gene and per-track summaries of AlphaGenome
+predictions), and VERITUM writes them as evidence lines in variant reports. They are research
+outputs for theoretical modeling only, not for clinical use.
+
+Citations: Avsec et al., Nature 2026 (doi:10.1038/s41586-025-10014-0); Cheng et al., medRxiv
+2026 (doi:10.64898/2026.09.16.26363192).

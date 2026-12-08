@@ -1,0 +1,69 @@
+# Drug classes (veritum.tools.drugs). Reviewed by hand (2026-11-22): a
+# summary sentence that names a class ("anti-EGFR antibodies") is checked against the rows of
+# its member drugs in configs/resistance_rules.yaml (by the verifier). Names are normalized drug
+# names (configs/drug_names.yaml). `civic_names`: CIViC therapy names that stand for the class
+# itself (a CIViC item on "Hormone Therapy" is a class-level row).
+#
+# Membership is drug pharmacology, not evidence: a class row never adds a direction to a drug.
+classes:
+  anti-egfr antibody:
+    members: [cetuximab, panitumumab, necitumumab, amivantamab]
+    civic_names: []
+  egfr tyrosine kinase inhibitor:
+    members: [erlotinib, gefitinib, afatinib, dacomitinib, osimertinib, lazertinib, icotinib,
+              mobocertinib, sunvozertinib, lapatinib, neratinib, rociletinib]
+    civic_names: [epidermal growth factor receptor tyrosine kinase inhibitor]
+  first-generation egfr tyrosine kinase inhibitor:
+    members: [erlotinib, gefitinib, icotinib]
+    civic_names: []
+  aromatase inhibitor:
+    members: [anastrozole, letrozole, exemestane]
+    civic_names: [aromatase inhibitor]
+  endocrine therapy:
+    # Breast cancer endocrine therapy: aromatase inhibitors, SERMs and SERDs. CIViC's
+    # "Hormone Therapy", "Endocrine Drug Therapy" and "Antiestrogen Therapy" items are rows of
+    # this class.
+    members: [anastrozole, letrozole, exemestane, tamoxifen, toremifene, raloxifene, fulvestrant,
+              elacestrant, camizestrant, imlunestrant, vepdegestrant]
+    civic_names: [hormone therapy, endocrine drug therapy, antiestrogen therapy]
+  braf inhibitor:
+    members: [vemurafenib, dabrafenib, encorafenib, tovorafenib]
+    civic_names: [braf inhibitor]
+  mek inhibitor:
+    members: [trametinib, cobimetinib, binimetinib, selumetinib, avutometinib]
+    civic_names: [mitogen-activated protein kinase kinase inhibitor]
+  kras g12c inhibitor:
+    members: [sotorasib, adagrasib, divarasib, glecirasib]
+    civic_names: []
+  bcr-abl tyrosine kinase inhibitor:
+    members: [imatinib, dasatinib, nilotinib, bosutinib, ponatinib, asciminib]
+    civic_names: []
+  kit/pdgfra tyrosine kinase inhibitor:
+    members: [imatinib, sunitinib, regorafenib, ripretinib, avapritinib]
+    civic_names: []
+  alk inhibitor:
+    members: [crizotinib, ceritinib, alectinib, brigatinib, lorlatinib, ensartinib]
+    civic_names: []
+  pi3k inhibitor:
+    members: [alpelisib, inavolisib, copanlisib, idelalisib, gedatolisib]
+    civic_names: [phosphatidylinositide 3-kinase inhibitor]
+  parp inhibitor:
+    members: [olaparib, rucaparib, niraparib, talazoparib]
+    civic_names: []
+  idh inhibitor:
+    members: [ivosidenib, olutasidenib, enasidenib, vorasidenib]
+    civic_names: []
+  flt3 inhibitor:
+    members: [midostaurin, gilteritinib, quizartinib, sorafenib]
+    civic_names: [flt3 tyrosine kinase inhibitor]
+  immune checkpoint inhibitor:
+    members: [pembrolizumab, nivolumab, atezolizumab, durvalumab, cemiplimab, dostarlimab,
+              tislelizumab, ipilimumab, tremelimumab]
+    civic_names: [immune checkpoint inhibitor, pd1 inhibitor, pd-l1 inhibitor]
+  cdk4/6 inhibitor:
+    members: [palbociclib, ribociclib, abemaciclib]
+    civic_names: []
+  anti-her2 therapy:
+    members: [trastuzumab, pertuzumab, trastuzumab emtansine, trastuzumab deruxtecan, lapatinib,
+              neratinib, tucatinib, margetuximab, zanidatamab, zongertinib]
+    civic_names: [her2 inhibitor]

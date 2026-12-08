@@ -1,0 +1,36 @@
+group,arm,value,found,records
+CIViC,1,0.0,0,1731
+CIViC,2,21.0,364,1731
+CIViC,3,99.0,1713,1731
+CIViC,4,99.0,1713,1731
+CIViC,5,99.0,1713,1731
+ClinVar,1,0.0,0,300
+ClinVar,2,100.0,300,300
+ClinVar,3,100.0,300,300
+ClinVar,4,100.0,300,300
+ClinVar,5,100.0,300,300
+Hotspots,1,64.0,169,264
+Hotspots,2,94.3,249,264
+Hotspots,3,96.6,255,264
+Hotspots,4,96.6,255,264
+Hotspots,5,96.6,255,264
+MaveDB,1,0.0,0,474
+MaveDB,2,12.7,60,474
+MaveDB,3,100.0,474,474
+MaveDB,4,100.0,474,474
+MaveDB,5,100.0,474,474
+gnomAD,1,0.0,0,15
+gnomAD,2,100.0,15,15
+gnomAD,3,100.0,15,15
+gnomAD,4,100.0,15,15
+gnomAD,5,100.0,15,15
+FDA labels,1,10.7,44,411
+FDA labels,2,37.7,155,411
+FDA labels,3,100.0,411,411
+FDA labels,4,100.0,411,411
+FDA labels,5,100.0,411,411
+Literature,1,0.0,0,1434
+Literature,2,0.0,0,1434
+Literature,3,98.7,1416,1434
+Literature,4,98.7,1416,1434
+Literature,5,98.7,1416,1434

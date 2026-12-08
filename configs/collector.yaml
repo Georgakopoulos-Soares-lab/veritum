@@ -1,0 +1,22 @@
+# Evidence collector settings (veritum.collector). Code decides which tools run.
+literature:
+  top_pmids: 10              # litvar_lookup, then extract_passages for the newest N PMIDs
+  passages_per_document: 2   # quotes per PMID sent to verify_citation
+alphagenome:
+  splice_window_bp: 20       # a coding variant this close to an exon boundary is scored too
+# Per-tool wall-clock limits (seconds). A call that does not finish in time becomes
+# NotCovered(reason="error") for that source; the report goes on.
+timeouts_s:
+  default: 120
+  litvar_lookup: 300
+  extract_passages: 120
+  verify_citation: 120
+  alphagenome_score: 600
+  avi_score: 120
+  mavedb_lookup: 180
+  measured_rna: 300
+  tumour_context: 300
+  selection_level: 300
+  therapy_section: 600
+batch:
+  max_parallel: 4            # variants collected at the same time in batch mode

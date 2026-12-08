@@ -1,0 +1,4 @@
+variant_id	gene	variant	chromosome	start	stop	reference_bases	variant_bases	reference_build	single_variant_molecular_profile_id
+1	GENEA	M1V	1	1	1	A	G	GRCh37	1
+2	GENEA	G5R							2
+3	GENEB	X9Y	1	120	120	A	T	GRCh37	4

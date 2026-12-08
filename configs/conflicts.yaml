@@ -1,0 +1,23 @@
+# Conflict rules (veritum.collector.conflicts). Code flags a Conflict when lines of one
+# report point in opposite directions. Each rule has a test (tests/test_collector_conflicts.py).
+rules:
+  - id: oncogenicity_opposed
+    kind: oncogenicity
+    # A line supporting oncogenicity and a line against it (curated sources or calibrated
+    # predictions; e.g. ClinVar benign vs a Cancer Hotspots residue).
+    a: {direction: supports_oncogenic}
+    b: {direction: against_oncogenic}
+  - id: calibrated_prediction_vs_normal_assay
+    kind: oncogenicity
+    # A calibrated prediction of at least moderate strength vs a MaveDB score in a calibration
+    # class of normal function (measured lines carry no direction; the class is read from the
+    # tool output).
+    a: {section: predicted, direction: supports_oncogenic, min_strength: moderate}
+    b: {source: MaveDB, tag: {mavedb_class: normal}}
+  - id: therapy_opposed
+    kind: therapy
+    # Sensitivity vs resistance for the same therapy in the same cancer type (therapy
+    # lines). Therapies are read from each line's `therapies` field (schema 1.1.0), not its text.
+    a: {section: therapy, direction: sensitivity, cancer_type_match: same}
+    b: {section: therapy, direction: resistance, cancer_type_match: same}
+    same_therapy: true

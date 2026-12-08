@@ -1,0 +1,33 @@
+figure,panel,arm,measure,value,low,high,n,source
+3,A,6,CIViC,78.1629,,,1731,runs/s13/part-e/s13-results.json view1_all_310.presence (in_report / records)
+3,A,6,ClinVar,100.0,,,300,runs/s13/part-e/s13-results.json view1_all_310.presence (in_report / records)
+3,A,6,FDA labels,93.1873,,,411,runs/s13/part-e/s13-results.json view1_all_310.presence (in_report / records)
+3,A,6,gnomAD,100.0,,,15,runs/s13/part-e/s13-results.json view1_all_310.presence (in_report / records)
+3,A,6,Hotspots,96.5909,,,264,runs/s13/part-e/s13-results.json view1_all_310.presence (in_report / records)
+3,A,6,Literature,1.4644,,,1434,runs/s13/part-e/s13-results.json view1_all_310.presence (in_report / records)
+3,A,6,MaveDB,100.0,,,474,runs/s13/part-e/s13-results.json view1_all_310.presence (in_report / records)
+3,C,6,Evidence records (Jaccard),72.1582,70.4582,73.8208,310,runs/s13/part-e/s13-results.json per_arm 'evidence-record Jaccard'
+3,C,6,Cited records (Jaccard),62.4824,60.8054,64.0894,310,runs/s13/part-e/s13-results.json per_arm 'cited-record Jaccard'
+3,C,6,Cited in all 3 runs,47.8698,45.9348,49.8207,310,runs/s13/part-e/s13-results.json per_arm 'cited in every run'
+3,D,6,Resistance catch,100.0,100.0,100.0,5,runs/s13/part-e/s13-results.json per_arm 'resistance catch rate'
+4,A,1,support gemini run 1,36.0169,32.8325,39.0663,310,"runs/s13/part-e/s13-results.json per_arm 'citation support (gemini, run 1)'"
+4,A,1,support opus run 1,35.7143,32.6356,38.9113,310,"runs/s13/part-e/s13-results.json per_arm 'citation support (opus, run 1)'"
+4,A,2,support gemini run 1,88.4808,86.5634,90.4024,310,"runs/s13/part-e/s13-results.json per_arm 'citation support (gemini, run 1)'"
+4,A,2,support opus run 1,94.1569,92.785,95.4701,310,"runs/s13/part-e/s13-results.json per_arm 'citation support (opus, run 1)'"
+4,A,6,support gemini run 1,75.5592,73.7334,77.4749,310,"runs/s13/part-e/s13-results.json per_arm 'citation support (gemini, run 1)'"
+4,A,6,support opus run 1,83.3061,81.6848,84.9701,310,"runs/s13/part-e/s13-results.json per_arm 'citation support (opus, run 1)'"
+4,A,3,support gemini run 1,95.8438,94.8485,96.7625,310,"runs/s13/part-e/s13-results.json per_arm 'citation support (gemini, run 1)'"
+4,A,3,support opus run 1,98.1738,97.5062,98.8013,310,"runs/s13/part-e/s13-results.json per_arm 'citation support (opus, run 1)'"
+4,A,5,support gemini run 1,97.7287,96.9716,98.4006,310,"runs/s13/part-e/s13-results.json per_arm 'citation support (gemini, run 1)'"
+4,A,5,support opus run 1,99.2429,98.8271,99.621,310,"runs/s13/part-e/s13-results.json per_arm 'citation support (opus, run 1)'"
+4,A,1,judges agree,93.7,,,367,runs/s9-test/scored-r1-both/scored.json agreement.by_arm
+4,A,2,judges agree,93.3,,,1198,runs/s9-test/scored-r1-both/scored.json agreement.by_arm
+4,A,3,judges agree,97.4,,,1588,runs/s9-test/scored-r1-both/scored.json agreement.by_arm
+4,A,5,judges agree,98.4,,,1585,runs/s9-test/scored-r1-both/scored.json agreement.by_arm
+4,A,6,judges agree,90.0164,,,1833,runs/s13-test/scored-{judge}-r1/judgments.jsonl (arm 6; sentences judged by both; same verdict)
+4,B,3,support claude,98.4,,,256,runs/s10b/s10b.json per_model.claude.arm3.support_pct
+4,B,5,support claude,99.2,,,256,runs/s10b/s10b.json per_model.claude.arm5.support_pct
+4,B,3,support gemini,99.6,,,232,runs/s10b/s10b.json per_model.gemini.arm3.support_pct
+4,B,5,support gemini,100.0,,,231,runs/s10b/s10b.json per_model.gemini.arm5.support_pct
+4,B,3,gemini minus claude,1.13,-0.58,3.39,50,"runs/s10b/s10b.json paired 'Opus citation support, arm 3'"
+4,B,5,gemini minus claude,0.78,0.0,2.0,50,"runs/s10b/s10b.json paired 'Opus citation support, arm 5'"

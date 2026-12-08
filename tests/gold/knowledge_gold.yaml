@@ -1,0 +1,516 @@
+# Gold set for the five knowledge lookups.
+# Every expected value was checked by hand against the raw files on 2026-11-07, not from memory:
+#   AlphaMissense: rows of data/raw/alphamissense/AlphaMissense_hg38.tsv.gz (awk on UniProt ID +
+#     protein_variant, or on CHROM/POS);
+#   ClinVar: lines of data/raw/clinvar/clinvar.vcf.gz (snapshot 2026-11-01) and
+#     archive/clinvar_20240107.vcf.gz (CHROM/POS/ID/REF/ALT, CLNSIG, CLNREVSTAT);
+#   CIViC: nightly-VariantSummaries.tsv (variant_id, GRCh37 coordinates, single-variant profile)
+#     and the number of accepted rows for that profile in nightly-ClinicalEvidenceSummaries.tsv;
+#   Cancer Hotspots: SNV-hotspots sheet of hotspots_v2.xls (Hugo_Symbol + Amino_Acid_Position);
+#   IntOGen: Compendium_Cancer_Genes.tsv in IntOGen-Drivers-20240920.zip (SYMBOL, ROLE,
+#     CANCER_TYPE).
+# Snapshot-dependent values (ClinVar, CIViC counts) are for the snapshots in snapshots.yaml.
+# 2026-11-20: runs without a cut-off use the pinned files again (ClinVar 20261101, CIViC nightly of
+# 2026-11-07; amendment 2026-11-20), so the BRAF V600E profile-12 count is 94 as first checked
+# (the refreshed T1 label nightly of 2026-11-19 has 97; it is never served by the tools).
+variants:
+  - name: BRAF V600E
+    variant: {chrom: chr7, pos: 140753336, ref: A, alt: T, gene: BRAF, protein_change: V600E}
+    cancer_type: SKCM
+    expect:
+      alphamissense: {status: found, class: pathogenic, score: 0.9927, protein_variant: V600E}
+      clinvar:
+        status: found
+        variation_id: "13961"
+        germline: Conflicting classifications of pathogenicity
+      clinvar_older:  # ClinVar germline class changed between snapshots
+        as_of: "2024-06-30"
+        release: "20240107"
+        status: found
+        variation_id: "13961"
+        germline: Pathogenic|drug response|other
+      civic: {status: found, match: coordinates, civic_variant_ids: ["12"], single_profile_id: "12", single_profile_items: 94}
+      hotspot: {status: found, residue: V600, query_alt_count: 833, residue_mutation_count: 897}
+      intogen: {status: found, role: activating, driver_in_cancer_type: true}
+  - name: KRAS G12D
+    variant: {chrom: chr12, pos: 25245350, ref: C, alt: T, gene: KRAS, protein_change: G12D}
+    cancer_type: PAAD
+    expect:
+      alphamissense: {status: found, class: pathogenic, score: 0.9984, protein_variant: G12D}
+      clinvar: {status: found, variation_id: "12582", germline: Pathogenic/Likely pathogenic}
+      civic: {status: found, match: coordinates, civic_variant_ids: ["79"], single_profile_id: "79", single_profile_items: 21}
+      hotspot: {status: found, residue: G12, query_alt_count: 757, residue_mutation_count: 2175}
+      intogen: {status: found, role: activating, driver_in_cancer_type: true}
+  - name: TP53 R175H
+    variant: {chrom: chr17, pos: 7675088, ref: C, alt: T, gene: TP53, protein_change: R175H}
+    cancer_type: BRCA
+    expect:
+      alphamissense: {status: found, class: pathogenic, score: 0.9857, protein_variant: R175H}
+      clinvar: {status: found, variation_id: "12374", germline: Pathogenic}
+      civic: {status: found, match: coordinates, civic_variant_ids: ["116"], single_profile_id: "116", single_profile_items: 6}
+      hotspot: {status: found, residue: R175, query_alt_count: 386, residue_mutation_count: 416}
+      intogen: {status: found, role: LoF, driver_in_cancer_type: true}
+  - name: EGFR L858R
+    variant: {chrom: chr7, pos: 55191822, ref: T, alt: G, gene: EGFR, protein_change: L858R}
+    cancer_type: LUAD
+    expect:
+      alphamissense: {status: found, class: pathogenic, score: 0.9968, protein_variant: L858R}
+      clinvar: {status: found, variation_id: "16609", germline: drug response}
+      civic: {status: found, match: coordinates, civic_variant_ids: ["33"], single_profile_id: "33", single_profile_items: 37}
+      hotspot: {status: found, residue: L858, query_alt_count: 144, residue_mutation_count: 144}
+      intogen: {status: found, role: activating, driver_in_cancer_type: true}
+  - name: PIK3CA H1047R
+    variant: {chrom: chr3, pos: 179234297, ref: A, alt: G, gene: PIK3CA, protein_change: H1047R}
+    cancer_type: BRCA
+    expect:
+      alphamissense: {status: found, class: ambiguous, score: 0.5381, protein_variant: H1047R}
+      clinvar: {status: found, variation_id: "13652", germline: Pathogenic}
+      civic: {status: found, match: coordinates, civic_variant_ids: ["107"], single_profile_id: "107", single_profile_items: 27}
+      hotspot: {status: found, residue: H1047, query_alt_count: 537, residue_mutation_count: 647}
+      intogen: {status: found, role: activating, driver_in_cancer_type: true}
+  - name: IDH1 R132H
+    variant: {chrom: chr2, pos: 208248388, ref: C, alt: T, gene: IDH1, protein_change: R132H}
+    cancer_type: LGG
+    expect:
+      alphamissense: {status: found, class: pathogenic, score: 0.992, protein_variant: R132H}
+      clinvar: {status: found, variation_id: "156444", germline: Pathogenic/Likely pathogenic}
+      civic: {status: found, match: coordinates, civic_variant_ids: ["420"], single_profile_id: "416", single_profile_items: 2}
+      hotspot: {status: found, residue: R132, query_alt_count: 570, residue_mutation_count: 766}
+      intogen: {status: found, role: activating, driver_in_cancer_type: true}
+  - name: TP53 P72R (common benign missense, rs1042522)
+    variant: {chrom: chr17, pos: 7676154, ref: G, alt: C, gene: TP53, protein_change: P72R}
+    cancer_type: BRCA
+    expect:
+      alphamissense: {status: found, class: benign, score: 0.0724, protein_variant: P72R}
+      clinvar: {status: found, variation_id: "12351", germline: Benign}
+      civic: {status: found, match: coordinates, civic_variant_ids: ["531"], single_profile_id: "527", single_profile_items: 2}
+      hotspot: {status: not_found}
+      intogen: {status: found, role: LoF, driver_in_cancer_type: true}
+  - name: PIK3CA R4P (ClinVar VUS in both snapshots)
+    variant: {chrom: chr3, pos: 179198836, ref: G, alt: C, gene: PIK3CA, protein_change: R4P}
+    cancer_type: BRCA
+    expect:
+      alphamissense: {status: found, class: pathogenic, score: 0.6721, protein_variant: R4P}
+      clinvar: {status: found, variation_id: "1311835", germline: Uncertain significance}
+      clinvar_older:
+        as_of: "2024-06-30"
+        release: "20240107"
+        status: found
+        variation_id: "1311835"
+        germline: Uncertain significance
+      civic: {status: not_found}
+      hotspot: {status: not_found}
+      intogen: {status: found, role: activating, driver_in_cancer_type: true}
+  - name: ZFHX4 N1528K (missense on a transcript AlphaMissense does not score; TCGA call)
+    variant: {chrom: chr8, pos: 76851505, ref: T, alt: A, gene: ZFHX4, protein_change: N1528K}
+    cancer_type: LUAD
+    expect:
+      alphamissense: {status: not_covered}
+      clinvar: {status: not_found}
+      civic: {status: not_found}
+      hotspot: {status: not_found}
+      intogen: {status: not_found}
+  - name: OR4F5 V192V (absent from every source; TCGA call)
+    variant: {chrom: chr1, pos: 69666, ref: C, alt: T, gene: OR4F5, protein_change: V192V}
+    cancer_type: LUAD
+    expect:
+      alphamissense: {status: not_covered}
+      clinvar: {status: not_found}
+      civic: {status: not_found}
+      hotspot: {status: not_covered}
+      intogen: {status: not_found}
+
+# ---------------------------------------------------------------------------------------------
+# Gate expectations for the newer tools (`gold_4i`), built 2026-11-16 from raw sources, never
+# from the tools' outputs (the build script and its test are not part of this repo):
+#   AVI: the raw AlphaGenome Atlas client (query_variant, layer `quantiles` = the CDF); a check
+#     against the Atlas website is pending (BRAF V600E, TP53 R175H);
+#   AlphaMissense: rows of data/raw/alphamissense/AlphaMissense_hg38.tsv.gz;
+#   calibration role: Compendium_Cancer_Genes.tsv in IntOGen-Drivers-20240920.zip (most common ROLE
+#     over cohorts, tie = ambiguous) mapped as in calibration/calibration.yaml;
+#   consequence: the codon translated from the GRCh38 FASTA over the GENCODE v46 canonical CDS;
+#   strength: the calibration artifact (calibration_v0.2d42426e90.json) read directly (step
+#     function, lower-bound grid, LR = posterior / prior odds, thresholds of calibration.yaml);
+#   PTEN R130* / APC R1450*: codon from FASTA + CDS (CGA>TGA), ClinVar VCF (VariationID 7819, 194585;
+#     MC nonsense); dev-case carriers: the processed cohort MAF tables of the 50 dev cases;
+#   selection_expected: strong where the Cancer Hotspots raw file has the residue (decision 4);
+#     n/a otherwise;
+#   literature: raw LitVar2 API PMIDs dated with raw PubMed esummary (earliest of electronic, print
+#     as the last day of its period, entrez) at the cut-off; quotes copied from raw efetch XML.
+gold_4i:
+  cutoff: '2025-01-06'
+  per_variant:
+  - name: BRAF V600E
+    intogen_role: activating
+    calibration_role: oncogene
+    consequence: missense
+    avi:
+      status: found
+      cdf: 0.998304
+      raw: 1.429278
+    alphamissense_raw: 0.9927
+    calibration_alphamissense:
+      stratum: oncogene
+      artefact: calibration_v0.2d42426e90.json
+      status: found
+      strength: strong
+      lr_lower: 20.366
+      lr_point: 42.592
+    calibration_avi:
+      stratum: oncogene/missense
+      artefact: calibration_v0.2d42426e90.json
+      status: found
+      strength: supporting
+      lr_lower: 2.171
+      lr_point: 17.811
+    dev_case_carriers:
+    - case_id: TCGA-A6-5661-01
+      cancer_type: COAD
+      hypermutated: true
+    - case_id: P-0077333-T01-IM7
+      cancer_type: COAD
+      hypermutated: true
+    - case_id: P-0007688-T01-IM5
+      cancer_type: COAD
+      hypermutated: true
+    selection_expected: strong
+    selection_basis: Cancer Hotspots residue (hotspots_v2.xls; knowledge gold) -> strong by decision 4
+  - name: KRAS G12D
+    intogen_role: activating
+    calibration_role: oncogene
+    consequence: missense
+    avi:
+      status: found
+      cdf: 0.999294
+      raw: 1.648032
+    alphamissense_raw: 0.9984
+    calibration_alphamissense:
+      stratum: oncogene
+      artefact: calibration_v0.2d42426e90.json
+      status: found
+      strength: strong
+      lr_lower: 44.833
+      lr_point: 140.104
+    calibration_avi:
+      stratum: oncogene/missense
+      artefact: calibration_v0.2d42426e90.json
+      status: found
+      strength: moderate
+      lr_lower: 11.288
+      lr_point: 46.253
+    dev_case_carriers:
+    - case_id: P-0071646-T01-IM7
+      cancer_type: READ
+      hypermutated: false
+    - case_id: P-0046162-T01-IM6
+      cancer_type: IDC
+      hypermutated: true
+    selection_expected: strong
+    selection_basis: Cancer Hotspots residue (hotspots_v2.xls; knowledge gold) -> strong by decision 4
+  - name: TP53 R175H
+    intogen_role: LoF
+    calibration_role: tumour_suppressor
+    consequence: missense
+    avi:
+      status: found
+      cdf: 0.999197
+      raw: 1.61278
+    alphamissense_raw: 0.9857
+    calibration_alphamissense:
+      stratum: tumour_suppressor
+      artefact: calibration_v0.2d42426e90.json
+      status: found
+      strength: moderate
+      lr_lower: 11.298
+      lr_point: 51.091
+    calibration_avi:
+      stratum: tumour_suppressor/missense
+      artefact: calibration_v0.2d42426e90.json
+      status: found
+      strength: moderate
+      lr_lower: 6.932
+      lr_point: 15.936
+    dev_case_carriers:
+    - case_id: TCGA-DM-A1D9-01
+      cancer_type: COAD
+      hypermutated: false
+    selection_expected: strong
+    selection_basis: Cancer Hotspots residue (hotspots_v2.xls; knowledge gold) -> strong by decision 4
+  - name: EGFR L858R
+    intogen_role: activating
+    calibration_role: oncogene
+    consequence: missense
+    avi:
+      status: found
+      cdf: 0.998578
+      raw: 1.469759
+    alphamissense_raw: 0.9968
+    calibration_alphamissense:
+      stratum: oncogene
+      artefact: calibration_v0.2d42426e90.json
+      status: found
+      strength: strong
+      lr_lower: 24.018
+      lr_point: 56.042
+    calibration_avi:
+      stratum: oncogene/missense
+      artefact: calibration_v0.2d42426e90.json
+      status: found
+      strength: supporting
+      lr_lower: 2.171
+      lr_point: 17.811
+    dev_case_carriers:
+    - case_id: TCGA-86-8055-01
+      cancer_type: LUAD
+      hypermutated: false
+    selection_expected: strong
+    selection_basis: Cancer Hotspots residue (hotspots_v2.xls; knowledge gold) -> strong by decision 4
+  - name: PIK3CA H1047R
+    intogen_role: activating
+    calibration_role: oncogene
+    consequence: missense
+    avi:
+      status: found
+      cdf: 0.996184
+      raw: 0.98037
+    alphamissense_raw: 0.5381
+    calibration_alphamissense:
+      stratum: oncogene
+      artefact: calibration_v0.2d42426e90.json
+      status: found
+      strength: none
+      lr_lower: 0.347
+      lr_point: 2.013
+    calibration_avi:
+      stratum: oncogene/missense
+      artefact: calibration_v0.2d42426e90.json
+      status: found
+      strength: none
+      lr_lower: 0.135
+      lr_point: 1.131
+    dev_case_carriers:
+    - case_id: TCGA-D8-A143-01
+      cancer_type: BRCA
+      hypermutated: false
+    selection_expected: strong
+    selection_basis: Cancer Hotspots residue (hotspots_v2.xls; knowledge gold) -> strong by decision 4
+  - name: IDH1 R132H
+    intogen_role: activating
+    calibration_role: oncogene
+    consequence: missense
+    avi:
+      status: found
+      cdf: 0.996433
+      raw: 1.030351
+    alphamissense_raw: 0.992
+    calibration_alphamissense:
+      stratum: oncogene
+      artefact: calibration_v0.2d42426e90.json
+      status: found
+      strength: strong
+      lr_lower: 20.366
+      lr_point: 42.592
+    calibration_avi:
+      stratum: oncogene/missense
+      artefact: calibration_v0.2d42426e90.json
+      status: found
+      strength: none
+      lr_lower: 0.135
+      lr_point: 2.827
+    dev_case_carriers: []
+    selection_expected: null
+    selection_basis: 'n/a: no dev case carries this variant'
+  - name: TP53 P72R (common benign missense, rs1042522)
+    intogen_role: LoF
+    calibration_role: tumour_suppressor
+    consequence: missense
+    avi:
+      status: found
+      cdf: 0.964956
+      raw: 0.303841
+    alphamissense_raw: 0.0724
+    calibration_alphamissense:
+      stratum: tumour_suppressor
+      artefact: calibration_v0.2d42426e90.json
+      status: found
+      strength: none
+      lr_lower: 0.0
+      lr_point: 0.0
+    calibration_avi:
+      stratum: tumour_suppressor/missense
+      artefact: calibration_v0.2d42426e90.json
+      status: found
+      strength: none
+      lr_lower: 0.0
+      lr_point: 0.068
+    dev_case_carriers: []
+    selection_expected: null
+    selection_basis: 'n/a: no dev case carries this variant'
+  - name: PIK3CA R4P (ClinVar VUS in both snapshots)
+    intogen_role: activating
+    calibration_role: oncogene
+    consequence: missense
+    avi:
+      status: found
+      cdf: 0.997715
+      raw: 1.325409
+    alphamissense_raw: 0.6721
+    calibration_alphamissense:
+      stratum: oncogene
+      artefact: calibration_v0.2d42426e90.json
+      status: found
+      strength: none
+      lr_lower: 0.834
+      lr_point: 2.013
+    calibration_avi:
+      stratum: oncogene/missense
+      artefact: calibration_v0.2d42426e90.json
+      status: found
+      strength: none
+      lr_lower: 1.887
+      lr_point: 3.589
+    dev_case_carriers: []
+    selection_expected: null
+    selection_basis: 'n/a: no dev case carries this variant'
+  - name: ZFHX4 N1528K (missense on a transcript AlphaMissense does not score; TCGA call)
+    intogen_role: not_in_intogen
+    calibration_role: other
+    consequence: missense
+    avi:
+      status: found
+      cdf: 0.996243
+      raw: 0.991933
+    alphamissense_raw: null
+    calibration_avi:
+      stratum: other/missense
+      artefact: calibration_v0.2d42426e90.json
+      status: found
+      strength: none
+      lr_lower: 0.0
+      lr_point: 1.509
+    dev_case_carriers: []
+    selection_expected: null
+    selection_basis: 'n/a: no dev case carries this variant'
+  - name: OR4F5 V192V (absent from every source; TCGA call)
+    intogen_role: not_in_intogen
+    calibration_role: other
+    consequence: other
+    avi:
+      status: found
+      cdf: 0.917624
+      raw: 0.179876
+    alphamissense_raw: null
+    calibration_avi:
+      stratum: other/other
+      artefact: calibration_v0.2d42426e90.json
+      status: not_covered
+      strength: null
+      why: no calibration for this stratum
+    dev_case_carriers: []
+    selection_expected: null
+    selection_basis: 'n/a: no dev case carries this variant'
+  extra_variants:
+  - name: PTEN R130* (truncating tumour suppressor)
+    intogen_role: LoF
+    calibration_role: tumour_suppressor
+    consequence: truncating
+    avi:
+      status: found
+      cdf: 0.999938
+      raw: 2.396555
+    alphamissense_raw: null
+    calibration_avi:
+      stratum: tumour_suppressor/truncating
+      artefact: calibration_v0.2d42426e90.json
+      status: found
+      strength: none
+      lr_lower: 0.164
+      lr_point: 4.845
+    dev_case_carriers: []
+    variant:
+      chrom: chr10
+      pos: 87933147
+      ref: C
+      alt: T
+      gene: PTEN
+      protein_change: R130*
+    cancer_type: UCEC
+    codon: CGA>TGA
+    clinvar:
+      variation_id: '7819'
+      geneinfo_has_gene: true
+      mc_nonsense: true
+    selection_expected: null
+    selection_basis: 'n/a: no dev case carries this variant'
+  - name: APC R1450* (truncating, colorectal)
+    intogen_role: LoF
+    calibration_role: tumour_suppressor
+    consequence: truncating
+    avi:
+      status: found
+      cdf: 0.999741
+      raw: 2.110964
+    alphamissense_raw: null
+    calibration_avi:
+      stratum: tumour_suppressor/truncating
+      artefact: calibration_v0.2d42426e90.json
+      status: found
+      strength: none
+      lr_lower: 0.164
+      lr_point: 1.713
+    dev_case_carriers: []
+    variant:
+      chrom: chr5
+      pos: 112839942
+      ref: C
+      alt: T
+      gene: APC
+      protein_change: R1450*
+    cancer_type: COAD
+    codon: CGA>TGA
+    clinvar:
+      variation_id: '194585'
+      geneinfo_has_gene: true
+      mc_nonsense: true
+    selection_expected: null
+    selection_basis: 'n/a: no dev case carries this variant'
+  literature:
+    BRAF V600E:
+      litvar_ids:
+      - litvar@rs113488022##
+      pmids_total: 32324
+      kept_at_cutoff: 28657
+      after_cutoff: 3654
+      no_date: 13
+      quote:
+        pmid: '29019044'
+        quote: BRAF p.V600E is the most common mutation in papillary thyroid carcinoma, including the hobnail variant; recent and continuing studies are focused on defining other molecular anomalies that may be useful for prognostic stratification and may provide therapeutic targets.
+        source: raw efetch XML
+    KRAS G12D:
+      litvar_ids:
+      - litvar@rs121913529##
+      - litvar@#3845#p.G12D
+      pmids_total: 15421
+      kept_at_cutoff: 13621
+      after_cutoff: 1795
+      no_date: 5
+      quote:
+        pmid: '29083143'
+        quote: We applied our analysis algorithm to multiplexed droplet-based digital PCR data sets in both EvaGreen and probes-based schemes, and targeted the oncogenic BRAF V600E and KRAS G12D mutations.
+        source: raw efetch XML
+  splice_variant:
+    name: ZEB2 splice-site deletion (PCAWG, T2 splicing set, Kidney-RCC)
+    variant:
+      chrom: chr2
+      pos: 144430025
+      ref: CA
+      alt: '-'
+      gene: ZEB2
+    gene: ZEB2
+    tissue: UBERON:0002113
+    sequence_length: 1048576
+    backend: local
+    model_version_contains: a8f293a76ee73d5b57f3bf2ae146510589fcf187
+    splice_sites_max_abs_raw: 1.0
+    avi_status: not_covered
+    sources: 'data/processed/t2/splicing.parquet (in_maf_splice_site, MAF splice-site deletion); data/processed/alphagenome/t2_local.parquet (raw local-model output: SPLICE_SITES acceptor raw 1.0, protein-coding ZEB2); shard log.jsonl model_version; AVI from the raw Atlas client: ''Reference or alternate bases length > 1 not yet supported.'''

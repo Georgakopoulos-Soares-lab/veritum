@@ -1,0 +1,174 @@
+# Cohort cancer types -> AlphaGenome tissue / cell-type ontology terms (closest normal tissue or
+# cell of origin among the terms in AlphaGenome's human track metadata, checked against
+# `output_metadata()` of the API on 2026-11-07).
+#
+# Each value is a list of terms in priority order:
+# - the first term is THE tissue: RNA-seq, splice-site usage and splice junctions are read from
+#   its tracks (every first term has RNA-seq and splicing tracks);
+# - chromatin accessibility (DNase / ATAC) is read from the first term in the list that has an
+#   accessibility track (later terms are only accessibility fall-backs).
+# `[]` = no reasonable match (listed as unmatched by `veritum alphagenome tissues`).
+#
+# Term names (AlphaGenome biosample_name):
+#   UBERON:0000016 endocrine pancreas        UBERON:0000019 camera-type eye
+#   UBERON:0000056 ureter                    UBERON:0000458 endocervix
+#   UBERON:0000473 testis                    UBERON:0000945 stomach
+#   UBERON:0000955 brain                     UBERON:0000992 ovary
+#   UBERON:0000995 uterus                    UBERON:0001157 transverse colon
+#   UBERON:0001159 sigmoid colon             UBERON:0001255 urinary bladder
+#   UBERON:0001264 pancreas                  UBERON:0001723 tongue
+#   UBERON:0002037 cerebellum                UBERON:0002046 thyroid gland
+#   UBERON:0002048 lung                      UBERON:0002107 liver
+#   UBERON:0002113 kidney                    UBERON:0002190 subcutaneous adipose tissue
+#   UBERON:0002367 prostate gland            UBERON:0002369 adrenal gland
+#   UBERON:0002370 thymus                    UBERON:0002469 esophagus mucosa
+#   UBERON:0004550 gastroesophageal sphincter
+#   UBERON:0005033 mucosa of gallbladder     UBERON:0008367 breast epithelium
+#   UBERON:0010414 omental fat pad           UBERON:0012249 ectocervix
+#   CL:0000062 osteoblast                    CL:0000127 astrocyte
+#   CL:0000138 chondrocyte                   CL:0000236 B cell
+#   CL:0001059 common myeloid progenitor, CD34-positive
+#   CL:0002601 uterine smooth muscle cell    CL:0011019 mesothelial cell of epicardium
+#   CL:1000458 melanocyte of skin            CL:1001606 foreskin keratinocyte
+#   CL:2000045 foreskin melanocyte
+pcawg:
+  Biliary-AdenoCA: [UBERON:0005033]
+  Bladder-TCC: [UBERON:0001255, UBERON:0000056]
+  Bone-Benign: [CL:0000062, CL:0000138]
+  Bone-Epith: [CL:0000062, CL:0000138]
+  Bone-Osteosarc: [CL:0000062, CL:0000138]
+  Breast-AdenoCA: [UBERON:0008367]
+  Breast-DCIS: [UBERON:0008367]
+  Breast-LobularCA: [UBERON:0008367]
+  CNS-GBM: [CL:0000127]
+  CNS-Medullo: [UBERON:0002037]
+  CNS-Oligo: [UBERON:0000955]
+  CNS-PiloAstro: [CL:0000127]
+  Cervix-AdenoCA: [UBERON:0000458, UBERON:0000995]
+  Cervix-SCC: [UBERON:0012249, CL:1001606]
+  ColoRect-AdenoCA: [UBERON:0001157]
+  Eso-AdenoCA: [UBERON:0004550]
+  Head-SCC: [UBERON:0001723]
+  Kidney-ChRCC: [UBERON:0002113]
+  Kidney-RCC: [UBERON:0002113]
+  Liver-HCC: [UBERON:0002107]
+  Lung-AdenoCA: [UBERON:0002048]
+  Lung-SCC: [UBERON:0002048]
+  Lymph-BNHL: [CL:0000236]
+  Lymph-CLL: [CL:0000236]
+  Myeloid-AML: [CL:0001059]
+  Myeloid-MDS: [CL:0001059]
+  Myeloid-MPN: [CL:0001059]
+  Ovary-AdenoCA: [UBERON:0000992]
+  Panc-AdenoCA: [UBERON:0001264]
+  Panc-Endocrine: [UBERON:0000016, UBERON:0001264]
+  Prost-AdenoCA: [UBERON:0002367]
+  Skin-Melanoma: [CL:1000458, CL:2000045]
+  SoftTissue-Leiomyo: [CL:0002601, UBERON:0000995]
+  SoftTissue-Liposarc: [UBERON:0002190]
+  Stomach-AdenoCA: [UBERON:0000945]
+  Thy-AdenoCA: [UBERON:0002046]
+  Uterus-AdenoCA: [UBERON:0000995]
+tcga:
+  ACC: [UBERON:0002369]
+  BLCA: [UBERON:0001255, UBERON:0000056]
+  BRCA: [UBERON:0008367]
+  CESC: [UBERON:0012249, CL:1001606]
+  CHOL: [UBERON:0005033]
+  COAD: [UBERON:0001157]
+  DLBC: [CL:0000236]
+  ESCA: [UBERON:0002469]
+  GBM: [CL:0000127]
+  HNSC: [UBERON:0001723]
+  KICH: [UBERON:0002113]
+  KIRC: [UBERON:0002113]
+  KIRP: [UBERON:0002113]
+  LAML: [CL:0001059]
+  LGG: [UBERON:0000955]
+  LIHC: [UBERON:0002107]
+  LUAD: [UBERON:0002048]
+  LUSC: [UBERON:0002048]
+  MESO: [CL:0011019]
+  OV: [UBERON:0000992]
+  PAAD: [UBERON:0001264]
+  PCPG: [UBERON:0002369]
+  PRAD: [UBERON:0002367]
+  READ: [UBERON:0001159]
+  SARC: []  # sarcomas of many lineages; no single normal tissue
+  SKCM: [CL:1000458, CL:2000045]
+  STAD: [UBERON:0000945]
+  TGCT: [UBERON:0000473]
+  THCA: [UBERON:0002046]
+  THYM: [UBERON:0002370]
+  UCEC: [UBERON:0000995]
+  UCS: [UBERON:0000995]
+  UVM: [UBERON:0000019, CL:2000045]
+oncotree:  # MSK-CHORD ONCOTREE_CODE (five cancer types in MSK-CHORD)
+  # Breast
+  ACBC: [UBERON:0008367]
+  BNNOS: [UBERON:0008367]
+  BRAME: [UBERON:0008367]
+  BRCA: [UBERON:0008367]
+  BRCANOS: [UBERON:0008367]
+  BRCNOS: [UBERON:0008367]
+  CSNOS: [UBERON:0008367]
+  DCIS: [UBERON:0008367]
+  IDC: [UBERON:0008367]
+  ILC: [UBERON:0008367]
+  IMMC: [UBERON:0008367]
+  JSCB: [UBERON:0008367]
+  MASC: [UBERON:0008367]
+  MASCC: [UBERON:0008367]
+  MBC: [UBERON:0008367]
+  MCS: [UBERON:0008367]
+  MDLC: [UBERON:0008367]
+  MMBC: [UBERON:0008367]
+  MSCC: [UBERON:0008367]
+  PD: [UBERON:0008367]
+  SPC: [UBERON:0008367]
+  # Colorectal
+  CAIS: [UBERON:0001157]
+  CMC: [UBERON:0001157]
+  COAD: [UBERON:0001157]
+  COADREAD: [UBERON:0001157]
+  MACR: [UBERON:0001157]
+  READ: [UBERON:0001159]
+  SRCCR: [UBERON:0001157]
+  # Non-small cell lung (carcinoids and neuroendocrine tumors included: lung is the closest)
+  ALUCA: [UBERON:0002048]
+  BLCLC: [UBERON:0002048]
+  LAIS: [UBERON:0002048]
+  LCLC: [UBERON:0002048]
+  LECLC: [UBERON:0002048]
+  LNET: [UBERON:0002048]
+  LUACC: [UBERON:0002048]
+  LUAD: [UBERON:0002048]
+  LUAS: [UBERON:0002048]
+  LUCA: [UBERON:0002048]
+  LUMEC: [UBERON:0002048]
+  LUNE: [UBERON:0002048]
+  LUPC: [UBERON:0002048]
+  LUSC: [UBERON:0002048]
+  NSCLC: [UBERON:0002048]
+  NSCLCPD: [UBERON:0002048]
+  NUTCL: [UBERON:0002048]
+  PPB: [UBERON:0002048]
+  SARCL: [UBERON:0002048]
+  SPCC: [UBERON:0002048]
+  # Pancreas
+  IPMN: [UBERON:0001264]
+  ITPN: [UBERON:0001264]
+  MCN: [UBERON:0001264]
+  OSGCT: [UBERON:0001264]
+  PAAC: [UBERON:0001264]
+  PAAD: [UBERON:0001264]
+  PAASC: [UBERON:0001264]
+  PANEC: [UBERON:0000016, UBERON:0001264]
+  PANET: [UBERON:0000016, UBERON:0001264]
+  PB: [UBERON:0001264]
+  SPN: [UBERON:0001264]
+  UCP: [UBERON:0001264]
+  # Prostate
+  PRAD: [UBERON:0002367]
+  PRNE: [UBERON:0002367]
+  PRSCC: [UBERON:0002367]

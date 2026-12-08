@@ -1,0 +1,20 @@
+{
+  "sentences": {
+    "seed": 20261128,
+    "run": 1,
+    "quota_per_arm": 25,
+    "eligible": {
+      "1": 367,
+      "2": 1198,
+      "3": 1588,
+      "5": 1585
+    },
+    "picked": 100
+  },
+  "literature": {
+    "seed": 20261129,
+    "run": 1,
+    "eligible": 696,
+    "picked": 50
+  }
+}

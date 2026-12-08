@@ -1,0 +1,98 @@
+{
+  "report_id": "VERITUM-EXAMPLE-3-CCDC50-PCAWG-PAAD",
+  "schema_version": "1.2.0",
+  "query": {
+    "chrom": "chr3",
+    "pos": 191380826,
+    "ref": "A",
+    "alt": "T",
+    "gene": "CCDC50",
+    "protein_change": null
+  },
+  "variant": {
+    "chrom": "chr3",
+    "pos": 191380826,
+    "ref": "A",
+    "alt": "T",
+    "build": "GRCh38"
+  },
+  "sample_id": "DO33552",
+  "cancer_type": "PAAD",
+  "as_of": null,
+  "lines": [
+    {
+      "line_id": "L01",
+      "section": "measured",
+      "source": "PCAWG RNA-seq (T2 table)",
+      "source_record_id": "DO33552:ENSG00000152492",
+      "tool_call_id": "tc-s1-examples-c1e986b4",
+      "quote": null,
+      "record_date": "2020-02-05",
+      "direction": "not_assessed",
+      "strength": null,
+      "cancer_type_match": "same",
+      "text": "Measured in this tumor (PCAWG RNA-seq): CCDC50 expression z = -3.37 (FPKM-UQ 2.77), a low outlier; gene copy number 1.",
+      "therapies": null,
+      "match_level": null
+    }
+  ],
+  "not_covered": [],
+  "conflicts": [],
+  "summary": [
+    {
+      "sentence_id": "S01",
+      "text": "The tumor's measured CCDC50 expression is a low outlier.",
+      "cites": [
+        "L01"
+      ],
+      "kind": "finding"
+    },
+    {
+      "sentence_id": "S02",
+      "text": "The gene has one copy in this tumor, which may by itself lower its expression, so the measured value does not show what the splice-site variant does.",
+      "cites": [
+        "L01"
+      ],
+      "kind": "uncertainty"
+    }
+  ],
+  "verdicts": [],
+  "tool_calls": [
+    {
+      "id": "tc-s1-examples-c1e986b4",
+      "tool": "t2_expression_pair_example",
+      "tool_version": "t2_expression_pair_example/0+s1",
+      "inputs": {
+        "donor_id": "DO33552",
+        "gene_id": "ENSG00000152492"
+      },
+      "inputs_hash": "5310c803dd7d2b1ccfaf9fd0de416b9802075bf960c874a0d72a704e184e3dd0",
+      "outputs": {
+        "status": "found",
+        "table": "data/processed/t2/expression_pairs.parquet",
+        "donor_id": "DO33552",
+        "gene_id": "ENSG00000152492",
+        "gene_name": "CCDC50",
+        "zscore": -3.36595239495839,
+        "fpkm_uq": 2.77120171918,
+        "fpkm_decile": 8,
+        "pair_type": "outlier",
+        "copy_number": 1.0,
+        "reason": "expression outlier (z = -3.37, FPKM-UQ decile 8)",
+        "evidence": [],
+        "cache": {
+          "hit": false
+        }
+      },
+      "model_version": null,
+      "started_at": "2026-11-29T15:11:37.928328Z",
+      "finished_at": "2026-11-29T15:11:37.966925Z",
+      "as_of": null,
+      "data_release_date": null,
+      "freezable": null,
+      "released_after_cutoff": null
+    }
+  ],
+  "models": [],
+  "created_at": "2026-11-29T15:11:37.967002Z"
+}

@@ -1,0 +1,18 @@
+{
+  "note": "Produced by the committed fit code (src/veritum/tools/msi.py: fit, predict, confusion, as run by `veritum context fit-msi`) applied to the saved feature tables.",
+  "msk_chord_samples": 21795,
+  "msk_chord_instable": 699,
+  "msk_chord_fit": {
+    "tmb_min": 11.0,
+    "hp_fraction_min": 0.3,
+    "youden_j": 0.9468123241230362,
+    "n": 21795,
+    "positives": 699,
+    "tp": 671,
+    "fn": 28,
+    "tn": 20819,
+    "fp": 277,
+    "sensitivity": 0.9599427753934192,
+    "specificity": 0.986869548729617
+  }
+}

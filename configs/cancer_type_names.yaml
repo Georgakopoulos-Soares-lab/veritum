@@ -1,0 +1,64 @@
+# Cancer-type match of a line (veritum.collector.cancer_match).
+# A record's disease or condition name (CIViC disease, ClinVar condition) is compared with the
+# report's cancer type (OncoTree / TCGA code), case-insensitively:
+#   same  - the name contains one of the code's terms below;
+#   any   - the whole name is a pan-cancer term (`pan_cancer`, exact match), or the source is
+#           pan-cancer by design (Cancer Hotspots);
+#   other - the code has terms and the name matches none of them;
+#   not_applicable - the code is not listed here (no claim is made), or the line is not about
+#                    a disease (predictions, population frequency, literature).
+# Terms are deliberately broad keywords (e.g. LUAD matches "lung"); this is a coarse match,
+# shown to the reader, not a diagnosis mapping.
+pan_cancer:
+  - cancer
+  - solid tumor
+  - neoplasm
+  - malignant tumor
+  - hereditary cancer-predisposing syndrome
+  - tumor predisposition syndrome
+codes:
+  ACC: [adrenocortical, adrenal cortex]
+  BLCA: [bladder, urothelial]
+  BRCA: [breast]
+  CESC: [cervical, cervix]
+  CHOL: [cholangiocarcinoma, bile duct, biliary]
+  COAD: [colorectal, colon]
+  READ: [colorectal, rectal, rectum]
+  COADREAD: [colorectal, colon, rectal, rectum, large intestine]
+  DLBC: [diffuse large b-cell, b-cell lymphoma]
+  DLBCLNOS: [diffuse large b-cell, b-cell lymphoma]
+  ESCA: [esophag, oesophag]
+  GBM: [glioblastoma, glioma]
+  HNSC: [head and neck, oral, larynx, laryngeal, pharyn, tongue]
+  KICH: [chromophobe, renal cell, kidney]
+  KIRC: [clear cell renal, renal cell, kidney]
+  CCRCC: [clear cell renal, renal cell, kidney]
+  KIRP: [papillary renal, renal cell, kidney]
+  LAML: [acute myeloid leukemia, aml]
+  AML: [acute myeloid leukemia, aml]
+  LGG: [low grade glioma, lower grade glioma, astrocytoma, oligodendroglioma, glioma]
+  LIHC: [hepatocellular, liver]
+  HCC: [hepatocellular, liver]
+  LUAD: [lung adenocarcinoma, non-small cell lung, lung]
+  LUSC: [lung squamous, non-small cell lung, lung]
+  NSCLC: [non-small cell lung, lung]
+  MESO: [mesothelioma]
+  OV: [ovarian, ovary]
+  HGSOC: [ovarian, ovary]
+  PAAD: [pancrea]
+  PCPG: [pheochromocytoma, paraganglioma]
+  PRAD: [prostate]
+  SARC: [sarcoma]
+  SKCM: [melanoma]
+  MEL: [melanoma]
+  STAD: [stomach, gastric]
+  TGCT: [germ cell, testicular, seminoma]
+  THCA: [thyroid]
+  THYM: [thymoma, thymic]
+  UCEC: [endometri, uterine, uterus]
+  UCS: [carcinosarcoma, uterine, uterus]
+  UVM: [uveal melanoma, uveal]
+  CLL: [chronic lymphocytic leukemia, cll]
+  BNHL: [b-cell lymphoma, non-hodgkin, lymphoma]
+  MBN: [b-cell lymphoma, non-hodgkin, lymphoma]
+  RCC: [renal cell, kidney]

@@ -1,0 +1,51 @@
+# Dated knowledge-base snapshots for the time-split task (T1).
+# `as_of` picks the latest snapshot whose date is on or before it; a date before the first
+# snapshot is an error. Change the dates here once the LLMs are chosen: the evaluation window
+# must start after their training cutoff. Files are registered as downloads from this list
+# (src/veritum/ingest/sources.py), so edit here, then run `veritum data fetch clinvar civic`.
+#
+# ClinVar: first weekly GRCh38 VCF release on or after each target date
+# (https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38/archive_2.0/<year>/), plus the current file.
+# CIViC: monthly release folders (https://civicdb.org/downloads/<DD-Mon-YYYY>/), plus the nightly.
+clinvar:
+  - {date: 2024-01-07, release: "20240107"}
+  - {date: 2025-01-06, release: "20250106"}
+  - {date: 2025-07-06, release: "20250706"}
+  - {date: 2026-01-04, release: "20260104"}
+  - {date: 2026-07-06, release: "20260706"}  # first weekly release after the LLMs' June 2026 cutoff
+  # Pinned normal-mode release (amendment 2026-11-20): runs without a cut-off use this file, the
+  # one the system was validated on (was `current`; md5 d10e4ce3... = NCBI's clinvar_20261101).
+  - {date: 2026-11-01, release: "20261101"}
+  # T1 label snapshot only (never served by the tools): clinvar.vcf.gz = clinvar_20261115.
+  - {date: 2026-11-15, release: current, label_only: true}
+civic:
+  - {date: 2024-01-01, release: 01-Jan-2024}
+  - {date: 2025-01-01, release: 01-Jan-2025}
+  - {date: 2025-07-01, release: 01-Jul-2025}
+  - {date: 2026-01-01, release: 01-Jan-2026}
+  - {date: 2026-07-01, release: 01-Jul-2026}
+  # Pinned normal-mode release (amendment 2026-11-20): the nightly downloaded 2026-11-07, the one
+  # the system was validated on, kept in data/raw/civic/nightly-2026-11-07/.
+  - {date: 2026-11-07, release: nightly-2026-11-07}
+  # T1 label snapshot only (never served by the tools): the nightly downloaded 2026-11-19.
+  - {date: 2026-11-19, release: nightly, label_only: true}
+  # Fresh-item count only (never served by the tools): the nightly downloaded
+  # 2026-11-21, kept in data/raw/civic/nightly-2026-11-21/.
+  - {date: 2026-11-21, release: nightly-2026-11-21, label_only: true}
+
+# T1 cut-off options (time-freeze; docs/collector.md). A T1 run's as_of must be one of `cutoffs`.
+# earliest_cutoff is after every static source's release (IntOGen 2024-09-20, MSK-CHORD 2024;
+# checked against tools/releases.yaml). The 2024 snapshots above are kept as files but are not
+# T1 cut-offs; each cut-off is served by the ClinVar and CIViC snapshots on or before it, both
+# dated on or after earliest_cutoff, and has newer snapshots for the labels. Loading fails if
+# any of this is broken (tools/runconfig.py).
+t1:
+  earliest_cutoff: 2025-01-01
+  cutoffs: [2025-01-06, 2025-07-06, 2026-01-04, 2026-07-06]
+
+# MaveDB has no dated snapshots: it serves its current API. The release is pinned here like a
+# snapshot (decided 2026-11-22): the tool version (and so the cache key) uses this release,
+# with no version request per call. A cache miss asks the live API, records the release it
+# actually served (`mavedb_release_served`) and flags a mismatch (`mavedb_release_mismatch`).
+mavedb:
+  pinned_release: "2026.3.2"  # the release the seeded cached results come from

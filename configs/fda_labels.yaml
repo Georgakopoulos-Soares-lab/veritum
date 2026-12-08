@@ -1,0 +1,75 @@
+# FDA label extraction (veritum.tools.fda_labels; brief S3 Part C). Deterministic only, no LLM.
+#
+# The label index keeps oncology labels (Indications and Usage names a cancer term) whose
+# indication text names a biomarker: a gene symbol of the 640 cancer genes or an alias below,
+# followed (or preceded) by a variant pattern. Each indication sentence is parsed into biomarker
+# mentions: exact changes (V600E), codon classes (V600, "codon 12"), exon classes ("exon 19
+# deletions", "exon 20 insertion"), gene-level mutations ("PIK3CA-mutated"), fusions or
+# expression ("ALK-positive", "HER2-overexpressing": never matched to a small variant), and
+# wild-type or absence requirements ("RAS wild-type", "with no EGFR ... aberrations").
+
+# Words in Indications and Usage that make a label an oncology label.
+oncology_terms: [cancer, carcinoma, tumor, tumors, leukemia, lymphoma, myeloma, melanoma, sarcoma,
+                 neoplasm, neoplasms, glioma, astrocytoma, oligodendroglioma, mastocytosis,
+                 myelodysplastic, myelofibrosis, nsclc, gist, mcrc, crc, cholangiocarcinoma,
+                 mesothelioma, neuroblastoma, blastoma]
+
+# Aliases used in labels -> HGNC symbols (case-sensitive, whole words).
+gene_aliases:
+  HER2: [ERBB2]
+  BRCA: [BRCA1, BRCA2]
+  gBRCA: [BRCA1, BRCA2]
+  BRCAm: [BRCA1, BRCA2]
+  gBRCAm: [BRCA1, BRCA2]
+  RAS: [KRAS, NRAS]
+  Ras: [KRAS, NRAS]
+  K-Ras: [KRAS]
+  K-RAS: [KRAS]
+  N-Ras: [NRAS]
+  NTRK: [NTRK1, NTRK2, NTRK3]
+  Kit: [KIT]
+  c-Kit: [KIT]
+  BCR-ABL: [BCR, ABL1]
+  BCR-ABL1: [BCR, ABL1]
+
+# A sentence containing one of these phrases (lower case) is not parsed: it states a condition
+# that is not this drug's indication or limitation for a variant.
+skip_phrases:
+  - should have disease progression on fda-approved therapy
+  - should have disease progression on fda approved therapy
+  - not been established
+  - not established
+  - approved under accelerated approval based on
+  - if braf v600
+  - status is unknown
+  - mutation status unknown
+  - mutational status unknown
+  - if ras wild-type
+  - if kras wild-type
+  - if braf wild-type
+  - if egfr wild-type
+
+# A gene-level mention preceded by one of these words excludes the listed changes: afatinib is
+# indicated for "non-resistant EGFR mutations"; its label names T790M as resistant (Clinical
+# Pharmacology 12.1), and C797S is the osimertinib-resistance mutation (reviewed by hand, S3).
+qualifier_exclusions:
+  non-resistant: {EGFR: [T790M, C797S]}
+
+# Phrases that make a sentence a limitation ("not indicated"): a positive mention there gives
+# direction not_indicated; text after "unless" (an exception) is not parsed.
+not_indicated_phrases: [not indicated, is not recommended]
+
+# Partner drugs read after "in combination with" in a sensitivity sentence (besides every drug
+# of the label index); normalized names. Regimen names are kept as written (lower case).
+partner_drugs: [carboplatin, cisplatin, pemetrexed, paclitaxel, nab-paclitaxel, docetaxel,
+                oxaliplatin, irinotecan, capecitabine, fluorouracil, gemcitabine, bevacizumab,
+                cetuximab, panitumumab, trastuzumab, pertuzumab, fulvestrant, letrozole,
+                anastrozole, exemestane, tamoxifen, goserelin, leuprolide, azacitidine,
+                decitabine, cytarabine, daunorubicin, venetoclax, rituximab, binimetinib,
+                cobimetinib, trametinib, vemurafenib, dabrafenib, encorafenib, sotorasib,
+                adagrasib, lazertinib, amivantamab, nivolumab, ipilimumab, pembrolizumab,
+                durvalumab, tremelimumab, lenvatinib, abiraterone, prednisone, everolimus,
+                palbociclib, ribociclib, abemaciclib, inavolisib, folfox, folfiri]
+
+# Exons of the canonical transcript (GENCODE v46) are numbered from the 5' end; a variant's
+# exon is the exon holding the first codon of its protein change.

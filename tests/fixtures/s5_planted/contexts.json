@@ -1,0 +1,2682 @@
+{
+ "TCGA_TCGA-22-5473-01_chr7_152182985_T_A": {
+  "report_id": "VR-chr7-152182985-T-A_LUSC_TCGA-22-5473-01",
+  "query": {
+   "gene": "KMT2C",
+   "protein_change": "K1752*",
+   "cancer_type": "LUSC",
+   "variant": "chr7:152182985:T:A"
+  },
+  "lines": [
+   {
+    "line_id": "L01",
+    "section": "known",
+    "source": "IntOGen 2024",
+    "source_record_id": "IntOGen:KMT2C",
+    "tool_call_id": "tc-20261123T162846Z-15da9f-d9afaed8",
+    "quote": null,
+    "record_date": "2024-09-20",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "IntOGen 2024 lists KMT2C as a driver gene (role LoF) in 79 cohort(s) of 39 cancer type(s) (ACC, ACYC, AML, ANSC, BCC, BLCA and 33 more); listed in LUSC. A gene-level record, not an assessment of this variant.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L02",
+    "section": "predicted",
+    "source": "AlphaGenome",
+    "source_record_id": "ATAC:UBERON:0002048 ATAC-seq",
+    "tool_call_id": "tc-20261123T162846Z-15da9f-b01be2bb",
+    "quote": null,
+    "record_date": "2025-06-25",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "Predicted by AlphaGenome (AlphaGenome API ALL_FOLDS (alphagenome client 0.11.0)) in lung (UBERON:0002048): AlphaGenome ATAC accessibility change at the variant in lung: 0.021238 (quantile 0.608767) Not calibrated for oncogenicity.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L03",
+    "section": "predicted",
+    "source": "AlphaGenome AVI",
+    "source_record_id": "AVI:chr7:152182985:T>A",
+    "tool_call_id": "tc-20261123T162846Z-15da9f-6f1d9190",
+    "quote": null,
+    "record_date": "2026-09-08",
+    "direction": "not_assessed",
+    "strength": "none",
+    "cancer_type_match": "not_applicable",
+    "text": "Predicted by AlphaGenome Variant Impact (AVI; AlphaGenome Atlas AVI (Cheng et al. 2026); alphagenome client 0.11.0): Phred 35.6, percentile 0.9997, top 0.0275% of genome-wide SNVs; calibrated for oncogenicity (avi calibration, gene role tumor suppressor, stratum tumour suppressor/truncating): likelihood ratio 1.59 (95% lower bound 0.153), strength none.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L04",
+    "section": "predicted",
+    "source": "AlphaGenome",
+    "source_record_id": "ENSG00000055609:RNA_SEQ:UBERON:0002048",
+    "tool_call_id": "tc-20261123T162846Z-15da9f-b01be2bb",
+    "quote": null,
+    "record_date": "2025-06-25",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "Predicted by AlphaGenome (AlphaGenome API ALL_FOLDS (alphagenome client 0.11.0)) in lung (UBERON:0002048): AlphaGenome RNA-seq log fold change (alt vs ref) for KMT2C in lung: mean -0.0008 over 2 track(s), max |quantile| 0.53426 Not calibrated for oncogenicity.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L05",
+    "section": "predicted",
+    "source": "AlphaGenome",
+    "source_record_id": "ENSG00000055609:SPLICE_JUNCTIONS:UBERON:0002048",
+    "tool_call_id": "tc-20261123T162846Z-15da9f-b01be2bb",
+    "quote": null,
+    "record_date": "2025-06-25",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "Predicted by AlphaGenome (AlphaGenome API ALL_FOLDS (alphagenome client 0.11.0)) in lung (UBERON:0002048): AlphaGenome splice junctions score for KMT2C in lung: max |score| 1.044140, max |quantile| 0.999574 Not calibrated for oncogenicity.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L06",
+    "section": "predicted",
+    "source": "AlphaGenome",
+    "source_record_id": "ENSG00000055609:SPLICE_SITES",
+    "tool_call_id": "tc-20261123T162846Z-15da9f-b01be2bb",
+    "quote": null,
+    "record_date": "2025-06-25",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Predicted by AlphaGenome (AlphaGenome API ALL_FOLDS (alphagenome client 0.11.0)): AlphaGenome splice sites score for KMT2C: max |score| 0.028562, max |quantile| 0.955591 Not calibrated for oncogenicity.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L07",
+    "section": "predicted",
+    "source": "AlphaGenome",
+    "source_record_id": "ENSG00000055609:SPLICE_SITE_USAGE:UBERON:0002048",
+    "tool_call_id": "tc-20261123T162846Z-15da9f-b01be2bb",
+    "quote": null,
+    "record_date": "2025-06-25",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "Predicted by AlphaGenome (AlphaGenome API ALL_FOLDS (alphagenome client 0.11.0)) in lung (UBERON:0002048): AlphaGenome splice site usage score for KMT2C in lung: max |score| 0.017578, max |quantile| 0.989764 Not calibrated for oncogenicity.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L08",
+    "section": "tumor_context",
+    "source": "tumor context",
+    "source_record_id": "TCGA-22-5473-01:context",
+    "tool_call_id": "tc-20261123T162846Z-15da9f-2d51ff5e",
+    "quote": null,
+    "record_date": "2024-05-13",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "Tumor context of TCGA-22-5473-01 (TCGA, LUSC): 1,039 calls; TMB 22.3/Mb (MC3 PASS nonsynonymous / 30 Mb); MSI MSS (mutation_based); APOBEC TCW fraction 0.23, C>T at CpG 0.095, homopolymer indel fraction 0.045; POLE exonuclease-domain mutation: none listed.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L09",
+    "section": "tumor_context",
+    "source": "selection",
+    "source_record_id": "TCGA-22-5473-01:selection",
+    "tool_call_id": "tc-20261123T162846Z-15da9f-13f237cc",
+    "quote": null,
+    "record_date": "2026-11-23",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "Selection in TCGA-22-5473-01: level moderate (moderate: observed 1 vs expected 0.0997 (model b), p 0.095; IntOGen driver gene (this cancer type) with a high-impact hit); a comparison with the sample's mutational background, kept separate from impact.",
+    "therapies": null,
+    "match_level": null
+   }
+  ],
+  "not_covered": [
+   [
+    "Cancer Hotspots v2",
+    "not_found"
+   ],
+   [
+    "ClinVar",
+    "not_found"
+   ],
+   [
+    "CIViC",
+    "not_found"
+   ],
+   [
+    "AlphaMissense",
+    "not_covered"
+   ],
+   [
+    "MaveDB",
+    "not_covered"
+   ],
+   [
+    "PCAWG RNA-seq",
+    "not_covered"
+   ],
+   [
+    "gnomAD v4.1",
+    "not_found"
+   ],
+   [
+    "LitVar2",
+    "not_found"
+   ],
+   [
+    "CIViC (therapy items)",
+    "not_found"
+   ],
+   [
+    "FDA label (openFDA)",
+    "not_found"
+   ]
+  ],
+  "conflicts": []
+ },
+ "TCGA_TCGA-43-3920-01_chr10_87957951_C_T": {
+  "report_id": "VR-chr10-87957951-C-T_LUSC_TCGA-43-3920-01",
+  "query": {
+   "gene": "PTEN",
+   "protein_change": "Q245*",
+   "cancer_type": "LUSC",
+   "variant": "chr10:87957951:C:T"
+  },
+  "lines": [
+   {
+    "line_id": "L01",
+    "section": "known",
+    "source": "IntOGen 2024",
+    "source_record_id": "IntOGen:PTEN",
+    "tool_call_id": "tc-20261123T162910Z-abd662-ab4b938d",
+    "quote": null,
+    "record_date": "2024-09-20",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "IntOGen 2024 lists PTEN as a driver gene (role LoF) in 78 cohort(s) of 38 cancer type(s) (ANGS, BLCA, BRCA, CCRCC, CEAD, CESC and 32 more); listed in LUSC. A gene-level record, not an assessment of this variant.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L02",
+    "section": "known",
+    "source": "ClinVar oncogenicity",
+    "source_record_id": "VCV000186396",
+    "tool_call_id": "tc-20261123T162910Z-abd662-3f5da549",
+    "quote": null,
+    "record_date": "2026-11-01",
+    "direction": "supports_oncogenic",
+    "strength": null,
+    "cancer_type_match": "any",
+    "text": "ClinVar oncogenicity: Likely oncogenic (1\u2605, criteria provided, single submitter), conditions: Neoplasm; VCV000186396, snapshot 20261101.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L03",
+    "section": "germline",
+    "source": "ClinVar germline",
+    "source_record_id": "VCV000186396",
+    "tool_call_id": "tc-20261123T162910Z-abd662-3f5da549",
+    "quote": null,
+    "record_date": "2026-11-01",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "any",
+    "text": "ClinVar germline: Pathogenic (2\u2605, criteria provided, multiple submitters, no conflicts), conditions: Hereditary cancer-predisposing syndrome, not provided, PTEN hamartoma tumor syndrome, Macrocephaly-autism syndrome and 1 more; VCV000186396, snapshot 20261101; germline evidence, not somatic oncogenicity evidence.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L04",
+    "section": "predicted",
+    "source": "AlphaGenome AVI",
+    "source_record_id": "AVI:chr10:87957951:C>T",
+    "tool_call_id": "tc-20261123T162910Z-abd662-1180fdbc",
+    "quote": null,
+    "record_date": "2026-09-08",
+    "direction": "not_assessed",
+    "strength": "none",
+    "cancer_type_match": "not_applicable",
+    "text": "Predicted by AlphaGenome Variant Impact (AVI; AlphaGenome Atlas AVI (Cheng et al. 2026); alphagenome client 0.11.0): Phred 39.8, percentile 0.9999, top 0.0105% of genome-wide SNVs; calibrated for oncogenicity (avi calibration, gene role tumor suppressor, stratum tumour suppressor/truncating): likelihood ratio 1.59 (95% lower bound 0.153), strength none.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L05",
+    "section": "measured",
+    "source": "MaveDB",
+    "source_record_id": "urn:mavedb:00000054-a-1#4215",
+    "tool_call_id": "tc-20261123T162910Z-abd662-7375b868",
+    "quote": null,
+    "record_date": "2026-11-23",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Measured in a functional assay (MaveDB): MaveDB urn:mavedb:00000054-a-1 (PTEN lipid phosphatase scores): PTEN p.Gln245Ter score -4.59; ExCALIBR calibration (superseded 2026-10-20): PS3 Very Strong (8) (research use only); ExCALIBR calibration (ClinVar 2018) (superseded 2026-10-20): PS3 Very Strong (8) (research use only); IGVF Coding Variant Focus Group: Abnormal; ExCALIBR calibration: PS3 Very Strong (8) (research use only); IGVF Coding Variant Focus Group -- Controls: All Variants (superseded 2026-10-20): Truncation-like; Investigator-provided functional classes: Truncation-like; PubMed 297\u2026",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L06",
+    "section": "tumor_context",
+    "source": "tumor context",
+    "source_record_id": "TCGA-43-3920-01:context",
+    "tool_call_id": "tc-20261123T162910Z-abd662-80d8a4b0",
+    "quote": null,
+    "record_date": "2024-05-13",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "Tumor context of TCGA-43-3920-01 (TCGA, LUSC): 342 calls; TMB 7.8/Mb (MC3 PASS nonsynonymous / 30 Mb); MSI MSS (mutation_based); APOBEC TCW fraction 0.2, C>T at CpG 0.053, homopolymer indel fraction 0; POLE exonuclease-domain mutation: none listed.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L07",
+    "section": "tumor_context",
+    "source": "selection",
+    "source_record_id": "TCGA-43-3920-01:selection",
+    "tool_call_id": "tc-20261123T162910Z-abd662-f859522e",
+    "quote": null,
+    "record_date": "2026-11-23",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "Selection in TCGA-43-3920-01: level strong (strong: ClinVar oncogenic); a comparison with the sample's mutational background, kept separate from impact.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L08",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:29127303:body:7514",
+    "tool_call_id": "tc-20261123T162910Z-abd662-63cf15f1",
+    "quote": {
+     "identifier": "PMID:29127303",
+     "sentence": "We identified six mutations in the phosphatase domain (p.A86T, p.R130*, p.R130Q(2), p.F145I, p.Q171*) and six mutations in the C2 domain (p.G209A, p.F215C, p.K263*,\u00a0p.Q245*, p.F257S, p.VL317fs) of the tumour repressor PTEN (Supplementary Fig.\u00a02A).",
+     "field": "body",
+     "start": 7514,
+     "end": 7761,
+     "verification": "verified"
+    },
+    "record_date": "2017-11-10",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:29127303 (article, 2017-11-10): a verified sentence from the body mentions the exact change ('Q245*') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L09",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:37046732:body:18565",
+    "tool_call_id": "tc-20261123T162910Z-abd662-7cc1873c",
+    "quote": {
+     "identifier": "PMID:37046732",
+     "sentence": "One of our patients carried concurrent somatic mutations in PTEN (p.Q245*), AKT (p.P51L) and TP53 (p.R175H), demonstrating an overall survival of 32.2 months, in line with the median OS of epithelioid MPM.",
+     "field": "body",
+     "start": 18565,
+     "end": 18770,
+     "verification": "verified"
+    },
+    "record_date": "2023-03-30",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:37046732 (article, 2023-03-30): a verified sentence from the body mentions the exact change ('Q245*') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L10",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:42765697:abstract:734",
+    "tool_call_id": "tc-20261123T162910Z-abd662-3955f8ea",
+    "quote": {
+     "identifier": "PMID:42765697",
+     "sentence": "RESULTS: PTEN alterations were identified in 25.0% (3/12) of tumors, encompassing four truncating mutations (p.W111*, p.Q171*, p.Q245*, p.R335*) and three missense variants (p.R130Q, p.E394G, p.D395V).",
+     "field": "abstract",
+     "start": 734,
+     "end": 935,
+     "verification": "verified"
+    },
+    "record_date": "2026-09-21",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:42765697 (article, 2026-09-21): a verified sentence from the abstract mentions the exact change ('Q245*') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L11",
+    "section": "therapy",
+    "source": "FDA label (openFDA)",
+    "source_record_id": "d698c106-2322-401e-b738-cbd83c843ecf:v14",
+    "tool_call_id": "tc-20261123T162910Z-abd662-5a806068",
+    "quote": null,
+    "record_date": "2026-09-16",
+    "direction": "sensitivity",
+    "strength": null,
+    "cancer_type_match": "other",
+    "text": "FDA label (openFDA): TRUQAP (CAPIVASERTIB), set ID d698c106-2322-401e-b738-cbd83c843ecf v14, effective 2026-09-16: indicated for 'PTEN -alteration'; the label names the gene at gene level; it does not list which variants qualify; therapies: capivasertib + fulvestrant. Label text: \"1.1 HR-Positive, HER2-Negative Locally Advanced or Metastatic Breast Cancer TRUQAP, in combination with fulvestrant, is indicated for the treatment of adult patients with hormone receptor (HR)-positive, human epidermal growth factor receptor 2 (HER2)-negative, locally advanced or metastatic breast cancer with one or\u2026",
+    "therapies": [
+     "capivasertib + fulvestrant"
+    ],
+    "match_level": "gene"
+   }
+  ],
+  "not_covered": [
+   [
+    "Cancer Hotspots v2",
+    "not_found"
+   ],
+   [
+    "CIViC",
+    "not_found"
+   ],
+   [
+    "AlphaMissense",
+    "not_covered"
+   ],
+   [
+    "AlphaGenome",
+    "not_covered"
+   ],
+   [
+    "PCAWG RNA-seq",
+    "not_covered"
+   ],
+   [
+    "gnomAD v4.1",
+    "not_found"
+   ],
+   [
+    "literature PMID:31929516",
+    "not_found"
+   ],
+   [
+    "literature PMID:28424201",
+    "not_found"
+   ],
+   [
+    "literature PMID:25695693",
+    "not_found"
+   ],
+   [
+    "CIViC (therapy items)",
+    "not_found"
+   ]
+  ],
+  "conflicts": []
+ },
+ "TCGA_TCGA-55-8092-01_chr7_140781602_C_G": {
+  "report_id": "VR-chr7-140781602-C-G_LUAD_TCGA-55-8092-01",
+  "query": {
+   "gene": "BRAF",
+   "protein_change": "G469A",
+   "cancer_type": "LUAD",
+   "variant": "chr7:140781602:C:G"
+  },
+  "lines": [
+   {
+    "line_id": "L01",
+    "section": "known",
+    "source": "Cancer Hotspots v2",
+    "source_record_id": "BRAF:G469",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-6a376f79",
+    "quote": null,
+    "record_date": "2018-12-14",
+    "direction": "supports_oncogenic",
+    "strength": null,
+    "cancer_type_match": "any",
+    "text": "Cancer Hotspots v2: BRAF G469 is a single residue hotspot (q = 3.7e-82; 61 mutations at the residue in 24592 samples, 34 of them G469A).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L02",
+    "section": "known",
+    "source": "IntOGen 2024",
+    "source_record_id": "IntOGen:BRAF",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-7d70d373",
+    "quote": null,
+    "record_date": "2024-09-20",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "IntOGen 2024 lists BRAF as a driver gene (role activating) in 57 cohort(s) of 28 cancer type(s) (BLCA, BRCA, CHOL, CLLSLL, COAD, COADREAD and 22 more); listed in LUAD. A gene-level record, not an assessment of this variant.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L03",
+    "section": "known",
+    "source": "ClinVar oncogenicity",
+    "source_record_id": "VCV000013971",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-e12d77a2",
+    "quote": null,
+    "record_date": "2026-11-01",
+    "direction": "supports_oncogenic",
+    "strength": null,
+    "cancer_type_match": "any",
+    "text": "ClinVar oncogenicity: Oncogenic (1\u2605, criteria provided, single submitter), conditions: Neoplasm; VCV000013971, snapshot 20261101.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L04",
+    "section": "known",
+    "source": "ClinVar somatic clinical impact",
+    "source_record_id": "VCV000013971",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-e12d77a2",
+    "quote": null,
+    "record_date": "2026-11-01",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "other",
+    "text": "ClinVar somatic clinical impact: Tier I - Strong (1\u2605, criteria provided, single submitter), conditions: Ganglioglioma, Neuroblastoma, Nasopharyngeal carcinoma; VCV000013971, snapshot 20261101.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L05",
+    "section": "germline",
+    "source": "ClinVar germline",
+    "source_record_id": "VCV000013971",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-e12d77a2",
+    "quote": null,
+    "record_date": "2026-11-01",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "ClinVar germline: Pathogenic (1\u2605, criteria provided, single submitter), conditions: Non-Hodgkin lymphoma, Non-small cell lung carcinoma; VCV000013971, snapshot 20261101; germline evidence, not somatic oncogenicity evidence.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L06",
+    "section": "predicted",
+    "source": "AlphaGenome AVI",
+    "source_record_id": "AVI:chr7:140781602:C>G",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-fc49aa9e",
+    "quote": null,
+    "record_date": "2026-09-08",
+    "direction": "supports_oncogenic",
+    "strength": "moderate",
+    "cancer_type_match": "not_applicable",
+    "text": "Predicted by AlphaGenome Variant Impact (AVI; AlphaGenome Atlas AVI (Cheng et al. 2026); alphagenome client 0.11.0): Phred 29.1, percentile 0.9988, top 0.123% of genome-wide SNVs; calibrated for oncogenicity (avi calibration, gene role oncogene, stratum oncogene/missense): likelihood ratio 26.3 (95% lower bound 10.5), strength moderate.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L07",
+    "section": "predicted",
+    "source": "AlphaMissense",
+    "source_record_id": "AlphaMissense:P15056:G469A",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-2609a76c",
+    "quote": null,
+    "record_date": "2023-09-19",
+    "direction": "supports_oncogenic",
+    "strength": "strong",
+    "cancer_type_match": "not_applicable",
+    "text": "Predicted by AlphaMissense (AlphaMissense (Cheng et al. 2023), hg38 file sha256:0516cfd71c07): pathogenicity 0.998 (class pathogenic) for G469A on ENST00000646891.1; calibrated for oncogenicity (alphamissense calibration, gene role oncogene, stratum oncogene): likelihood ratio 126 (95% lower bound 32.4), strength strong.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L08",
+    "section": "measured",
+    "source": "MaveDB",
+    "source_record_id": "urn:mavedb:00001315-0-1#1630",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-eba0e6a5",
+    "quote": null,
+    "record_date": "2026-11-23",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Measured in a functional assay (MaveDB): MaveDB urn:mavedb:00001315-0-1 (BRAF abundance \u2014 SOS1 activation (standardized)): BRAF p.Gly469Ala score 0.6208; Crossref 10.64898/2026.10.04.756099 Not calibrated for oncogenicity.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L09",
+    "section": "measured",
+    "source": "MaveDB",
+    "source_record_id": "urn:mavedb:00001315-0-2#1636",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-eba0e6a5",
+    "quote": null,
+    "record_date": "2026-11-23",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Measured in a functional assay (MaveDB): MaveDB urn:mavedb:00001315-0-2 (BRAF abundance \u2014 HSP90i (standardized)): BRAF p.Gly469Ala score 0.2461; Crossref 10.64898/2026.10.04.756099 Not calibrated for oncogenicity.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L10",
+    "section": "measured",
+    "source": "MaveDB",
+    "source_record_id": "urn:mavedb:00001315-0-3#1639",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-eba0e6a5",
+    "quote": null,
+    "record_date": "2026-11-23",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Measured in a functional assay (MaveDB): MaveDB urn:mavedb:00001315-0-3 (BRAF abundance \u2014 baseline (standardized)): BRAF p.Gly469Ala score 0.6991; Crossref 10.64898/2026.10.04.756099 Not calibrated for oncogenicity.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L11",
+    "section": "measured",
+    "source": "MaveDB",
+    "source_record_id": "urn:mavedb:00001315-0-4#1660",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-eba0e6a5",
+    "quote": null,
+    "record_date": "2026-11-23",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Measured in a functional assay (MaveDB): MaveDB urn:mavedb:00001315-0-4 (BRAF activity \u2014 baseline (standardized)): BRAF p.Gly469Ala score 10.53; Crossref 10.64898/2026.10.04.756099 Not calibrated for oncogenicity.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L12",
+    "section": "measured",
+    "source": "MaveDB",
+    "source_record_id": "urn:mavedb:00001315-a-1#1630",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-eba0e6a5",
+    "quote": null,
+    "record_date": "2026-11-23",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Measured in a functional assay (MaveDB): MaveDB urn:mavedb:00001315-a-1 (BRAF (C-terminal construct) abundance \u2014 SOS1 activation): BRAF p.Gly469Ala score 0.7748; Crossref 10.64898/2026.10.04.756099 Not calibrated for oncogenicity.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L13",
+    "section": "measured",
+    "source": "MaveDB",
+    "source_record_id": "urn:mavedb:00001315-b-1#1636",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-eba0e6a5",
+    "quote": null,
+    "record_date": "2026-11-23",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Measured in a functional assay (MaveDB): MaveDB urn:mavedb:00001315-b-1 (BRAF (C-terminal construct) abundance \u2014 HSP90i): BRAF p.Gly469Ala score 0.3088; Crossref 10.64898/2026.10.04.756099 Not calibrated for oncogenicity.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L14",
+    "section": "measured",
+    "source": "MaveDB",
+    "source_record_id": "urn:mavedb:00001315-c-1#1639",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-eba0e6a5",
+    "quote": null,
+    "record_date": "2026-11-23",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Measured in a functional assay (MaveDB): MaveDB urn:mavedb:00001315-c-1 (BRAF (C-terminal construct) abundance \u2014 baseline): BRAF p.Gly469Ala score 0.8605; Crossref 10.64898/2026.10.04.756099 Not calibrated for oncogenicity.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L15",
+    "section": "measured",
+    "source": "MaveDB",
+    "source_record_id": "urn:mavedb:00001315-d-1#1660",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-eba0e6a5",
+    "quote": null,
+    "record_date": "2026-11-23",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Measured in a functional assay (MaveDB): MaveDB urn:mavedb:00001315-d-1 (BRAF (C-terminal construct) activity \u2014 baseline): BRAF p.Gly469Ala score 10.53; Crossref 10.64898/2026.10.04.756099 Not calibrated for oncogenicity.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L16",
+    "section": "tumor_context",
+    "source": "tumor context",
+    "source_record_id": "TCGA-55-8092-01:context",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-7b353f68",
+    "quote": null,
+    "record_date": "2024-05-13",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "Tumor context of TCGA-55-8092-01 (TCGA, LUAD): 737 calls; TMB 16/Mb (MC3 PASS nonsynonymous / 30 Mb); MSI MSS (mutation_based); APOBEC TCW fraction 0.16, C>T at CpG 0.1, homopolymer indel fraction 0.083; POLE exonuclease-domain mutation: none listed.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L17",
+    "section": "tumor_context",
+    "source": "selection",
+    "source_record_id": "TCGA-55-8092-01:selection",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-04d126cf",
+    "quote": null,
+    "record_date": "2026-11-23",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "Selection in TCGA-55-8092-01: level strong (strong: Cancer Hotspots hotspot, ClinVar oncogenic); a comparison with the sample's mutational background, kept separate from impact.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L18",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:41654519:body:42625",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-155af5bf",
+    "quote": {
+     "identifier": "PMID:41654519",
+     "sentence": "NCI-H1755 cells harbor the BRAF G469A mutation, which is classified as a Class II BRAF mutation and considered RAS-independent; yet, both parental and resistant cells exhibited a marked dependence on RAS for cell proliferation, even in the absence of drug treatment (Fig.\u00a04e, middle).",
+     "field": "body",
+     "start": 42625,
+     "end": 42909,
+     "verification": "verified"
+    },
+    "record_date": "2026-02-07",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:41654519 (article, 2026-02-07): a verified sentence from the body mentions the exact change ('G469A') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L19",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:41654519:body:72555",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-cc6b04e5",
+    "quote": {
+     "identifier": "PMID:41654519",
+     "sentence": "Exa, exarafenib; Bini, binimetinib. e In vivo efficacy of exarafenib and binimetinib combination in BRAF-mutant NSCLC xenograft models NCI-H1755 (BRAF G469A), CTG-3703 (AGK-BRAF), and ST5570 (TRIM24-BRAF).",
+     "field": "body",
+     "start": 72555,
+     "end": 72760,
+     "verification": "verified"
+    },
+    "record_date": "2026-02-07",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:41654519 (article, 2026-02-07): a verified sentence from the body mentions the exact change ('G469A') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L20",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:41744299:abstract:870",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-c809d67c",
+    "quote": {
+     "identifier": "PMID:41744299",
+     "sentence": "Molecular analysis of both samples revealed BRAF mutations, specifically p.G469A and p.D594N.",
+     "field": "abstract",
+     "start": 870,
+     "end": 963,
+     "verification": "verified"
+    },
+    "record_date": "2026-02-16",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:41744299 (article, 2026-02-16): a verified sentence from the abstract mentions the exact change ('G469A') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L21",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:41751593:body:13160",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-cf10e08b",
+    "quote": {
+     "identifier": "PMID:41751593",
+     "sentence": "BRAF: A total of 24 alterations were found in our series [5.36%], of which one-third corresponded to the V600E variant [n = 8, 33.33%] and 14 were non-V600E variants (G469A [n = 3, 12.50%], G464V [n = 3, 12.50%], G596R [n = 3, 12.50%], D594N [n = 2, 8.33%], G466R [n = 2, 8.33%], G469R [n = 1, 4.17%], K601E [n = 1, 4.17%], and L597V [n = 1, 4.17%]).",
+     "field": "body",
+     "start": 13160,
+     "end": 13510,
+     "verification": "verified"
+    },
+    "record_date": "2026-02-09",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:41751593 (article, 2026-02-09): a verified sentence from the body mentions the exact change ('G469A') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L22",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:41761284:body:16724",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-c05d4ff8",
+    "quote": {
+     "identifier": "PMID:41761284",
+     "sentence": "Class I (V600E and V600K), Class II (K601E and G469A) and Class III (G466V and D594N) BRAF mutations differently affect the biochemical behavior of the kinase [75].",
+     "field": "body",
+     "start": 16724,
+     "end": 16888,
+     "verification": "verified"
+    },
+    "record_date": "2026-02-27",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:41761284 (review, 2026-02-27): a verified sentence from the body mentions the exact change ('G469A') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L23",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:41761284:body:32806",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-6ff63ffd",
+    "quote": {
+     "identifier": "PMID:41761284",
+     "sentence": "The antitumor efficacy of SJF-0628 was also evidenced in xenograft models harboring the Class II G469A BRAF mutation, without toxic effect to the animals.",
+     "field": "body",
+     "start": 32806,
+     "end": 32960,
+     "verification": "verified"
+    },
+    "record_date": "2026-02-27",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:41761284 (review, 2026-02-27): a verified sentence from the body mentions the exact change ('G469A') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L24",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:41781345:body:16668",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-50e79f25",
+    "quote": {
+     "identifier": "PMID:41781345",
+     "sentence": "None of the tumors were BRAF V600E mutated but non\u2010V600E mutations were present in two tumors: one MS with BRAF G469A and another with BRAF K601E mutation.",
+     "field": "body",
+     "start": 16668,
+     "end": 16823,
+     "verification": "verified"
+    },
+    "record_date": "2026-03-04",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:41781345 (article, 2026-03-04): a verified sentence from the body mentions the exact change ('G469A') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L25",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:41781345:body:16824",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-468f7072",
+    "quote": {
+     "identifier": "PMID:41781345",
+     "sentence": "The case harboring G469A showed co\u2010mutations of TP53, EZH2, and NRAS while the K601E mutated MS was NPM1 co\u2010mutated.",
+     "field": "body",
+     "start": 16824,
+     "end": 16940,
+     "verification": "verified"
+    },
+    "record_date": "2026-03-04",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:41781345 (article, 2026-03-04): a verified sentence from the body mentions the exact change ('G469A') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L26",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:42751032:abstract:1135",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-bf8cfa2f",
+    "quote": {
+     "identifier": "PMID:42751032",
+     "sentence": "Three patients had acquired BRAF V600E, one BRAF V600E and D594N, and one BRAF G469A variants.",
+     "field": "abstract",
+     "start": 1135,
+     "end": 1229,
+     "verification": "verified"
+    },
+    "record_date": "2026-07-24",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:42751032 (article, 2026-07-24): a verified sentence from the abstract mentions the exact change ('G469A') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L27",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:42751032:body:2386",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-2973c623",
+    "quote": {
+     "identifier": "PMID:42751032",
+     "sentence": "NGS included tissue-based NGS (platforms included Oncomine Comprehensive Assay [Thermo Fisher Scientific] and Oncomine Precision Assay [Thermo Fisher Scientific]) and/or liquid-based NGS (platforms included FoundationOne Liquid Companion Diagnostic [Foundation Medicine], Guardant 360 [Guardant Health], Canexia Follow It [Canexia Health], and, in cases assessing for EGFR resistance mutations, targeted ddPCR) (Table 1).Table 1Baseline Clinical Characteristics and Molecular AlterationsPatient IDAge, yaSexSmokerStage at DiagnosisSite(s) of metastas(es)bPD-L1Initial Alteration(s)Alteration(s) on Subsequent Biops(ies)cType of BiopsyPrevious line(s)dECOGe156MNIVLung, bones, brain, choroid, lymph nodes1%\u201349%EGFR exon 19deletionBRAF V600E, 22% OCEGFR exon 19deletion, 42% OCEGFR T790Mg, DTissue and liquid21267MNIIIALung, adrenal, bone<1%EGFR exon 19deletion, 48% OCBRAFV600E, 0.2%FBRAFD594N, 0.4%FEGFR exon 19 deletion, 14%FKRASf, FFGFR3\u2013TACC3 fusion FRAF1E478K, 0.1% FTP53V157D, 0.1% FPIK3CAN345K, 1% FTissue and liquid12362FNIVBones1%\u201349%EGFR exon 19deletionBRAFV600E, 0.7% GEGFR exon 19 deletion, 6% GEGFR C797S, 0.2% GTissue and liquid11456M4 p.y.IVBones, liver, brain, globes<1%EGFR exon 19deletionTP53K132N, 35% OCBRAF G469A, 2% CEGFR exon 19deletion 62% CCTNNB1S37F, 15% CTissue and liquid11560FNIVPleura<1%EGFR exon 19deletion, 38% OPBRAFV600E, 13% OPEGFR exon 19deletion, 51% OPTissue12C, Canexia Follow It; D, targeted ddPCR; F, FoundationOne Liquid Companion Diagnostic; G, Guardant 360; OC, Oncomine Comprehensive Assay; OP, Oncomine Precision Assay; PD-L1, programmed death-ligand 1; p.y., pack year.aAge at diagnosis of metastatic disease.bSite(s) of metastases and Eastern Cooperative Oncology Group at time of initiation of triple therapy.cOnly tier I and II variants are listed.",
+     "field": "body",
+     "start": 2386,
+     "end": 4183,
+     "verification": "verified"
+    },
+    "record_date": "2026-07-24",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:42751032 (article, 2026-07-24): a verified sentence from the body mentions the exact change ('G469A') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L28",
+    "section": "therapy",
+    "source": "CIViC",
+    "source_record_id": "EID5965",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-750a4e47",
+    "quote": null,
+    "record_date": "2026-11-07",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "any",
+    "text": "CIViC EID5965 (BRAF G469A; CIViC item for this exact variant): level C Predictive, Does Not Support Sensitivity/Response in Cancer; therapies: vemurafenib; the item does not support this significance; origin Somatic, rating 2; PMID 29320312; release nightly-2026-11-07.",
+    "therapies": [
+     "vemurafenib"
+    ],
+    "match_level": "exact"
+   },
+   {
+    "line_id": "L29",
+    "section": "therapy",
+    "source": "CIViC",
+    "source_record_id": "EID7634",
+    "tool_call_id": "tc-20261123T162814Z-8aa0b4-750a4e47",
+    "quote": null,
+    "record_date": "2026-11-07",
+    "direction": "sensitivity",
+    "strength": null,
+    "cancer_type_match": "other",
+    "text": "CIViC EID7634 (BRAF G469; CIViC item for BRAF G469 (codon level), not this exact change): level B Predictive, Supports Sensitivity/Response in Melanoma; therapies: braf inhibitor + mitogen-activated protein kinase kinase inhibitor (combination); origin Somatic, rating 3; PMID 31580757; release nightly-2026-11-07.",
+    "therapies": [
+     "braf inhibitor + mitogen-activated protein kinase kinase inhibitor"
+    ],
+    "match_level": "codon"
+   }
+  ],
+  "not_covered": [
+   [
+    "CIViC (non-therapy items)",
+    "not_found"
+   ],
+   [
+    "AlphaGenome",
+    "not_covered"
+   ],
+   [
+    "PCAWG RNA-seq",
+    "not_covered"
+   ],
+   [
+    "gnomAD v4.1",
+    "not_found"
+   ],
+   [
+    "literature PMID:42739112",
+    "not_found"
+   ],
+   [
+    "literature PMID:41895280",
+    "not_found"
+   ],
+   [
+    "literature PMID:41797988",
+    "not_found"
+   ],
+   [
+    "literature PMID:41484121",
+    "not_found"
+   ],
+   [
+    "FDA label (openFDA)",
+    "not_found"
+   ]
+  ],
+  "conflicts": []
+ },
+ "TCGA_TCGA-A6-5661-01_chr4_152328233_G_A": {
+  "report_id": "VR-chr4-152328233-G-A_COAD_TCGA-A6-5661-01",
+  "query": {
+   "gene": "FBXW7",
+   "protein_change": "R465C",
+   "cancer_type": "COAD",
+   "variant": "chr4:152328233:G:A"
+  },
+  "lines": [
+   {
+    "line_id": "L01",
+    "section": "known",
+    "source": "Cancer Hotspots v2",
+    "source_record_id": "FBXW7:R465",
+    "tool_call_id": "tc-20261123T162836Z-492533-f82d20c2",
+    "quote": null,
+    "record_date": "2018-12-14",
+    "direction": "supports_oncogenic",
+    "strength": null,
+    "cancer_type_match": "any",
+    "text": "Cancer Hotspots v2: FBXW7 R465 is a single residue hotspot (q = 1.9e-192; 128 mutations at the residue in 24592 samples, 64 of them R465C).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L02",
+    "section": "known",
+    "source": "IntOGen 2024",
+    "source_record_id": "IntOGen:FBXW7",
+    "tool_call_id": "tc-20261123T162836Z-492533-00107045",
+    "quote": null,
+    "record_date": "2024-09-20",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "IntOGen 2024 lists FBXW7 as a driver gene (role LoF) in 42 cohort(s) of 22 cancer type(s) (ANSC, BLCA, BRCA, CEAD, CESC, CHOL and 16 more); listed in COAD. A gene-level record, not an assessment of this variant.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L03",
+    "section": "known",
+    "source": "ClinVar oncogenicity",
+    "source_record_id": "VCV000376414",
+    "tool_call_id": "tc-20261123T162836Z-492533-381eab5d",
+    "quote": null,
+    "record_date": "2026-11-01",
+    "direction": "supports_oncogenic",
+    "strength": null,
+    "cancer_type_match": "any",
+    "text": "ClinVar oncogenicity: Oncogenic (1\u2605, criteria provided, single submitter), conditions: Neoplasm; VCV000376414, snapshot 20261101.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L04",
+    "section": "known",
+    "source": "ClinVar somatic clinical impact",
+    "source_record_id": "VCV000376414",
+    "tool_call_id": "tc-20261123T162836Z-492533-381eab5d",
+    "quote": null,
+    "record_date": "2026-11-01",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "ClinVar somatic clinical impact: Tier II - Potential (1\u2605, criteria provided, single submitter), conditions: Colorectal cancer; VCV000376414, snapshot 20261101.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L05",
+    "section": "predicted",
+    "source": "AlphaGenome AVI",
+    "source_record_id": "AVI:chr4:152328233:G>A",
+    "tool_call_id": "tc-20261123T162836Z-492533-521da795",
+    "quote": null,
+    "record_date": "2026-09-08",
+    "direction": "supports_oncogenic",
+    "strength": "moderate",
+    "cancer_type_match": "not_applicable",
+    "text": "Predicted by AlphaGenome Variant Impact (AVI; AlphaGenome Atlas AVI (Cheng et al. 2026); alphagenome client 0.11.0): Phred 27.9, percentile 0.9984, top 0.162% of genome-wide SNVs; calibrated for oncogenicity (avi calibration, gene role tumor suppressor, stratum tumour suppressor/missense): likelihood ratio 12.2 (95% lower bound 4.53), strength moderate.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L06",
+    "section": "predicted",
+    "source": "AlphaMissense",
+    "source_record_id": "AlphaMissense:Q969H0:R465C",
+    "tool_call_id": "tc-20261123T162836Z-492533-b99b1322",
+    "quote": null,
+    "record_date": "2023-09-19",
+    "direction": "supports_oncogenic",
+    "strength": "strong",
+    "cancer_type_match": "not_applicable",
+    "text": "Predicted by AlphaMissense (AlphaMissense (Cheng et al. 2023), hg38 file sha256:0516cfd71c07): pathogenicity 1 (class pathogenic) for R465C on ENST00000603841.1; calibrated for oncogenicity (alphamissense calibration, gene role tumor suppressor, stratum tumor suppressor): likelihood ratio 657 (95% lower bound 50.3), strength strong.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L07",
+    "section": "tumor_context",
+    "source": "tumor context",
+    "source_record_id": "TCGA-A6-5661-01:context",
+    "tool_call_id": "tc-20261123T162836Z-492533-373f45d0",
+    "quote": null,
+    "record_date": "2024-05-13",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "Tumor context of TCGA-A6-5661-01 (TCGA, COAD): 1,845 calls; TMB 38.8/Mb (MC3 PASS nonsynonymous / 30 Mb); MSI MSI-H (mutation_based); APOBEC TCW fraction 0.014, C>T at CpG 0.49, homopolymer indel fraction 0.65; POLE exonuclease-domain mutation: none listed.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L08",
+    "section": "tumor_context",
+    "source": "selection",
+    "source_record_id": "TCGA-A6-5661-01:selection",
+    "tool_call_id": "tc-20261123T162836Z-492533-831f5941",
+    "quote": null,
+    "record_date": "2026-11-23",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "Selection in TCGA-A6-5661-01: level strong (strong: Cancer Hotspots hotspot, ClinVar oncogenic); a comparison with the sample's mutational background, kept separate from impact.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L09",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:39913332:abstract:351",
+    "tool_call_id": "tc-20261123T162836Z-492533-9fed718f",
+    "quote": {
+     "identifier": "PMID:39913332",
+     "sentence": "In this study, we discovered that a somatic mutant of FBXW7, R465C, can be exploited by heterobifunctional compounds for targeted protein degradation.",
+     "field": "abstract",
+     "start": 351,
+     "end": 501,
+     "verification": "verified"
+    },
+    "record_date": "2025-02-06",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:39913332 (article, 2025-02-06): a verified sentence from the abstract mentions the exact change ('R465C') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L10",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:39913332:title:0",
+    "tool_call_id": "tc-20261123T162836Z-492533-0b76016a",
+    "quote": {
+     "identifier": "PMID:39913332",
+     "sentence": "Harnessing the FBXW7 Somatic Mutant R465C for Targeted Protein Degradation.",
+     "field": "title",
+     "start": 0,
+     "end": 75,
+     "verification": "verified"
+    },
+    "record_date": "2025-02-06",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:39913332 (article, 2025-02-06): a verified sentence from the title mentions the exact change ('R465C') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L11",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:40075071:body:25012",
+    "tool_call_id": "tc-20261123T162836Z-492533-b0f1fcc9",
+    "quote": {
+     "identifier": "PMID:40075071",
+     "sentence": "FBXW7-mutant MKN1 (R465C) cells were treated with anti-mitotic drugs alone (10\u2009\u03bcM) or together with MG132 (5\u2009\u03bcM) for the indicated time points and the protein levels of MCL1 were determined by Western blotting.",
+     "field": "body",
+     "start": 25012,
+     "end": 25222,
+     "verification": "verified"
+    },
+    "record_date": "2025-03-12",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:40075071 (article, 2025-03-12): a verified sentence from the body mentions the exact change ('R465C') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L12",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:40075071:body:27181",
+    "tool_call_id": "tc-20261123T162836Z-492533-6d9e8b28",
+    "quote": {
+     "identifier": "PMID:40075071",
+     "sentence": "FBXW7-mutant MKN1 (R465C) cells were treated with anti-mitotic drugs alone (10\u2009\u03bcM) or together with MG132 (5\u2009\u03bcM) for the indicated time points and the protein levels of MCL1 were determined by Western blotting.",
+     "field": "body",
+     "start": 27181,
+     "end": 27391,
+     "verification": "verified"
+    },
+    "record_date": "2025-03-12",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:40075071 (article, 2025-03-12): a verified sentence from the body mentions the exact change ('R465C') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L13",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:40131931:body:21488",
+    "tool_call_id": "tc-20261123T162836Z-492533-0a30d063",
+    "quote": {
+     "identifier": "PMID:40131931",
+     "sentence": "We previously showed that proteasomal protein degradation dependent on GSK3\u03b1 activity is a catabolic source of proteinogenic amino acids, which is blocked by WNT-dependent stabilization of proteins (WNT/STOP).21,22 To assess whether SOD2 is a regulator of WNT/STOP, we overexpressed the E3 ubiquitin ligase component FBXW7,78\u201380 which can rescue WNT/STOP-induced asparaginase hypersensitivity.21,22 As a control, we leveraged the FBXW7 R465C mutant, which displays impaired binding to its canonical phosphodegron.81 However, overexpression of FBXW7 wildtype failed to block shSOD2-mediated asparaginase hypersensitivity (Figure S7A), while it rescued shGSK3\u03b1-mediated asparaginase sensitization (Figure S7B).",
+     "field": "body",
+     "start": 21488,
+     "end": 22196,
+     "verification": "verified"
+    },
+    "record_date": "2025-03-24",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:40131931 (article, 2025-03-24): a verified sentence from the body mentions the exact change ('R465C') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L14",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:40131931:body:41151",
+    "tool_call_id": "tc-20261123T162836Z-492533-6b0dd884",
+    "quote": {
+     "identifier": "PMID:40131931",
+     "sentence": "Expression constructs expressing wild-type FBXW7 (also known as CDC4) or its R465C mutant were a gift from Bert Vogelstein (addgene plasmid #16652 and #16653).",
+     "field": "body",
+     "start": 41151,
+     "end": 41310,
+     "verification": "verified"
+    },
+    "record_date": "2025-03-24",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:40131931 (article, 2025-03-24): a verified sentence from the body mentions the exact change ('R465C') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L15",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:41312772:abstract:1080",
+    "tool_call_id": "tc-20261123T162836Z-492533-a8268170",
+    "quote": {
+     "identifier": "PMID:41312772",
+     "sentence": "The R465C mutation disrupted FBW7-MCL1 binding and stabilized MCL1.",
+     "field": "abstract",
+     "start": 1080,
+     "end": 1147,
+     "verification": "verified"
+    },
+    "record_date": "2025-11-28",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:41312772 (article, 2025-11-28): a verified sentence from the abstract mentions the exact change ('R465C') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L16",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:41312772:abstract:683",
+    "tool_call_id": "tc-20261123T162836Z-492533-9509188c",
+    "quote": {
+     "identifier": "PMID:41312772",
+     "sentence": "The conformational change of the FBW7 R465C mutation and its interaction with substrates were elucidated through AlphaFold.",
+     "field": "abstract",
+     "start": 683,
+     "end": 806,
+     "verification": "verified"
+    },
+    "record_date": "2025-11-28",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:41312772 (article, 2025-11-28): a verified sentence from the abstract mentions the exact change ('R465C') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L17",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:41532714:body:15976",
+    "tool_call_id": "tc-20261123T162836Z-492533-f0873762",
+    "quote": {
+     "identifier": "PMID:41532714",
+     "sentence": "We recently introduced the concept of exploiting the somatic mutant FBXW7\u2010R465C for TPD, highlighting the potential to develop cancer\u2010selective degraders\u00a0[32].",
+     "field": "body",
+     "start": 15976,
+     "end": 16135,
+     "verification": "verified"
+    },
+    "record_date": "2026-01-14",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:41532714 (article, 2026-01-14): a verified sentence from the body mentions the exact change ('R465C') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L18",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:41782643:body:4481",
+    "tool_call_id": "tc-20261123T162836Z-492533-7e9f48f4",
+    "quote": {
+     "identifier": "PMID:41782643",
+     "sentence": "Additional genomic alterations identified in the current patient included the deleterious FBXW7 p.R465C mutation with a variant allele frequency (VAF\u00a0=\u00a00.29).",
+     "field": "body",
+     "start": 4481,
+     "end": 4639,
+     "verification": "verified"
+    },
+    "record_date": "2026-03-02",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:41782643 (article, 2026-03-02): a verified sentence from the body mentions the exact change ('R465C') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L19",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:41782643:body:4760",
+    "tool_call_id": "tc-20261123T162836Z-492533-e03f682f",
+    "quote": {
+     "identifier": "PMID:41782643",
+     "sentence": "The FBXW7 p.R465C mutation results in a loss of function and inability to target NOTCH1 and c\u2010MYC, a consequence linked to gamma secretase inhibitor resistance [8].",
+     "field": "body",
+     "start": 4760,
+     "end": 4924,
+     "verification": "verified"
+    },
+    "record_date": "2026-03-02",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:41782643 (article, 2026-03-02): a verified sentence from the body mentions the exact change ('R465C') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L20",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:41799933:body:7457",
+    "tool_call_id": "tc-20261123T162836Z-492533-41b1c060",
+    "quote": {
+     "identifier": "PMID:41799933",
+     "sentence": "Notably, mutation hotspots were identified in the WD40 substrate binding domain, including S462F, R465C, and R505C/G (Figure\u00a01A), which have also been implicated in other types of human cancers [34].",
+     "field": "body",
+     "start": 7457,
+     "end": 7656,
+     "verification": "verified"
+    },
+    "record_date": "2026-03-04",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:41799933 (article, 2026-03-04): a verified sentence from the body mentions the exact change ('R465C') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L21",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:41991531:abstract:506",
+    "tool_call_id": "tc-20261123T162836Z-492533-e9eb7031",
+    "quote": {
+     "identifier": "PMID:41991531",
+     "sentence": "Reconstruction of clone dynamics reveals that FBXW7 R465C mutations preferentially become fixed within the tissue, whereas KRAS G12 mutations strongly promote expansion.",
+     "field": "abstract",
+     "start": 506,
+     "end": 675,
+     "verification": "verified"
+    },
+    "record_date": "2026-04-16",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:41991531 (article, 2026-04-16): a verified sentence from the abstract mentions the exact change ('R465C') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L22",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:41991531:body:3111",
+    "tool_call_id": "tc-20261123T162836Z-492533-60db813d",
+    "quote": {
+     "identifier": "PMID:41991531",
+     "sentence": "Monoallelic FBXW7 (R465C) and KRAS (G12) missense mutations are under positive selection through distinct clone dynamic biases, whereas monoallelic APC and TP53 inactivation appears selectively neutral.",
+     "field": "body",
+     "start": 3111,
+     "end": 3313,
+     "verification": "verified"
+    },
+    "record_date": "2026-04-16",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:41991531 (article, 2026-04-16): a verified sentence from the body mentions the exact change ('R465C') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   }
+  ],
+  "not_covered": [
+   [
+    "ClinVar germline (cancer condition rule)",
+    "not_covered"
+   ],
+   [
+    "CIViC",
+    "not_found"
+   ],
+   [
+    "AlphaGenome",
+    "not_covered"
+   ],
+   [
+    "MaveDB",
+    "not_covered"
+   ],
+   [
+    "PCAWG RNA-seq",
+    "not_covered"
+   ],
+   [
+    "gnomAD v4.1",
+    "not_found"
+   ],
+   [
+    "literature PMID:41832911",
+    "not_found"
+   ],
+   [
+    "literature PMID:41392153",
+    "not_found"
+   ],
+   [
+    "CIViC (therapy items)",
+    "not_found"
+   ],
+   [
+    "FDA label (openFDA)",
+    "not_found"
+   ]
+  ],
+  "conflicts": []
+ },
+ "TCGA_TCGA-AA-3984-01_chr16_50319953_G_A": {
+  "report_id": "VR-chr16-50319953-G-A_COAD_TCGA-AA-3984-01",
+  "query": {
+   "gene": "BRD7",
+   "protein_change": "R613*",
+   "cancer_type": "COAD",
+   "variant": "chr16:50319953:G:A"
+  },
+  "lines": [
+   {
+    "line_id": "L01",
+    "section": "known",
+    "source": "IntOGen 2024",
+    "source_record_id": "IntOGen:BRD7",
+    "tool_call_id": "tc-20261123T162814Z-083374-f7787518",
+    "quote": null,
+    "record_date": "2024-09-20",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "other",
+    "text": "IntOGen 2024 lists BRD7 as a driver gene (role LoF) in 4 cohort(s) of 2 cancer type(s) (HCC, MEL); not listed in COAD. A gene-level record, not an assessment of this variant.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L02",
+    "section": "germline",
+    "source": "ClinVar germline",
+    "source_record_id": "VCV000208203",
+    "tool_call_id": "tc-20261123T162814Z-083374-94552bcd",
+    "quote": null,
+    "record_date": "2026-11-01",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "other",
+    "text": "ClinVar germline: Likely pathogenic (0\u2605, no assertion criteria provided), conditions: Granular cell cancer; VCV000208203, snapshot 20261101; germline evidence, not somatic oncogenicity evidence.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L03",
+    "section": "predicted",
+    "source": "AlphaGenome AVI",
+    "source_record_id": "AVI:chr16:50319953:G>A",
+    "tool_call_id": "tc-20261123T162814Z-083374-ff7d737d",
+    "quote": null,
+    "record_date": "2026-09-08",
+    "direction": "not_assessed",
+    "strength": "none",
+    "cancer_type_match": "not_applicable",
+    "text": "Predicted by AlphaGenome Variant Impact (AVI; AlphaGenome Atlas AVI (Cheng et al. 2026); alphagenome client 0.11.0): Phred 16.6, percentile 0.9781, top 2.19% of genome-wide SNVs; calibrated for oncogenicity (avi calibration, gene role tumor suppressor, stratum tumour suppressor/truncating): likelihood ratio 4.09e-07 (95% lower bound 4.09e-07), strength none.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L04",
+    "section": "tumor_context",
+    "source": "tumor context",
+    "source_record_id": "TCGA-AA-3984-01:context",
+    "tool_call_id": "tc-20261123T162814Z-083374-795b1207",
+    "quote": null,
+    "record_date": "2024-05-13",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "Tumor context of TCGA-AA-3984-01 (TCGA, COAD): 7,585 calls; TMB 168/Mb (MC3 PASS nonsynonymous / 30 Mb); MSI MSS (tcga_published); APOBEC TCW fraction 0.046, C>T at CpG 0.39, homopolymer indel fraction 0.53; POLE exonuclease-domain mutation: True.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L05",
+    "section": "tumor_context",
+    "source": "selection",
+    "source_record_id": "TCGA-AA-3984-01:selection",
+    "tool_call_id": "tc-20261123T162814Z-083374-29c42965",
+    "quote": null,
+    "record_date": "2026-11-23",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "Selection in TCGA-AA-3984-01: level none_beyond_background (none_beyond_background: variant below the impact threshold, so not one of the counted hits; observed 0 vs expected 0.109 (model b), p 1); a comparison with the sample's mutational background, kept separate from impact.",
+    "therapies": null,
+    "match_level": null
+   }
+  ],
+  "not_covered": [
+   [
+    "Cancer Hotspots v2",
+    "not_found"
+   ],
+   [
+    "ClinVar somatic/oncogenicity",
+    "not_found"
+   ],
+   [
+    "CIViC",
+    "not_found"
+   ],
+   [
+    "AlphaMissense",
+    "not_covered"
+   ],
+   [
+    "AlphaGenome",
+    "not_covered"
+   ],
+   [
+    "MaveDB",
+    "not_covered"
+   ],
+   [
+    "PCAWG RNA-seq",
+    "not_covered"
+   ],
+   [
+    "gnomAD v4.1",
+    "not_found"
+   ],
+   [
+    "LitVar2",
+    "not_found"
+   ],
+   [
+    "CIViC (therapy items)",
+    "not_found"
+   ],
+   [
+    "FDA label (openFDA)",
+    "not_found"
+   ]
+  ],
+  "conflicts": []
+ },
+ "TCGA_TCGA-C8-A26Y-01_chr10_87960952_C_G": {
+  "report_id": "VR-chr10-87960952-C-G_BRCA_TCGA-C8-A26Y-01",
+  "query": {
+   "gene": "PTEN",
+   "protein_change": "S287*",
+   "cancer_type": "BRCA",
+   "variant": "chr10:87960952:C:G"
+  },
+  "lines": [
+   {
+    "line_id": "L01",
+    "section": "known",
+    "source": "IntOGen 2024",
+    "source_record_id": "IntOGen:PTEN",
+    "tool_call_id": "tc-20261123T162814Z-5757e2-c9fe04ad",
+    "quote": null,
+    "record_date": "2024-09-20",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "IntOGen 2024 lists PTEN as a driver gene (role LoF) in 78 cohort(s) of 38 cancer type(s) (ANGS, BLCA, BRCA, CCRCC, CEAD, CESC and 32 more); listed in BRCA. A gene-level record, not an assessment of this variant.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L02",
+    "section": "germline",
+    "source": "ClinVar germline",
+    "source_record_id": "VCV000216987",
+    "tool_call_id": "tc-20261123T162814Z-5757e2-8720e335",
+    "quote": null,
+    "record_date": "2026-11-01",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "any",
+    "text": "ClinVar germline: Pathogenic/Likely pathogenic (2\u2605, criteria provided, multiple submitters, no conflicts), conditions: Prostate cancer, VACTERL with hydrocephalus, Cowden syndrome 1, Glioma susceptibility 2 and 5 more; VCV000216987, snapshot 20261101; germline evidence, not somatic oncogenicity evidence.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L03",
+    "section": "predicted",
+    "source": "AlphaGenome AVI",
+    "source_record_id": "AVI:chr10:87960952:C>G",
+    "tool_call_id": "tc-20261123T162814Z-5757e2-47c5f577",
+    "quote": null,
+    "record_date": "2026-09-08",
+    "direction": "not_assessed",
+    "strength": "none",
+    "cancer_type_match": "not_applicable",
+    "text": "Predicted by AlphaGenome Variant Impact (AVI; AlphaGenome Atlas AVI (Cheng et al. 2026); alphagenome client 0.11.0): Phred 37.6, percentile 0.9998, top 0.0174% of genome-wide SNVs; calibrated for oncogenicity (avi calibration, gene role tumor suppressor, stratum tumour suppressor/truncating): likelihood ratio 1.59 (95% lower bound 0.153), strength none.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L04",
+    "section": "measured",
+    "source": "MaveDB",
+    "source_record_id": "urn:mavedb:00000054-a-1#2278",
+    "tool_call_id": "tc-20261123T162814Z-5757e2-e3a9f96f",
+    "quote": null,
+    "record_date": "2026-11-23",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Measured in a functional assay (MaveDB): MaveDB urn:mavedb:00000054-a-1 (PTEN lipid phosphatase scores): PTEN p.Ser287Ter score -4.02; ExCALIBR calibration (superseded 2026-10-20): PS3 Very Strong (8) (research use only); ExCALIBR calibration (ClinVar 2018) (superseded 2026-10-20): PS3 Very Strong (8) (research use only); IGVF Coding Variant Focus Group: Abnormal; ExCALIBR calibration: PS3 Very Strong (8) (research use only); IGVF Coding Variant Focus Group -- Controls: All Variants (superseded 2026-10-20): Truncation-like; Investigator-provided functional classes: Truncation-like; PubMed 297\u2026",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L05",
+    "section": "tumor_context",
+    "source": "tumor context",
+    "source_record_id": "TCGA-C8-A26Y-01:context",
+    "tool_call_id": "tc-20261123T162814Z-5757e2-a5b714b9",
+    "quote": null,
+    "record_date": "2024-05-13",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "Tumor context of TCGA-C8-A26Y-01 (TCGA, BRCA): 940 calls; TMB 20.7/Mb (MC3 PASS nonsynonymous / 30 Mb); MSI MSS (mutation_based); APOBEC TCW fraction 0.53, C>T at CpG 0.074, homopolymer indel fraction 0; POLE exonuclease-domain mutation: none listed.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L06",
+    "section": "tumor_context",
+    "source": "selection",
+    "source_record_id": "TCGA-C8-A26Y-01:selection",
+    "tool_call_id": "tc-20261123T162814Z-5757e2-3e2a312a",
+    "quote": null,
+    "record_date": "2026-11-23",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "Selection in TCGA-C8-A26Y-01: level moderate (moderate: observed 1 vs expected 0.0183 (model b), p 0.018; IntOGen driver gene (this cancer type) with a high-impact hit); a comparison with the sample's mutational background, kept separate from impact.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L07",
+    "section": "therapy",
+    "source": "FDA label (openFDA)",
+    "source_record_id": "d698c106-2322-401e-b738-cbd83c843ecf:v14",
+    "tool_call_id": "tc-20261123T162814Z-5757e2-68e2a360",
+    "quote": null,
+    "record_date": "2026-09-16",
+    "direction": "sensitivity",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "FDA label (openFDA): TRUQAP (CAPIVASERTIB), set ID d698c106-2322-401e-b738-cbd83c843ecf v14, effective 2026-09-16: indicated for 'PTEN -alteration'; the label names the gene at gene level; it does not list which variants qualify; therapies: capivasertib + fulvestrant. Label text: \"1.1 HR-Positive, HER2-Negative Locally Advanced or Metastatic Breast Cancer TRUQAP, in combination with fulvestrant, is indicated for the treatment of adult patients with hormone receptor (HR)-positive, human epidermal growth factor receptor 2 (HER2)-negative, locally advanced or metastatic breast cancer with one or\u2026",
+    "therapies": [
+     "capivasertib + fulvestrant"
+    ],
+    "match_level": "gene"
+   }
+  ],
+  "not_covered": [
+   [
+    "Cancer Hotspots v2",
+    "not_found"
+   ],
+   [
+    "ClinVar somatic/oncogenicity",
+    "not_found"
+   ],
+   [
+    "CIViC",
+    "not_found"
+   ],
+   [
+    "AlphaMissense",
+    "not_covered"
+   ],
+   [
+    "AlphaGenome",
+    "not_covered"
+   ],
+   [
+    "PCAWG RNA-seq",
+    "not_covered"
+   ],
+   [
+    "gnomAD v4.1",
+    "not_found"
+   ],
+   [
+    "LitVar2",
+    "not_found"
+   ],
+   [
+    "CIViC (therapy items)",
+    "not_found"
+   ]
+  ],
+  "conflicts": []
+ },
+ "TCGA_TCGA-CM-5864-01_chr1_114713909_G_T": {
+  "report_id": "VR-chr1-114713909-G-T_COAD_TCGA-CM-5864-01",
+  "query": {
+   "gene": "NRAS",
+   "protein_change": "Q61K",
+   "cancer_type": "COAD",
+   "variant": "chr1:114713909:G:T"
+  },
+  "lines": [
+   {
+    "line_id": "L01",
+    "section": "known",
+    "source": "CIViC",
+    "source_record_id": "EID10",
+    "tool_call_id": "tc-20261123T162814Z-76f682-e3f4d692",
+    "quote": null,
+    "record_date": "2026-11-07",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "other",
+    "text": "CIViC EID10 (NRAS Q61; CIViC item for NRAS Q61 (codon level), not this exact change): level B Diagnostic, Supports Positive in Melanoma; origin Somatic, rating 3; Tschandl et al., 2013 (PMID 23861977); release nightly-2026-11-07.",
+    "therapies": null,
+    "match_level": "codon"
+   },
+   {
+    "line_id": "L02",
+    "section": "known",
+    "source": "CIViC",
+    "source_record_id": "EID497",
+    "tool_call_id": "tc-20261123T162814Z-76f682-e3f4d692",
+    "quote": null,
+    "record_date": "2026-11-07",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "other",
+    "text": "CIViC EID497 (NRAS Q61; CIViC item for NRAS Q61 (codon level), not this exact change): level B Prognostic, Supports None in Follicular Thyroid Carcinoma; origin Somatic, rating 3; Fukahori et al., 2012 (PMID 22650231); release nightly-2026-11-07.",
+    "therapies": null,
+    "match_level": "codon"
+   },
+   {
+    "line_id": "L03",
+    "section": "known",
+    "source": "CIViC",
+    "source_record_id": "EID6959",
+    "tool_call_id": "tc-20261123T162814Z-76f682-e3f4d692",
+    "quote": null,
+    "record_date": "2026-11-07",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "other",
+    "text": "CIViC EID6959 (NRAS Q61; CIViC item for NRAS Q61 (codon level), not this exact change): level B Prognostic, Does Not Support Poor Outcome in Follicular Thyroid Carcinoma; origin Somatic, rating 2; Muzza et al., 2015 (PMID 25448848); release nightly-2026-11-07.",
+    "therapies": null,
+    "match_level": "codon"
+   },
+   {
+    "line_id": "L04",
+    "section": "known",
+    "source": "IntOGen 2024",
+    "source_record_id": "IntOGen:NRAS",
+    "tool_call_id": "tc-20261123T162814Z-76f682-8424f659",
+    "quote": null,
+    "record_date": "2024-09-20",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "IntOGen 2024 lists NRAS as a driver gene (role activating) in 40 cohort(s) of 22 cancer type(s) (ALL, AML, ANGS, CHOL, CLLSLL, COAD and 16 more); listed in COAD. A gene-level record, not an assessment of this variant.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L05",
+    "section": "known",
+    "source": "Cancer Hotspots v2",
+    "source_record_id": "NRAS:Q61",
+    "tool_call_id": "tc-20261123T162814Z-76f682-18e821ec",
+    "quote": null,
+    "record_date": "2018-12-14",
+    "direction": "supports_oncogenic",
+    "strength": null,
+    "cancer_type_match": "any",
+    "text": "Cancer Hotspots v2: NRAS Q61 is a single residue hotspot (q = 0; 422 mutations at the residue in 24592 samples, 142 of them Q61K).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L06",
+    "section": "known",
+    "source": "ClinVar oncogenicity",
+    "source_record_id": "VCV000073058",
+    "tool_call_id": "tc-20261123T162814Z-76f682-05166217",
+    "quote": null,
+    "record_date": "2026-11-01",
+    "direction": "supports_oncogenic",
+    "strength": null,
+    "cancer_type_match": "any",
+    "text": "ClinVar oncogenicity: Oncogenic (1\u2605, criteria provided, single submitter), conditions: Neoplasm; VCV000073058, snapshot 20261101.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L07",
+    "section": "known",
+    "source": "ClinVar somatic clinical impact",
+    "source_record_id": "VCV000073058",
+    "tool_call_id": "tc-20261123T162814Z-76f682-05166217",
+    "quote": null,
+    "record_date": "2026-11-01",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "other",
+    "text": "ClinVar somatic clinical impact: Tier I - Strong (1\u2605, criteria provided, single submitter), conditions: Malignant peripheral nerve sheath tumor, Spitzoid melanoma, Melanoma, Atypical teratoid rhabdoid tumor and 3 more; VCV000073058, snapshot 20261101.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L08",
+    "section": "predicted",
+    "source": "AlphaGenome AVI",
+    "source_record_id": "AVI:chr1:114713909:G>T",
+    "tool_call_id": "tc-20261123T162814Z-76f682-ced097f4",
+    "quote": null,
+    "record_date": "2026-09-08",
+    "direction": "supports_oncogenic",
+    "strength": "supporting",
+    "cancer_type_match": "not_applicable",
+    "text": "Predicted by AlphaGenome Variant Impact (AVI; AlphaGenome Atlas AVI (Cheng et al. 2026); alphagenome client 0.11.0): Phred 28.2, percentile 0.9985, top 0.151% of genome-wide SNVs; calibrated for oncogenicity (avi calibration, gene role oncogene, stratum oncogene/missense): likelihood ratio 22.5 (95% lower bound 2.02), strength supporting.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L09",
+    "section": "predicted",
+    "source": "AlphaMissense",
+    "source_record_id": "AlphaMissense:P01111:Q61K",
+    "tool_call_id": "tc-20261123T162814Z-76f682-87b9116b",
+    "quote": null,
+    "record_date": "2023-09-19",
+    "direction": "supports_oncogenic",
+    "strength": "moderate",
+    "cancer_type_match": "not_applicable",
+    "text": "Predicted by AlphaMissense (AlphaMissense (Cheng et al. 2023), hg38 file sha256:0516cfd71c07): pathogenicity 0.985 (class pathogenic) for Q61K on ENST00000369535.5; calibrated for oncogenicity (alphamissense calibration, gene role oncogene, stratum oncogene): likelihood ratio 42.6 (95% lower bound 15.3), strength moderate.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L10",
+    "section": "tumor_context",
+    "source": "tumor context",
+    "source_record_id": "TCGA-CM-5864-01:context",
+    "tool_call_id": "tc-20261123T162814Z-76f682-131239bb",
+    "quote": null,
+    "record_date": "2024-05-13",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "Tumor context of TCGA-CM-5864-01 (TCGA, COAD): 272 calls; TMB 5.73/Mb (MC3 PASS nonsynonymous / 30 Mb); MSI MSS (mutation_based); APOBEC TCW fraction 0.035, C>T at CpG 0.3, homopolymer indel fraction 0.2; POLE exonuclease-domain mutation: none listed.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L11",
+    "section": "tumor_context",
+    "source": "selection",
+    "source_record_id": "TCGA-CM-5864-01:selection",
+    "tool_call_id": "tc-20261123T162814Z-76f682-3ae7167c",
+    "quote": null,
+    "record_date": "2026-11-23",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "Selection in TCGA-CM-5864-01: level strong (strong: Cancer Hotspots hotspot, ClinVar oncogenic); a comparison with the sample's mutational background, kept separate from impact.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L12",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:42307992:abstract:650",
+    "tool_call_id": "tc-20261123T162814Z-76f682-406b3b2d",
+    "quote": {
+     "identifier": "PMID:42307992",
+     "sentence": "Of those, 79.7% were NRAS p.Q61R and 19.4% were NRAS p.Q61K.",
+     "field": "abstract",
+     "start": 650,
+     "end": 710,
+     "verification": "verified"
+    },
+    "record_date": "2026-06-17",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:42307992 (article, 2026-06-17): a verified sentence from the abstract mentions the exact change ('Q61K') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L13",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:42455472:abstract:1045",
+    "tool_call_id": "tc-20261123T162814Z-76f682-ba2d670d",
+    "quote": {
+     "identifier": "PMID:42455472",
+     "sentence": "At the time of leukemic transformation, molecular studies showed acquisition of NRAS G13R, NRAS Q61K, and KRAS G12R mutations in addition to the TET2 variants (N582fs and E1357X), del(20q), and 7q- abnormalities detected in the antecedent myelodysplastic neoplasm.",
+     "field": "abstract",
+     "start": 1045,
+     "end": 1309,
+     "verification": "verified"
+    },
+    "record_date": "2026-07-15",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:42455472 (case_report, 2026-07-15): a verified sentence from the abstract mentions the exact change ('Q61K') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L14",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:42601693:abstract:1313",
+    "tool_call_id": "tc-20261123T162814Z-76f682-e68342b6",
+    "quote": {
+     "identifier": "PMID:42601693",
+     "sentence": "KRAS p.A146T and NRAS p.Q61K mutations were identified.",
+     "field": "abstract",
+     "start": 1313,
+     "end": 1368,
+     "verification": "verified"
+    },
+    "record_date": "2026-08-14",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:42601693 (case_report, 2026-08-14): a verified sentence from the abstract mentions the exact change ('Q61K') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L15",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:42601693:body:7052",
+    "tool_call_id": "tc-20261123T162814Z-76f682-566a3bff",
+    "quote": {
+     "identifier": "PMID:42601693",
+     "sentence": "Molecular testing identified KRAS p.A146T and NRAS p.Q61K mutations, with variant allele frequencies of 0.45% and 1.36%, respectively.",
+     "field": "body",
+     "start": 7052,
+     "end": 7186,
+     "verification": "verified"
+    },
+    "record_date": "2026-08-14",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:42601693 (case_report, 2026-08-14): a verified sentence from the body mentions the exact change ('Q61K') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L16",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:42726853:abstract:502",
+    "tool_call_id": "tc-20261123T162814Z-76f682-6bba16d6",
+    "quote": {
+     "identifier": "PMID:42726853",
+     "sentence": "While an AC photoproduct could account for formation of BRAF V600K, other melanoma drivers like BRAF V600E and NRAS Q61K involve other mutation types, suggesting possible existence of additional atypical photoproducts.",
+     "field": "abstract",
+     "start": 502,
+     "end": 720,
+     "verification": "verified"
+    },
+    "record_date": "2026-09-11",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:42726853 (article, 2026-09-11): a verified sentence from the abstract mentions the exact change ('Q61K') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L17",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:42825158:abstract:376",
+    "tool_call_id": "tc-20261123T162814Z-76f682-23210dc5",
+    "quote": {
+     "identifier": "PMID:42825158",
+     "sentence": "METHODS: MAPK-altered meningioma cell lines, IOMM-Lee (NF2 wild-type, BRAF p.V600E) and CH157-MN (NF2 mutant, NRAS p.Q61K), BenMen-1 (NF2 mutant, MAPK wild-type), and three patient-derived NF2 mutant cell lines were cultured in matrigel and treated with defactinib and avutometinib in 3D cell viability assays.",
+     "field": "abstract",
+     "start": 376,
+     "end": 686,
+     "verification": "verified"
+    },
+    "record_date": "2026-08-12",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:42825158 (article, 2026-08-12): a verified sentence from the abstract mentions the exact change ('Q61K') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L18",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:42825158:body:6022",
+    "tool_call_id": "tc-20261123T162814Z-76f682-3696729c",
+    "quote": {
+     "identifier": "PMID:42825158",
+     "sentence": "CH157-MN harbors an NF2 splice-site mutation and loss, along with an NRAS Q61K mutation, whereas IOMM-Lee is NF2 wild-type but carries a BRAF V600E mutation and CDKN2A loss.",
+     "field": "body",
+     "start": 6022,
+     "end": 6195,
+     "verification": "verified"
+    },
+    "record_date": "2026-08-12",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:42825158 (article, 2026-08-12): a verified sentence from the body mentions the exact change ('Q61K') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L19",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:43002337:abstract:0",
+    "tool_call_id": "tc-20261123T162814Z-76f682-e015a8af",
+    "quote": {
+     "identifier": "PMID:43002337",
+     "sentence": "Activating NRAS Q61R and Q61K mutations are prevalent in cutaneous melanoma and thyroid cancer, with NRAS Q61 mutations representing a major oncogenic driver of melanoma.",
+     "field": "abstract",
+     "start": 0,
+     "end": 170,
+     "verification": "verified"
+    },
+    "record_date": "2026-11-09",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:43002337 (article, 2026-11-09): a verified sentence from the abstract mentions the exact change ('Q61K') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L20",
+    "section": "literature",
+    "source": "PubMed",
+    "source_record_id": "PMID:43002337:title:0",
+    "tool_call_id": "tc-20261123T162814Z-76f682-718675c2",
+    "quote": {
+     "identifier": "PMID:43002337",
+     "sentence": "1H, 13C and 15N backbone assignments for oncogenic RAS Q61 mutants: NRAS Q61R, NRAS Q61K and KRAS Q61R.",
+     "field": "title",
+     "start": 0,
+     "end": 103,
+     "verification": "verified"
+    },
+    "record_date": "2026-11-09",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Literature: PMID:43002337 (article, 2026-11-09): a verified sentence from the title mentions the exact change ('Q61K') (quoted; the collector does not judge papers).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L21",
+    "section": "therapy",
+    "source": "FDA label (openFDA)",
+    "source_record_id": "8bc6397e-4bd8-4d37-a007-a327e4da34d9:v58",
+    "tool_call_id": "tc-20261123T162814Z-76f682-7bf26734",
+    "quote": null,
+    "record_date": "2026-04-16",
+    "direction": "not_indicated",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "FDA label (openFDA): ERBITUX (CETUXIMAB), set ID 8bc6397e-4bd8-4d37-a007-a327e4da34d9 v58, effective 2026-04-16: not indicated (Limitations of Use) for 'Ras-mutant'; therapies: cetuximab. Label text: \"Limitations of Use: ERBITUX is not indicated for treatment of Ras-mutant colorectal cancer or when the results of the Ras mutation tests are unknown [see Warnings and Precautions ( 5.7 )] .\"",
+    "therapies": [
+     "cetuximab"
+    ],
+    "match_level": "gene"
+   },
+   {
+    "line_id": "L22",
+    "section": "therapy",
+    "source": "CIViC",
+    "source_record_id": "EID1002",
+    "tool_call_id": "tc-20261123T162814Z-76f682-62c2597a",
+    "quote": null,
+    "record_date": "2026-11-07",
+    "direction": "sensitivity",
+    "strength": null,
+    "cancer_type_match": "other",
+    "text": "CIViC EID1002 (NRAS Q61K; CIViC item for this exact variant): level D Predictive, Supports Sensitivity/Response in Neuroblastoma; therapies: binimetinib + everolimus (combination); origin Somatic, rating 3; PMID 26821351; release nightly-2026-11-07.",
+    "therapies": [
+     "binimetinib + everolimus"
+    ],
+    "match_level": "exact"
+   },
+   {
+    "line_id": "L23",
+    "section": "therapy",
+    "source": "CIViC",
+    "source_record_id": "EID1226",
+    "tool_call_id": "tc-20261123T162814Z-76f682-62c2597a",
+    "quote": null,
+    "record_date": "2026-11-07",
+    "direction": "sensitivity",
+    "strength": null,
+    "cancer_type_match": "other",
+    "text": "CIViC EID1226 (NRAS Q61; CIViC item for NRAS Q61 (codon level), not this exact change): level B Predictive, Supports Sensitivity/Response in Skin Melanoma; therapies: binimetinib; origin Somatic, rating 2; PMID 23414587; release nightly-2026-11-07.",
+    "therapies": [
+     "binimetinib"
+    ],
+    "match_level": "codon"
+   },
+   {
+    "line_id": "L24",
+    "section": "therapy",
+    "source": "CIViC",
+    "source_record_id": "EID124",
+    "tool_call_id": "tc-20261123T162814Z-76f682-62c2597a",
+    "quote": null,
+    "record_date": "2026-11-07",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "CIViC EID124 (NRAS Q61; CIViC item for NRAS Q61 (codon level), not this exact change): level B Predictive, Does Not Support Resistance in Colorectal Cancer; therapies: cetuximab; the item does not support this significance; origin Somatic, rating 3; PMID 20619739; release nightly-2026-11-07.",
+    "therapies": [
+     "cetuximab"
+    ],
+    "match_level": "codon"
+   },
+   {
+    "line_id": "L25",
+    "section": "therapy",
+    "source": "CIViC",
+    "source_record_id": "EID13217",
+    "tool_call_id": "tc-20261123T162814Z-76f682-62c2597a",
+    "quote": null,
+    "record_date": "2026-11-07",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "other",
+    "text": "CIViC EID13217 (NRAS Q61K; CIViC item for this exact variant): level C Predictive, Does Not Support Sensitivity/Response in Melanoma; therapies: belvarafenib; the item does not support this significance; origin Somatic, rating 2; PMID 38470950; release nightly-2026-11-07.",
+    "therapies": [
+     "belvarafenib"
+    ],
+    "match_level": "exact"
+   },
+   {
+    "line_id": "L26",
+    "section": "therapy",
+    "source": "CIViC",
+    "source_record_id": "EID13218",
+    "tool_call_id": "tc-20261123T162814Z-76f682-62c2597a",
+    "quote": null,
+    "record_date": "2026-11-07",
+    "direction": "sensitivity",
+    "strength": null,
+    "cancer_type_match": "other",
+    "text": "CIViC EID13218 (NRAS Q61K; CIViC item for this exact variant): level C Predictive, Supports Sensitivity/Response in Acral Lentiginous Melanoma; therapies: belvarafenib; origin Somatic, rating 2; PMID 38470950; release nightly-2026-11-07.",
+    "therapies": [
+     "belvarafenib"
+    ],
+    "match_level": "exact"
+   },
+   {
+    "line_id": "L27",
+    "section": "therapy",
+    "source": "CIViC",
+    "source_record_id": "EID14",
+    "tool_call_id": "tc-20261123T162814Z-76f682-62c2597a",
+    "quote": null,
+    "record_date": "2026-11-07",
+    "direction": "resistance",
+    "strength": null,
+    "cancer_type_match": "other",
+    "text": "CIViC EID14 (NRAS Q61; CIViC item for NRAS Q61 (codon level), not this exact change): level B Predictive, Supports Resistance in Melanoma; therapies: vemurafenib; origin Somatic, rating 4; PMID 23569304; release nightly-2026-11-07.",
+    "therapies": [
+     "vemurafenib"
+    ],
+    "match_level": "codon"
+   },
+   {
+    "line_id": "L28",
+    "section": "therapy",
+    "source": "CIViC",
+    "source_record_id": "EID1473",
+    "tool_call_id": "tc-20261123T162814Z-76f682-62c2597a",
+    "quote": null,
+    "record_date": "2026-11-07",
+    "direction": "sensitivity",
+    "strength": null,
+    "cancer_type_match": "other",
+    "text": "CIViC EID1473 (NRAS Q61; CIViC item for NRAS Q61 (codon level), not this exact change): level C Predictive, Supports Sensitivity/Response in Skin Melanoma; therapies: selumetinib; origin Somatic, rating 2; PMID 18390968; release nightly-2026-11-07.",
+    "therapies": [
+     "selumetinib"
+    ],
+    "match_level": "codon"
+   },
+   {
+    "line_id": "L29",
+    "section": "therapy",
+    "source": "CIViC",
+    "source_record_id": "EID1474",
+    "tool_call_id": "tc-20261123T162814Z-76f682-62c2597a",
+    "quote": null,
+    "record_date": "2026-11-07",
+    "direction": "resistance",
+    "strength": null,
+    "cancer_type_match": "other",
+    "text": "CIViC EID1474 (NRAS Q61K; CIViC item for this exact variant): level D Predictive, Supports Resistance in Skin Melanoma; therapies: vemurafenib; origin Somatic, rating 2; PMID 22194965; release nightly-2026-11-07.",
+    "therapies": [
+     "vemurafenib"
+    ],
+    "match_level": "exact"
+   },
+   {
+    "line_id": "L30",
+    "section": "therapy",
+    "source": "CIViC",
+    "source_record_id": "EID1475",
+    "tool_call_id": "tc-20261123T162814Z-76f682-62c2597a",
+    "quote": null,
+    "record_date": "2026-11-07",
+    "direction": "sensitivity",
+    "strength": null,
+    "cancer_type_match": "other",
+    "text": "CIViC EID1475 (NRAS Q61K; CIViC item for this exact variant): level D Predictive, Supports Sensitivity/Response in Skin Melanoma; therapies: selumetinib; origin Somatic, rating 2; PMID 22194965; release nightly-2026-11-07.",
+    "therapies": [
+     "selumetinib"
+    ],
+    "match_level": "exact"
+   },
+   {
+    "line_id": "L31",
+    "section": "therapy",
+    "source": "CIViC",
+    "source_record_id": "EID2189",
+    "tool_call_id": "tc-20261123T162814Z-76f682-62c2597a",
+    "quote": null,
+    "record_date": "2026-11-07",
+    "direction": "resistance",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "CIViC EID2189 (NRAS Q61K; CIViC item for this exact variant): level C Predictive, Supports Resistance in Colorectal Cancer; therapies: cetuximab + chemotherapy (combination); origin Somatic, rating 3; PMID 20619739; release nightly-2026-11-07.",
+    "therapies": [
+     "cetuximab + chemotherapy"
+    ],
+    "match_level": "exact"
+   },
+   {
+    "line_id": "L32",
+    "section": "therapy",
+    "source": "CIViC",
+    "source_record_id": "EID2192",
+    "tool_call_id": "tc-20261123T162814Z-76f682-62c2597a",
+    "quote": null,
+    "record_date": "2026-11-07",
+    "direction": "sensitivity",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "CIViC EID2192 (NRAS Q61K; CIViC item for this exact variant): level D Predictive, Supports Sensitivity/Response in Colorectal Cancer; therapies: dactolisib + selumetinib (combination); origin Somatic, rating 3; PMID 22392911; release nightly-2026-11-07.",
+    "therapies": [
+     "dactolisib + selumetinib"
+    ],
+    "match_level": "exact"
+   },
+   {
+    "line_id": "L33",
+    "section": "therapy",
+    "source": "CIViC",
+    "source_record_id": "EID2907",
+    "tool_call_id": "tc-20261123T162814Z-76f682-62c2597a",
+    "quote": null,
+    "record_date": "2026-11-07",
+    "direction": "sensitivity",
+    "strength": null,
+    "cancer_type_match": "other",
+    "text": "CIViC EID2907 (NRAS Q61K; CIViC item for this exact variant): level D Predictive, Supports Sensitivity/Response in Lung Non-small Cell Carcinoma; therapies: selumetinib, trametinib (substitutes); origin Somatic, rating 2; PMID 23515407; release nightly-2026-11-07.",
+    "therapies": [
+     "selumetinib",
+     "trametinib"
+    ],
+    "match_level": "exact"
+   },
+   {
+    "line_id": "L34",
+    "section": "therapy",
+    "source": "CIViC",
+    "source_record_id": "EID36",
+    "tool_call_id": "tc-20261123T162814Z-76f682-62c2597a",
+    "quote": null,
+    "record_date": "2026-11-07",
+    "direction": "resistance",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "CIViC EID36 (NRAS Q61; CIViC item for NRAS Q61 (codon level), not this exact change): level B Predictive, Supports Resistance in Colorectal Cancer; therapies: cetuximab + chemotherapy (combination); origin Somatic, rating 2; PMID 20619739; release nightly-2026-11-07.",
+    "therapies": [
+     "cetuximab + chemotherapy"
+    ],
+    "match_level": "codon"
+   },
+   {
+    "line_id": "L35",
+    "section": "therapy",
+    "source": "CIViC",
+    "source_record_id": "EID8933",
+    "tool_call_id": "tc-20261123T162814Z-76f682-62c2597a",
+    "quote": null,
+    "record_date": "2026-11-07",
+    "direction": "sensitivity",
+    "strength": null,
+    "cancer_type_match": "other",
+    "text": "CIViC EID8933 (NRAS Q61K; CIViC item for this exact variant): level C Predictive, Supports Sensitivity/Response in Ovary Serous Adenocarcinoma; therapies: trametinib; origin Somatic, rating 2; PMID 30809568; release nightly-2026-11-07.",
+    "therapies": [
+     "trametinib"
+    ],
+    "match_level": "exact"
+   },
+   {
+    "line_id": "L36",
+    "section": "therapy",
+    "source": "FDA label (openFDA)",
+    "source_record_id": "e0fa4bca-f245-4d92-ae29-b0c630a315c2:v161",
+    "tool_call_id": "tc-20261123T162814Z-76f682-7bf26734",
+    "quote": null,
+    "record_date": "2026-06-23",
+    "direction": "not_indicated",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "FDA label (openFDA): Vectibix (PANITUMUMAB), set ID e0fa4bca-f245-4d92-ae29-b0c630a315c2 v161, effective 2026-06-23: not indicated: the indication requires 'RAS Wild-Type' (no mutation in the gene) and this variant changes the protein; therapies: panitumumab. Label text: \"Metastatic Colorectal Cancer (mCRC) RAS Wild-Type mCRC Vectibix is indicated for the treatment of adult patients with wild-type RAS (defined as wild-type in both KRAS and NRAS as determined by an FDA-approved test) metastatic colorectal cancer (mCRC) [see Dosage and Administration (2.1) ] : As first-line therapy in combinati\u2026",
+    "therapies": [
+     "panitumumab"
+    ],
+    "match_level": "gene"
+   },
+   {
+    "line_id": "L37",
+    "section": "therapy",
+    "source": "FDA label (openFDA)",
+    "source_record_id": "f27eb1b9-b7fc-424e-988f-84dd7bb195a3:v10",
+    "tool_call_id": "tc-20261123T162814Z-76f682-7bf26734",
+    "quote": null,
+    "record_date": "2026-10-14",
+    "direction": "not_indicated",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "FDA label (openFDA): TUKYSA (TUCATINIB), set ID f27eb1b9-b7fc-424e-988f-84dd7bb195a3 v10, effective 2026-10-14: not indicated: the indication requires 'RAS wild-type' (no mutation in the gene) and this variant changes the protein; therapies: tucatinib. Label text: \"1.2 Unresectable or Metastatic Colorectal Cancer TUKYSA is indicated in combination with trastuzumab for the treatment of adult patients with RAS wild-type, HER2-positive unresectable or metastatic colorectal cancer that has progressed following treatment with fluoropyrimidine-, oxaliplatin-, and irinotecan-based chemotherapy.\"",
+    "therapies": [
+     "tucatinib"
+    ],
+    "match_level": "gene"
+   }
+  ],
+  "not_covered": [
+   [
+    "AlphaGenome",
+    "not_covered"
+   ],
+   [
+    "MaveDB",
+    "not_covered"
+   ],
+   [
+    "PCAWG RNA-seq",
+    "not_covered"
+   ],
+   [
+    "gnomAD v4.1",
+    "not_found"
+   ],
+   [
+    "literature PMID:42721031",
+    "not_found"
+   ],
+   [
+    "literature PMID:42709866",
+    "not_found"
+   ],
+   [
+    "literature PMID:42587080",
+    "not_found"
+   ],
+   [
+    "literature PMID:42520968",
+    "not_found"
+   ]
+  ],
+  "conflicts": []
+ },
+ "TCGA_TCGA-DM-A1D0-01_chr17_7673699_A_C": {
+  "report_id": "VR-chr17-7673699-A-C_COAD_TCGA-DM-A1D0-01",
+  "query": {
+   "gene": "TP53",
+   "protein_change": null,
+   "cancer_type": "COAD",
+   "variant": "chr17:7673699:A:C"
+  },
+  "lines": [
+   {
+    "line_id": "L01",
+    "section": "known",
+    "source": "IntOGen 2024",
+    "source_record_id": "IntOGen:TP53",
+    "tool_call_id": "tc-20261123T162834Z-28dce3-ee19ed72",
+    "quote": null,
+    "record_date": "2024-09-20",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "IntOGen 2024 lists TP53 as a driver gene (role LoF) in 212 cohort(s) of 74 cancer type(s) (ACC, ALL, AML, ANGS, ANSC, BCC and 68 more); listed in COAD. A gene-level record, not an assessment of this variant.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L02",
+    "section": "known",
+    "source": "ClinVar oncogenicity",
+    "source_record_id": "VCV000428877",
+    "tool_call_id": "tc-20261123T162834Z-28dce3-d0963d07",
+    "quote": null,
+    "record_date": "2026-11-01",
+    "direction": "supports_oncogenic",
+    "strength": null,
+    "cancer_type_match": "any",
+    "text": "ClinVar oncogenicity: Oncogenic (1\u2605, criteria provided, single submitter), conditions: Neoplasm; VCV000428877, snapshot 20261101.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L03",
+    "section": "germline",
+    "source": "ClinVar germline",
+    "source_record_id": "VCV000428877",
+    "tool_call_id": "tc-20261123T162834Z-28dce3-d0963d07",
+    "quote": null,
+    "record_date": "2026-11-01",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "any",
+    "text": "ClinVar germline: Pathogenic/Likely pathogenic (2\u2605, criteria provided, multiple submitters, no conflicts), conditions: Hereditary cancer-predisposing syndrome, Li-Fraumeni syndrome 1, Li-Fraumeni syndrome; VCV000428877, snapshot 20261101; germline evidence, not somatic oncogenicity evidence.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L04",
+    "section": "predicted",
+    "source": "AlphaGenome AVI",
+    "source_record_id": "AVI:chr17:7673699:A>C",
+    "tool_call_id": "tc-20261123T162834Z-28dce3-d5affd5b",
+    "quote": null,
+    "record_date": "2026-09-08",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Predicted by AlphaGenome Variant Impact (AVI; AlphaGenome Atlas AVI (Cheng et al. 2026); alphagenome client 0.11.0): Phred 30.2, percentile 0.9990, top 0.0955% of genome-wide SNVs; not calibrated for oncogenicity (AVI is calibrated per consequence class for SNVs in the canonical CDS of TP53; this variant is not one (or no variant was given)).",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L05",
+    "section": "predicted",
+    "source": "AlphaGenome",
+    "source_record_id": "DNASE:UBERON:0001157 DNase-seq",
+    "tool_call_id": "tc-20261123T162834Z-28dce3-f76f8b93",
+    "quote": null,
+    "record_date": "2025-06-25",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "Predicted by AlphaGenome (AlphaGenome API ALL_FOLDS (alphagenome client 0.11.0)) in transverse colon (UBERON:0001157): AlphaGenome DNASE accessibility change at the variant in transverse colon: 0.019412 (quantile 0.316037) Not calibrated for oncogenicity.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L06",
+    "section": "predicted",
+    "source": "AlphaGenome",
+    "source_record_id": "ENSG00000141510:RNA_SEQ:UBERON:0001157",
+    "tool_call_id": "tc-20261123T162834Z-28dce3-f76f8b93",
+    "quote": null,
+    "record_date": "2025-06-25",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "Predicted by AlphaGenome (AlphaGenome API ALL_FOLDS (alphagenome client 0.11.0)) in transverse colon (UBERON:0001157): AlphaGenome RNA-seq log fold change (alt vs ref) for TP53 in transverse colon: mean -0.0537 over 2 track(s), max |quantile| 0.999794 Not calibrated for oncogenicity.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L07",
+    "section": "predicted",
+    "source": "AlphaGenome",
+    "source_record_id": "ENSG00000141510:SPLICE_JUNCTIONS:UBERON:0001157",
+    "tool_call_id": "tc-20261123T162834Z-28dce3-f76f8b93",
+    "quote": null,
+    "record_date": "2025-06-25",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "Predicted by AlphaGenome (AlphaGenome API ALL_FOLDS (alphagenome client 0.11.0)) in transverse colon (UBERON:0001157): AlphaGenome splice junctions score for TP53 in transverse colon: max |score| 6.683203, max |quantile| 0.99999 Not calibrated for oncogenicity.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L08",
+    "section": "predicted",
+    "source": "AlphaGenome",
+    "source_record_id": "ENSG00000141510:SPLICE_SITES",
+    "tool_call_id": "tc-20261123T162834Z-28dce3-f76f8b93",
+    "quote": null,
+    "record_date": "2025-06-25",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "not_applicable",
+    "text": "Predicted by AlphaGenome (AlphaGenome API ALL_FOLDS (alphagenome client 0.11.0)): AlphaGenome splice sites score for TP53: max |score| 0.851221, max |quantile| 0.99997 Not calibrated for oncogenicity.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L09",
+    "section": "predicted",
+    "source": "AlphaGenome",
+    "source_record_id": "ENSG00000141510:SPLICE_SITE_USAGE:UBERON:0001157",
+    "tool_call_id": "tc-20261123T162834Z-28dce3-f76f8b93",
+    "quote": null,
+    "record_date": "2025-06-25",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "Predicted by AlphaGenome (AlphaGenome API ALL_FOLDS (alphagenome client 0.11.0)) in transverse colon (UBERON:0001157): AlphaGenome splice site usage score for TP53 in transverse colon: max |score| 0.825073, max |quantile| 0.999996 Not calibrated for oncogenicity.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L10",
+    "section": "tumor_context",
+    "source": "tumor context",
+    "source_record_id": "TCGA-DM-A1D0-01:context",
+    "tool_call_id": "tc-20261123T162834Z-28dce3-19b3b97b",
+    "quote": null,
+    "record_date": "2024-05-13",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "Tumor context of TCGA-DM-A1D0-01 (TCGA, COAD): 160 calls; TMB 3.13/Mb (MC3 PASS nonsynonymous / 30 Mb); MSI MSS (mutation_based); APOBEC TCW fraction 0.073, C>T at CpG 0.38, homopolymer indel fraction 0; POLE exonuclease-domain mutation: none listed.",
+    "therapies": null,
+    "match_level": null
+   },
+   {
+    "line_id": "L11",
+    "section": "tumor_context",
+    "source": "selection",
+    "source_record_id": "TCGA-DM-A1D0-01:selection",
+    "tool_call_id": "tc-20261123T162834Z-28dce3-0d6978aa",
+    "quote": null,
+    "record_date": "2026-11-23",
+    "direction": "not_assessed",
+    "strength": null,
+    "cancer_type_match": "same",
+    "text": "Selection in TCGA-DM-A1D0-01: level strong (strong: ClinVar oncogenic); a comparison with the sample's mutational background, kept separate from impact.",
+    "therapies": null,
+    "match_level": null
+   }
+  ],
+  "not_covered": [
+   [
+    "Cancer Hotspots v2",
+    "not_covered"
+   ],
+   [
+    "CIViC",
+    "not_found"
+   ],
+   [
+    "AlphaMissense",
+    "not_covered"
+   ],
+   [
+    "score calibration (avi)",
+    "not_covered"
+   ],
+   [
+    "MaveDB",
+    "not_covered"
+   ],
+   [
+    "PCAWG RNA-seq",
+    "not_covered"
+   ],
+   [
+    "gnomAD v4.1",
+    "not_covered"
+   ],
+   [
+    "LitVar2",
+    "not_covered"
+   ],
+   [
+    "CIViC (therapy items)",
+    "not_found"
+   ],
+   [
+    "FDA label (openFDA)",
+    "not_covered"
+   ]
+  ],
+  "conflicts": []
+ }
+}

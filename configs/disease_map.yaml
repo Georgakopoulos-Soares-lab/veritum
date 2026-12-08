@@ -1,0 +1,261 @@
+# Disease map for therapy lines (veritum.collector.disease_map; brief S3 Part B).
+#
+# A therapy line's cancer_type_match compares the record's disease with the report's cancer
+# type (an OncoTree or TCGA code):
+#   same  - the disease's groups contain the report's code (the disease is the tumor's type or a
+#           broader type that contains it: "Lung Non-small Cell Carcinoma" is `same` for LUAD;
+#           "Lung Adenocarcinoma" is `other` for NSCLC, whose tumor may be squamous);
+#   any   - a pan-cancer disease (`pan_cancer_doids`, `pan_cancer_terms`);
+#   other - any other disease, mapped or not. An unmapped disease is never dropped: the line
+#           keeps its disease name and is `other`.
+#
+# groups: OncoTree/TCGA codes that count as the same cancer type. Both TCGA study codes and
+# OncoTree codes are listed where they differ (LAML/AML, KIRC/CCRCC, LIHC/HCC, ...).
+groups:
+  acc: [ACC]
+  bladder: [BLCA, BLAD, UTUC]
+  breast: [BRCA, BREAST, IDC, ILC]
+  cervical: [CESC, CERVIX]
+  cholangiocarcinoma: [CHOL, IHCH, EHCH]
+  intrahepatic_cholangiocarcinoma: [IHCH, CHOL]
+  biliary: [CHOL, IHCH, EHCH, GBC]
+  colorectal: [COADREAD, COAD, READ]
+  colon: [COAD, COADREAD]
+  rectal: [READ, COADREAD]
+  dlbcl: [DLBC, DLBCLNOS]
+  b_cell_lymphoma: [DLBC, DLBCLNOS, FL, MCL, BNHL, MBN]
+  follicular_lymphoma: [FL]
+  mantle_cell_lymphoma: [MCL]
+  esophageal: [ESCA, ESCC, EAC]
+  esophageal_squamous: [ESCC]
+  esophageal_adeno: [EAC]
+  glioblastoma: [GBM, GB]
+  glioma: [GBM, GB, LGG, LGGNOS, ASTR, ODG, DIFG]
+  low_grade_glioma: [LGG, LGGNOS, ASTR, ODG]
+  head_neck: [HNSC]
+  kidney: [KIRC, KIRP, KICH, CCRCC, PRCC, CHRCC, RCC]
+  clear_cell_rcc: [KIRC, CCRCC]
+  papillary_rcc: [KIRP, PRCC]
+  aml: [LAML, AML]
+  hcc: [LIHC, HCC]
+  luad: [LUAD]
+  lusc: [LUSC]
+  nsclc: [NSCLC, LUAD, LUSC]
+  lung: [NSCLC, LUAD, LUSC, SCLC]
+  sclc: [SCLC]
+  mesothelioma: [MESO, PLMESO]
+  ovarian: [OV, HGSOC, OVT]
+  pancreatic: [PAAD]
+  pcpg: [PCPG, PHC, PGNG]
+  prostate: [PRAD]
+  sarcoma: [SARC]
+  melanoma: [SKCM, MEL, ACRM, MUCM]
+  skin_melanoma: [SKCM, MEL]
+  uveal_melanoma: [UVM]
+  stomach: [STAD, STOMACH]
+  gej: [STAD, STOMACH, ESCA, EAC]
+  germ_cell: [TGCT]
+  thyroid: [THCA, THPA, THFO, THAP, THME]
+  papillary_thyroid: [THCA, THPA]
+  medullary_thyroid: [THME]
+  anaplastic_thyroid: [THAP]
+  thymus: [THYM]
+  endometrial: [UCEC, UEC]
+  uterine: [UCEC, UCS, UEC]
+  carcinosarcoma: [UCS]
+  gist: [GIST]
+  cml: [CML]
+  cll: [CLL]
+  all: [ALL, BLL, TLL]
+  myeloma: [MM, PCM]
+  mds: [MDS]
+  neuroblastoma: [NBL]
+  erdheim_chester: [ECD]
+  hematologic: [LAML, AML, CML, CLL, ALL, BLL, TLL, MM, PCM, MDS, DLBC, DLBCLNOS, FL, MCL]
+
+pan_cancer_doids: ["162", "0050686"]  # Cancer; Organ System Cancer
+pan_cancer_terms: [solid tumors, solid tumor, cancer]
+
+# CIViC diseases (Disease Ontology IDs) -> groups. Covers the diseases of CIViC's accepted
+# Predictive, Prognostic and Diagnostic items that match a TCGA type or melanoma, GIST, lung,
+# breast or colorectal cancer; others are `other`.
+doids:
+  "3908": {name: Lung Non-small Cell Carcinoma, groups: [nsclc]}
+  "3910": {name: Lung Adenocarcinoma, groups: [luad]}
+  "3907": {name: Lung Squamous Cell Carcinoma, groups: [lusc]}
+  "1324": {name: Lung Cancer, groups: [lung]}
+  "3905": {name: Lung Carcinoma, groups: [lung]}
+  "5409": {name: Lung Small Cell Carcinoma, groups: [sclc]}
+  "4829": {name: Adenosquamous Lung Carcinoma, groups: [nsclc]}
+  "4926": {name: Bronchiolo-alveolar Adenocarcinoma, groups: [luad]}
+  "0080303": {name: Mucinous Lung Adenocarcinoma, groups: [luad]}
+  "6482": {name: Lung Acinar Adenocarcinoma, groups: [luad]}
+  "9256": {name: Colorectal Cancer, groups: [colorectal]}
+  "0050861": {name: Colorectal Adenocarcinoma, groups: [colorectal]}
+  "219": {name: Colon Cancer, groups: [colon]}
+  "234": {name: Colon Adenocarcinoma, groups: [colon]}
+  "1520": {name: Colon Carcinoma, groups: [colon]}
+  "3029": {name: Colon Mucinous Adenocarcinoma, groups: [colon]}
+  "3033": {name: Colon Signet Ring Adenocarcinoma, groups: [colon]}
+  "1993": {name: Rectum Cancer, groups: [rectal]}
+  "1996": {name: Rectum Adenocarcinoma, groups: [rectal]}
+  "1612": {name: Breast Cancer, groups: [breast]}
+  "3459": {name: Breast Carcinoma, groups: [breast]}
+  "0060079": {name: HER2 Positive Breast Cancer, groups: [breast]}
+  "0060080": {name: HER2 Negative Breast Cancer, groups: [breast]}
+  "0060075": {name: Estrogen Receptor-positive Breast Cancer, groups: [breast]}
+  "0060081": {name: Triple-negative Breast Cancer, groups: [breast]}
+  "6263": {name: Inflammatory Breast Carcinoma, groups: [breast]}
+  "1909": {name: Melanoma, groups: [melanoma]}
+  "8923": {name: Skin Melanoma, groups: [skin_melanoma]}
+  "6367": {name: Acral Lentiginous Melanoma, groups: [melanoma]}
+  "0050929": {name: Mucosal Melanoma, groups: [melanoma]}
+  "6039": {name: Uveal Melanoma, groups: [uveal_melanoma]}
+  "9253": {name: Gastrointestinal Stromal Tumor, groups: [gist]}
+  "9119": {name: Acute Myeloid Leukemia, groups: [aml]}
+  "0081095": {name: Acute Myeloid Leukemia With Mutated CEBPA, groups: [aml]}
+  "0081089": {name: Acute Myeloid Leukemia With Mutated NPM1, groups: [aml]}
+  "0081094": {name: Acute Myeloid Leukemia With MLL Rearrangement, groups: [aml]}
+  "8552": {name: Chronic Myeloid Leukemia, groups: [cml]}
+  "1040": {name: Chronic Lymphocytic Leukemia, groups: [cll]}
+  "6354": {name: Chronic Lymphocytic Leukemia/small Lymphocytic Lymphoma, groups: [cll]}
+  "9952": {name: Acute Lymphoblastic Leukemia, groups: [all]}
+  "9538": {name: Multiple Myeloma, groups: [myeloma]}
+  "0050908": {name: Myelodysplastic Syndrome, groups: [mds]}
+  "2531": {name: Hematologic Cancer, groups: [hematologic]}
+  "0050745": {name: Diffuse Large B-cell Lymphoma, groups: [dlbcl]}
+  "0080996": {name: Diffuse Large B-cell Lymphoma Activated B-cell Type, groups: [dlbcl]}
+  "0080997": {name: Diffuse Large B-cell Lymphoma Germinal Center B-cell Type, groups: [dlbcl]}
+  "0050873": {name: Follicular Lymphoma, groups: [follicular_lymphoma]}
+  "0050746": {name: Mantle Cell Lymphoma, groups: [mantle_cell_lymphoma]}
+  "2394": {name: Ovarian Cancer, groups: [ovarian]}
+  "4001": {name: Ovarian Carcinoma, groups: [ovarian]}
+  "2152": {name: Epithelial Ovarian Cancer, groups: [ovarian]}
+  "0050933": {name: Ovarian Serous Carcinoma, groups: [ovarian]}
+  "5744": {name: Ovary Serous Adenocarcinoma, groups: [ovarian]}
+  "5746": {name: Ovarian Serous Cystadenocarcinoma, groups: [ovarian]}
+  "3068": {name: Glioblastoma, groups: [glioblastoma]}
+  "3073": {name: Brain Glioblastoma Multiforme, groups: [glioblastoma]}
+  "0050804": {name: Glioblastoma Proneural Subtype, groups: [glioblastoma]}
+  "0060108": {name: Brain Glioma, groups: [glioma]}
+  "3070": {name: High Grade Glioma, groups: [glioblastoma]}
+  "0080829": {name: Low Grade Glioma, groups: [low_grade_glioma]}
+  "3069": {name: Malignant Astrocytoma, groups: [glioma]}
+  "3078": {name: Anaplastic Astrocytoma, groups: [low_grade_glioma]}
+  "3181": {name: Oligodendroglioma, groups: [low_grade_glioma]}
+  "5520": {name: Head And Neck Squamous Cell Carcinoma, groups: [head_neck]}
+  "11934": {name: Head And Neck Cancer, groups: [head_neck]}
+  "1542": {name: Head And Neck Carcinoma, groups: [head_neck]}
+  "0050866": {name: Oral Squamous Cell Carcinoma, groups: [head_neck]}
+  "2876": {name: Laryngeal Squamous Cell Carcinoma, groups: [head_neck]}
+  "2600": {name: Laryngeal Carcinoma, groups: [head_neck]}
+  "8557": {name: Oropharynx Cancer, groups: [head_neck]}
+  "1793": {name: Pancreatic Cancer, groups: [pancreatic]}
+  "4074": {name: Pancreatic Adenocarcinoma, groups: [pancreatic]}
+  "3498": {name: Pancreatic Ductal Adenocarcinoma, groups: [pancreatic]}
+  "4905": {name: Pancreatic Carcinoma, groups: [pancreatic]}
+  "3587": {name: Pancreatic Ductal Carcinoma, groups: [pancreatic]}
+  "10283": {name: Prostate Cancer, groups: [prostate]}
+  "0080909": {name: Castration-resistant Prostate Carcinoma, groups: [prostate]}
+  "2526": {name: Prostate Adenocarcinoma, groups: [prostate]}
+  "10286": {name: Prostate Carcinoma, groups: [prostate]}
+  "3717": {name: Gastric Adenocarcinoma, groups: [stomach]}
+  "5517": {name: Stomach Carcinoma, groups: [stomach]}
+  "10534": {name: Stomach Cancer, groups: [stomach]}
+  "3969": {name: Papillary Thyroid Carcinoma, groups: [papillary_thyroid]}
+  "3973": {name: Medullary Thyroid Carcinoma, groups: [medullary_thyroid]}
+  "0080522": {name: Anaplastic Thyroid Carcinoma, groups: [anaplastic_thyroid]}
+  "1781": {name: Thyroid Cancer, groups: [thyroid]}
+  "3963": {name: Thyroid Gland Carcinoma, groups: [thyroid]}
+  "4947": {name: Cholangiocarcinoma, groups: [cholangiocarcinoma]}
+  "4928": {name: Intrahepatic Cholangiocarcinoma, groups: [intrahepatic_cholangiocarcinoma]}
+  "4607": {name: Biliary Tract Cancer, groups: [biliary]}
+  "4896": {name: Bile Duct Adenocarcinoma, groups: [cholangiocarcinoma]}
+  "4450": {name: Renal Cell Carcinoma, groups: [kidney]}
+  "4467": {name: Clear Cell Renal Cell Carcinoma, groups: [clear_cell_rcc]}
+  "4465": {name: Papillary Renal Cell Carcinoma, groups: [papillary_rcc]}
+  "4451": {name: Renal Carcinoma, groups: [kidney]}
+  "1115": {name: Sarcoma, groups: [sarcoma]}
+  "1380": {name: Endometrial Cancer, groups: [endometrial]}
+  "2871": {name: Endometrial Carcinoma, groups: [endometrial]}
+  "0050939": {name: Uterine Corpus Endometrial Carcinoma, groups: [endometrial]}
+  "5750": {name: Endometrial Serous Adenocarcinoma, groups: [endometrial]}
+  "363": {name: Uterine Cancer, groups: [uterine]}
+  "4007": {name: Bladder Carcinoma, groups: [bladder]}
+  "2671": {name: Transitional Cell Carcinoma, groups: [bladder]}
+  "11054": {name: Urinary Bladder Cancer, groups: [bladder]}
+  "4006": {name: Bladder Urothelial Carcinoma, groups: [bladder]}
+  "6477": {name: Invasive Bladder Transitional Cell Carcinoma, groups: [bladder]}
+  "684": {name: Hepatocellular Carcinoma, groups: [hcc]}
+  "7474": {name: Malignant Pleural Mesothelioma, groups: [mesothelioma]}
+  "1790": {name: Malignant Mesothelioma, groups: [mesothelioma]}
+  "4362": {name: Cervical Cancer, groups: [cervical]}
+  "2893": {name: Cervix Carcinoma, groups: [cervical]}
+  "3744": {name: Cervical Squamous Cell Carcinoma, groups: [cervical]}
+  "3702": {name: Cervical Adenocarcinoma, groups: [cervical]}
+  "3748": {name: Esophagus Squamous Cell Carcinoma, groups: [esophageal_squamous]}
+  "4914": {name: Esophagus Adenocarcinoma, groups: [esophageal_adeno]}
+  "1107": {name: Esophageal Carcinoma, groups: [esophageal]}
+  "5041": {name: Esophageal Cancer, groups: [esophageal]}
+  "3948": {name: Adrenocortical Carcinoma, groups: [acc]}
+  "3284": {name: Thymic Carcinoma, groups: [thymus]}
+  "769": {name: Neuroblastoma, groups: [neuroblastoma]}
+
+# FDA label text -> groups (case-insensitive phrases; the longest phrase wins where phrases
+# overlap, so "uveal melanoma" is not also read as "melanoma").
+label_terms:
+  non-small cell lung cancer: [nsclc]
+  non-small cell lung: [nsclc]
+  nsclc: [nsclc]
+  small cell lung cancer: [sclc]
+  colorectal cancer: [colorectal]
+  colorectal: [colorectal]
+  mcrc: [colorectal]
+  crc: [colorectal]
+  colon cancer: [colon]
+  rectal cancer: [rectal]
+  uveal melanoma: [uveal_melanoma]
+  melanoma: [melanoma]
+  breast cancer: [breast]
+  gastrointestinal stromal tumor: [gist]
+  gist: [gist]
+  acute myeloid leukemia: [aml]
+  aml: [aml]
+  chronic myeloid leukemia: [cml]
+  chronic myelogenous leukemia: [cml]
+  chronic lymphocytic leukemia: [cll]
+  acute lymphoblastic leukemia: [all]
+  multiple myeloma: [myeloma]
+  myelodysplastic: [mds]
+  follicular lymphoma: [follicular_lymphoma]
+  mantle cell lymphoma: [mantle_cell_lymphoma]
+  diffuse large b-cell lymphoma: [dlbcl]
+  intrahepatic cholangiocarcinoma: [intrahepatic_cholangiocarcinoma]
+  cholangiocarcinoma: [cholangiocarcinoma]
+  biliary tract cancer: [biliary]
+  urothelial carcinoma: [bladder]
+  bladder cancer: [bladder]
+  medullary thyroid cancer: [medullary_thyroid]
+  anaplastic thyroid cancer: [anaplastic_thyroid]
+  thyroid cancer: [thyroid]
+  ovarian cancer: [ovarian]
+  fallopian tube: [ovarian]
+  primary peritoneal: [ovarian]
+  prostate cancer: [prostate]
+  pancreatic: [pancreatic]
+  endometrial: [endometrial]
+  gastroesophageal junction: [gej]
+  gastric: [stomach]
+  esophageal: [esophageal]
+  astrocytoma: [low_grade_glioma]
+  oligodendroglioma: [low_grade_glioma]
+  glioma: [glioma]
+  glioblastoma: [glioblastoma]
+  hepatocellular carcinoma: [hcc]
+  renal cell carcinoma: [kidney]
+  head and neck: [head_neck]
+  mesothelioma: [mesothelioma]
+  cervical cancer: [cervical]
+  sarcoma: [sarcoma]
+  neuroblastoma: [neuroblastoma]
+  erdheim-chester: [erdheim_chester]

@@ -1,0 +1,165 @@
+# Data release dates and freeze classes of every tool (time-freeze; docs/collector.md).
+#
+# sources: each data source or model a tool reads.
+#   kind: snapshot (dated per snapshot: snapshots.yaml, or MaveDB per score set), static (one
+#         release; refused in evaluation mode when newer than as_of) or model (a predictor;
+#         allowed, and each call records released_after_cutoff).
+#   date: when the data or model first became public (checked against `citation`).
+# tools: each tool's freeze class, the sources every call reads, and `choices`, the sources of
+#        which each call names one or more (run_tool extra_sources).
+sources:
+  clinvar:
+    name: ClinVar
+    kind: snapshot
+    basis: dated weekly GRCh38 VCF snapshots (snapshots.yaml; fileDate header of each file)
+    citation: https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38/archive_2.0/
+  civic:
+    name: CIViC
+    kind: snapshot
+    basis: monthly release folders (snapshots.yaml)
+    citation: https://civicdb.org/downloads/
+  mavedb:
+    name: MaveDB
+    kind: snapshot
+    basis: per score set, its MaveDB publishedDate (live API, filtered to as_of)
+    citation: https://api.mavedb.org/api/v1/
+  litvar:
+    name: LitVar2 (NCBI)
+    kind: snapshot
+    basis: no history; in evaluation mode its PMIDs are filtered by their PubMed dates
+    citation: https://www.ncbi.nlm.nih.gov/research/litvar2/
+  pubmed:
+    name: PubMed (NCBI E-utilities)
+    kind: snapshot
+    basis: per record, the earliest of its electronic, print (end of period) and entrez dates
+    citation: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/
+  europepmc:
+    name: Europe PMC
+    kind: snapshot
+    basis: per record, its firstPublicationDate
+    citation: https://www.ebi.ac.uk/europepmc/webservices/rest/
+  biorxiv:
+    name: bioRxiv / medRxiv (API)
+    kind: snapshot
+    basis: per preprint, the posting date of version 1
+    citation: https://api.biorxiv.org/
+  cancer_hotspots:
+    name: Cancer Hotspots v2
+    kind: static
+    date: 2018-12-14
+    basis: "release of the v2 file we use (re-issued 2018-12-14, Excel fix #76); v2 first public 2017-12-18, paper online 2017-12-15"
+    citation: https://github.com/cBioPortal/cancerhotspots/commits/master/webapp/src/main/resources/static/files/hotspots_v2.xls
+  intogen:
+    name: IntOGen driver compendium 2024.09.20
+    kind: static
+    date: 2024-09-20
+    basis: "release date on the download page (release notes v2024.09.20; lab blog post 2024-09-23)"
+    citation: https://www.intogen.org/download
+  gencode:
+    name: GENCODE v46 (GRCh38)
+    kind: static
+    date: 2024-05-13
+    basis: "release 46 FTP files (official release month 05.2024)"
+    citation: https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_46/
+  tcga:
+    name: TCGA PanCanAtlas open tier (MC3 public MAF, TCGA-CDR, EB++ expression)
+    kind: static
+    date: 2018-04-05
+    basis: "PanCanAtlas Cell papers online (TCGA-CDR, Liu et al., PMID 29625055); MC3 paper 2018-03-28; GDC file dates not published"
+    citation: https://pubmed.ncbi.nlm.nih.gov/29625055/
+  pcawg:
+    name: PCAWG open tier (ICGC donors; consensus calls, copy number, RNA)
+    kind: static
+    date: 2020-02-05
+    basis: "PCAWG Nature papers online (doi:10.1038/s41586-020-1969-6); the open calls were public by 2019-08-25 at the latest (Wayback), exact date not published"
+    citation: https://doi.org/10.1038/s41586-020-1969-6
+  msk_chord:
+    name: MSK-CHORD (cBioPortal msk_chord_2024)
+    kind: static
+    date: 2024-11-06
+    basis: "Jee et al. Nature online and cBioPortal datahub PR 2094 merged, same day"
+    citation: https://github.com/cBioPortal/datahub/pull/2094
+  grch38:
+    name: GRCh38 reference sequence (UCSC hg38.fa.gz)
+    kind: static
+    date: 2014-01-16
+    basis: "UCSC file date (Last-Modified 2014-01-16; the Dec. 2013 GRCh38 assembly); md5 1c9dcaddfa41027f17cd8f7a82c7293b matches UCSC's md5sum.txt"
+    citation: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/
+  tcga_msi:
+    name: Published TCGA MSI calls (TCGA marker-paper subtype tables via TCGAbiolinks TCGAquery_subtype)
+    kind: static
+    date: 2017-01-04
+    basis: "latest of the source papers online (Crossref first_online): COAD/READ 2012-07-18 (doi:10.1038/nature11252), UCEC 2013-05-01 (doi:10.1038/nature12113), STAD 2014-07-23 (doi:10.1038/nature13480), ESCA 2017-01-04 (doi:10.1038/nature20805)"
+    citation: https://doi.org/10.1038/nature20805
+  tcga_subtypes:
+    name: PanCanAtlas curated molecular subtypes (Synapse syn8402849 via TCGAbiolinks PanCancerAtlas_subtypes)
+    kind: static
+    date: 2018-04-02
+    basis: "latest source papers online (PubMed epub 2018-04-02): Pan-GI (doi:10.1016/j.ccell.2018.03.010) and Pan-Gyn (doi:10.1016/j.ccell.2018.03.014); per-type marker papers 2011-2017"
+    citation: https://doi.org/10.1016/j.ccell.2018.03.010
+  gnomad:
+    name: gnomAD v4.1 (exomes; allele frequencies only)
+    kind: static
+    date: 2024-04-19
+    basis: "gnomAD v4.1 release (gnomAD blog 2024-04-19); exome VCFs on the public bucket dated 2024-04-17 (Last-Modified)"
+    citation: https://gnomad.broadinstitute.org/news/2024-04-gnomad-v4-1/
+  alphamissense:
+    name: AlphaMissense precomputed scores
+    kind: model
+    date: 2023-09-19
+    basis: "Zenodo record 8208688 published (scores); Science paper 2023-09-22; record 10813168 (license update) 2024-03-13"
+    citation: https://zenodo.org/records/8208688
+  alphagenome_api:
+    name: AlphaGenome model (API)
+    kind: model
+    date: 2025-06-25
+    basis: "DeepMind blog and API launch; alphagenome client v0.0.1 (bioRxiv preprint posted 2025-06-27)"
+    citation: https://github.com/google-deepmind/alphagenome/releases/tag/v0.0.1
+  alphagenome_weights:
+    name: AlphaGenome model (published weights, local backend)
+    kind: model
+    date: 2026-01-28
+    basis: "Nature paper online (doi:10.1038/s41586-025-10014-0) and alphagenome_research v0.0.1"
+    citation: https://github.com/google-deepmind/alphagenome_research/releases/tag/v0.0.1
+  avi:
+    name: AlphaGenome Variant Impact score (AlphaGenome Atlas)
+    kind: model
+    date: 2026-09-08
+    basis: "AlphaGenome Atlas blog post releasing the AVI score"
+    citation: https://deepmind.google/blog/alphagenome-atlas-a-predictive-map-of-every-possible-dna-letter-change-in-the-human-genome/
+  openfda_labels:
+    name: FDA drug labels (openFDA bulk export 2026-11-20)
+    kind: model
+    date: 2026-11-22
+    basis: "download date of the openFDA drug label export (export_date 2026-11-20 in https://api.fda.gov/download.json); openFDA serves current labels only, so FDA lines are flagged released_after_cutoff when as_of is earlier, like a prediction model"
+    citation: https://open.fda.gov/apis/downloads/
+
+tools:
+  clinvar_lookup: {freezable: snapshot, sources: [clinvar]}
+  civic_lookup: {freezable: snapshot, sources: [civic]}
+  mavedb_lookup: {freezable: snapshot, sources: [mavedb]}
+  hotspot_lookup: {freezable: static, sources: [cancer_hotspots]}
+  gnomad_lookup: {freezable: static, sources: [gnomad]}  # v1.1
+  measured_rna: {freezable: static, sources: [pcawg, gencode]}  # T2 tables, PCAWG open RNA
+  intogen_driver: {freezable: static, sources: [intogen]}
+  noncoding_shortlist: {freezable: static, sources: [gencode, intogen], choices: [pcawg, tcga]}
+  alphamissense_score: {freezable: model, sources: [alphamissense]}
+  alphagenome_score: {freezable: model, sources: [], choices: [alphagenome_api, alphagenome_weights]}
+  avi_score: {freezable: model, sources: [avi]}
+  gene_burden: {freezable: model, sources: [avi, pcawg, gencode, intogen]}
+  litvar_lookup: {freezable: snapshot, sources: [litvar, pubmed]}
+  pubmed_search: {freezable: snapshot, sources: [pubmed]}
+  pubmed_fetch: {freezable: snapshot, sources: [pubmed]}
+  europepmc_search: {freezable: snapshot, sources: [europepmc]}
+  europepmc_fulltext: {freezable: snapshot, sources: [europepmc]}
+  preprint_search: {freezable: snapshot, sources: [europepmc, biorxiv]}
+  extract_passages: {freezable: snapshot, sources: [], choices: [pubmed, europepmc, biorxiv]}
+  verify_citation: {freezable: snapshot, sources: [], choices: [pubmed, europepmc, biorxiv]}
+  tumour_context: {freezable: static, sources: [grch38, gencode], choices: [tcga, pcawg, msk_chord, tcga_msi]}
+  selection_background: {freezable: model, sources: [grch38, gencode, alphamissense, avi], choices: [tcga, pcawg, msk_chord, tcga_msi]}
+  selection_level: {freezable: model, sources: [grch38, gencode, alphamissense, avi, cancer_hotspots, intogen, clinvar, civic], choices: [tcga, pcawg, msk_chord, tcga_msi]}
+  case_variants: {freezable: static, sources: [intogen, grch38], choices: [tcga, pcawg, msk_chord]}
+  question_input: {freezable: static, sources: [grch38], choices: [tcga, pcawg, msk_chord]}
+  knowledge_batch: {freezable: snapshot, sources: [cancer_hotspots, intogen, clinvar, civic]}
+  score_calibration: {freezable: model, sources: [clinvar, civic, gnomad, intogen, gencode], choices: [alphamissense, avi]}
+  fda_label_lookup: {freezable: model, sources: [openfda_labels]}

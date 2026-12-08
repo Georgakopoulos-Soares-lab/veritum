@@ -1,0 +1,55 @@
+# Calibration v0 settings (calibration/labels.py, calibration/fit.py). Thresholds live here, not in code.
+version: v0
+
+labels:
+  # Labels only from snapshots on or before the earliest T1 cut-off, so calibration never sees
+  # a T1 answer: ClinVar 20250106 and CIViC 01-Jan-2025 (served by tools/snapshots.yaml).
+  as_of: 2025-01-06
+  # Decision 1 (positives): ClinVar somatic oncogenicity (ONC) and CIViC Oncogenic evidence.
+  clinvar_positive_onc: [Oncogenic, Likely_oncogenic]
+  civic_positive: {evidence_type: Oncogenic, evidence_direction: Supports}
+  # Decision 2 (negatives): ClinVar benign / likely benign (germline CLNSIG or ONC) in cancer
+  # genes, plus gnomAD v4.1 common variants in the same genes.
+  clinvar_negative: [Benign, Likely_benign, Benign/Likely_benign]
+  gnomad_common_field: AF_grpmax
+  gnomad_common_min: 0.001   # "common" = grpmax AF >= 0.1%
+  gnomad_filter: PASS
+  # The extract keeps SNVs down to this AF_grpmax, so the "common" cut-off can be lowered
+  # tenfold without reading gnomAD again.
+  gnomad_extract_min: 0.0001
+
+roles:
+  # IntOGen 2024 role (most common across cohorts; a tie is ambiguous) -> calibration role.
+  LoF: tumour_suppressor
+  activating: oncogene
+  ambiguous: other
+  not_in_intogen: other
+
+split:
+  test_gene_fraction: 0.2   # genes, not variants; per role and per (has a positive label or not)
+  seed: 20261116
+
+fit:
+  min_positives: 15         # per role, in the training genes; fewer -> no calibration (None)
+  min_negatives: 15
+  bootstrap: 200            # resampling training genes, for the lower bound of P(oncogenic)
+  lower_quantile: 0.05      # one-sided 95% lower bound
+  strength_from: lower      # lower (conservative) | point
+  grid_step: 0.001          # lower bound stored on this grid (looked up at the grid point below)
+  # AVI is calibrated per role x consequence class (missense / truncating / other); a stratum
+  # with fewer training positives or negatives than this gets no calibration (no strength).
+  avi_strata: {min_positives: 10, min_negatives: 10}
+
+evaluate:
+  bootstrap: 1000           # resampling held-out genes
+  ci: 0.95
+  ece_bins: 10
+  top_fraction: 0.1         # reliability in the top score decile, next to the overall ECE
+
+# Positive likelihood ratio thresholds (posterior odds / prior odds; prior = training share of
+# positives in the role). Tavtigian et al. 2018 (Genet Med, doi:10.1038/gim.2017.210) Bayesian
+# ACMG/AMP points: supporting 2.08, moderate 4.33, strong 18.7 (very strong 350, not used).
+strength:
+  supporting: 2.08
+  moderate: 4.33
+  strong: 18.7

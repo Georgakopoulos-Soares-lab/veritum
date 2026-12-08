@@ -1,0 +1,18 @@
+##description: synthetic GENCODE-style GTF for tests
+##format: gtf
+chr1	SYN	gene	1000	5000	.	+	.	gene_id "ENSG00000000001.1"; gene_type "protein_coding"; gene_name "GENEA"; level 2; tag "basic";
+chr1	SYN	transcript	1000	5000	.	+	.	gene_id "ENSG00000000001.1"; transcript_id "ENST00000000001.1"; gene_type "protein_coding"; gene_name "GENEA"; transcript_type "protein_coding"; level 2; tag "basic"; tag "Ensembl_canonical";
+chr1	SYN	exon	1000	1200	.	+	.	gene_id "ENSG00000000001.1"; transcript_id "ENST00000000001.1"; gene_type "protein_coding"; gene_name "GENEA"; transcript_type "protein_coding"; exon_number 1; level 2; tag "basic"; tag "Ensembl_canonical";
+chr1	SYN	exon	2000	2100	.	+	.	gene_id "ENSG00000000001.1"; transcript_id "ENST00000000001.1"; gene_type "protein_coding"; gene_name "GENEA"; transcript_type "protein_coding"; exon_number 2; level 2; tag "basic"; tag "Ensembl_canonical";
+chr1	SYN	exon	4800	5000	.	+	.	gene_id "ENSG00000000001.1"; transcript_id "ENST00000000001.1"; gene_type "protein_coding"; gene_name "GENEA"; transcript_type "protein_coding"; exon_number 3; level 2; tag "basic"; tag "Ensembl_canonical";
+chr1	SYN	UTR	1000	1050	.	+	.	gene_id "ENSG00000000001.1"; transcript_id "ENST00000000001.1"; gene_type "protein_coding"; gene_name "GENEA"; transcript_type "protein_coding"; exon_number 1; level 2; tag "basic"; tag "Ensembl_canonical";
+chr1	SYN	UTR	4900	5000	.	+	.	gene_id "ENSG00000000001.1"; transcript_id "ENST00000000001.1"; gene_type "protein_coding"; gene_name "GENEA"; transcript_type "protein_coding"; exon_number 3; level 2; tag "basic"; tag "Ensembl_canonical";
+chr1	SYN	gene	20000	30000	.	-	.	gene_id "ENSG00000000002.1"; gene_type "protein_coding"; gene_name "GENEB"; level 2; tag "basic";
+chr1	SYN	transcript	20000	30000	.	-	.	gene_id "ENSG00000000002.1"; transcript_id "ENST00000000002.1"; gene_type "protein_coding"; gene_name "GENEB"; transcript_type "protein_coding"; level 2; tag "basic"; tag "Ensembl_canonical";
+chr1	SYN	exon	29500	30000	.	-	.	gene_id "ENSG00000000002.1"; transcript_id "ENST00000000002.1"; gene_type "protein_coding"; gene_name "GENEB"; transcript_type "protein_coding"; exon_number 1; level 2; tag "basic"; tag "Ensembl_canonical";
+chr1	SYN	exon	20000	20500	.	-	.	gene_id "ENSG00000000002.1"; transcript_id "ENST00000000002.1"; gene_type "protein_coding"; gene_name "GENEB"; transcript_type "protein_coding"; exon_number 2; level 2; tag "basic"; tag "Ensembl_canonical";
+chr1	SYN	UTR	20000	20200	.	-	.	gene_id "ENSG00000000002.1"; transcript_id "ENST00000000002.1"; gene_type "protein_coding"; gene_name "GENEB"; transcript_type "protein_coding"; exon_number 2; level 2; tag "basic"; tag "Ensembl_canonical";
+chr2	SYN	gene	5000	6000	.	+	.	gene_id "ENSG00000000003.1"; gene_type "lncRNA"; gene_name "GENEC"; level 2; tag "basic";
+chr2	SYN	transcript	5000	6000	.	+	.	gene_id "ENSG00000000003.1"; transcript_id "ENST00000000003.1"; gene_type "lncRNA"; gene_name "GENEC"; transcript_type "lncRNA"; level 2; tag "basic"; tag "Ensembl_canonical";
+chr2	SYN	exon	5000	6000	.	+	.	gene_id "ENSG00000000003.1"; transcript_id "ENST00000000003.1"; gene_type "lncRNA"; gene_name "GENEC"; transcript_type "lncRNA"; exon_number 1; level 2; tag "basic"; tag "Ensembl_canonical";
+chr1_KI270706v1_random	SYN	gene	1	100	.	+	.	gene_id "ENSG00000000009.1"; gene_type "lncRNA"; gene_name "GENEZ"; level 2; tag "basic";

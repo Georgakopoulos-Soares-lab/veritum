@@ -1,0 +1,6 @@
+# Model of the summary pipeline: summarizer, revision round and verifier.
+# claude-sonnet-5-5 is the frozen system's model (prompts v4, tags v1.0-frozen .. v1.0.2-frozen)
+# and stays the default. A Gemini model (gemini-4-carbon, used in the post hoc summary-model
+# robustness check) can be named here or per run (`veritum arms resummarize --model`); the prompts
+# are the same word for word and only the API plumbing differs (summary/gemini_caller.py).
+model: claude-sonnet-5-5

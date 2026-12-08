@@ -1,0 +1,114 @@
+# S4 evaluation set (briefs/s4-evaluation-set.md; code: src/veritum/benchmarks/, docs/benchmark.md).
+# Built from the pinned raw files by benchmark code only (never the collector or its tools).
+seed: 20261122
+
+snapshots:
+  civic_pinned: nightly-2026-11-07
+  civic_pinned_date: "2026-11-07"
+  # label-only nightlies (downloaded 2026-11-19 and 2026-11-21); never served by the tools
+  civic_label_only: {nightly: "2026-11-19", nightly-2026-11-21: "2026-11-21"}
+  clinvar_pinned: "20261101"
+  clinvar_pinned_date: "2026-11-01"
+  clinvar_label_only: {current: "2026-11-15"}
+
+# Target counts (adjusted to availability; the build reports the actual numbers). Strata are
+# exclusive and filled in this order (rarest first), one variant per tumor.
+strata:
+  mainly_germline: 30
+  therapy_evidence: 60
+  hotspot_or_known_oncogenic: 60
+  inframe_indel: 40
+  truncating_tsg: 50
+  missense_vus: 60
+  pcawg_noncoding_splice: 30
+max_per_gene_per_stratum: 4
+pilot_size: 20
+dev_size: 20
+
+# Pilot-slice requirements (checked and reported).
+pilot_requirements:
+  resistance_cases: 3
+  mainly_germline: 3
+  fda_pairs: 2
+
+# PCAWG noncoding / splice classes (MAF Variant_Classification) and their targets.
+pcawg_classes:
+  splice: [Splice_Site]
+  promoter_utr: ["5'Flank", "5'UTR", "3'UTR"]
+pcawg_split: {splice: 15, promoter_utr: 15}
+
+# Variant classes (MAF Variant_Classification).
+truncating: [Nonsense_Mutation, Frame_Shift_Del, Frame_Shift_Ins, Splice_Site]
+inframe: [In_Frame_Del, In_Frame_Ins]
+missense: [Missense_Mutation]
+
+# Cancer types: OncoTree code per TCGA study; PCAWG histology -> [collector input code, OncoTree].
+oncotree:
+  tcga:
+    ACC: ACC
+    BLCA: BLCA
+    BRCA: BRCA
+    CESC: CESC
+    CHOL: CHOL
+    COAD: COAD
+    DLBC: DLBCLNOS
+    ESCA: ESCA
+    GBM: GBM
+    HNSC: HNSC
+    KICH: CHRCC
+    KIRC: CCRCC
+    KIRP: PRCC
+    LAML: AML
+    LGG: LGGNOS
+    LIHC: HCC
+    LUAD: LUAD
+    LUSC: LUSC
+    MESO: PLMESO
+    OV: HGSOC
+    PAAD: PAAD
+    PCPG: PHC
+    PRAD: PRAD
+    READ: READ
+    SARC: SARCNOS
+    SKCM: SKCM
+    STAD: STAD
+    TGCT: NSGCT
+    THCA: THPA
+    THYM: THYM
+    UCEC: UCEC
+    UCS: UCS
+    UVM: UM
+  pcawg:
+    Lymph-BNHL: [DLBC, MBN]
+    Lymph-CLL: [CLLSLL, CLLSLL]
+    Ovary-AdenoCA: [OV, OVT]
+    Panc-AdenoCA: [PAAD, PAAD]
+    Liver-HCC: [LIHC, HCC]
+    Kidney-RCC: [KIRC, RCC]
+    Biliary-AdenoCA: [CHOL, CHOL]
+
+# v4 (S8): a gene-level mention after one of these words does not cover the listed changes
+# (independent matcher; the same hand-reviewed rule as the tool's configs/fda_labels.yaml:
+# afatinib is indicated for "non-resistant EGFR mutations" and its label names T790M as
+# resistant; C797S is the osimertinib-resistance mutation).
+fda_qualifier_exclusions:
+  non-resistant: {EGFR: [T790M, C797S]}
+
+# Gene aliases of the independent FDA label matcher (benchmarks/fda.py), upper case.
+fda_aliases:
+  HER2: [ERBB2]
+  RAS: [KRAS, NRAS]
+  K-RAS: [KRAS]
+  KRAS: [KRAS]
+  N-RAS: [NRAS]
+  C-KIT: [KIT]
+  BRCA: [BRCA1, BRCA2]
+  FLT3-ITD: [FLT3]
+
+# Contamination probe (Part F): prepared only, no API call in S4.
+contamination:
+  model: claude-sonnet-5-5
+  max_tokens: 16000
+  chars_per_token: 3.5        # conservative local estimate (no token-count API call in S4)
+  output_typical: 800
+  output_high: 2500

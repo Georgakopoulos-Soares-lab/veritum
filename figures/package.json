@@ -1,0 +1,14 @@
+{
+  "name": "veritum-manuscript-figures",
+  "private": true,
+  "description": "Node tools for rendering the VERITUM example report (manuscript Figure 5).",
+  "scripts": {
+    "install-browser": "playwright install chromium"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.63.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}

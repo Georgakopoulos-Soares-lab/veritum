@@ -1,0 +1,5 @@
+molecular_profile	molecular_profile_id	disease	doid	phenotypes	therapies	therapy_interaction_type	evidence_type	evidence_direction	evidence_level	significance	evidence_statement	citation_id	source_type	asco_abstract_id	citation	nct_ids	rating	evidence_status	evidence_id	variant_origin	last_review_date	evidence_civic_url	molecular_profile_civic_url	is_flagged
+GENEA M1V	1	Disease D1	1		DrugA,DrugB	Combination	Predictive	Supports	A	Sensitivity/Response	synthetic	123	PubMed		Synthetic et al.		4	accepted	10	Somatic				false
+GENEA M1V AND GENEA G5R	3	Disease D2	2				Prognostic	Supports	C	Poor Outcome	synthetic	124	PubMed		Synthetic et al.		3	accepted	11	Somatic				false
+GENEA M1V	1	Disease D3	3				Diagnostic	Supports	D	Positive	synthetic	125	PubMed		Synthetic et al.		2	submitted	12	Somatic				false
+GENEA G5R	2	Disease D4	4				Predictive	Supports	B	Resistance	synthetic	126	PubMed		Synthetic et al.		3	accepted	13	Somatic				false

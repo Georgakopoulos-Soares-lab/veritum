@@ -1,0 +1,8 @@
+##fileformat=VCFv4.1
+##fileDate=2026-11-01
+##source=synthetic test fixture (not real ClinVar data)
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+11	101	1001	A	G	.	.	ALLELEID=1;CLNDN=Disease_A|not_provided;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNSIG=Pathogenic;GENEINFO=GENEA:1;MC=SO:0001583|missense_variant;ORIGIN=1;CLNVC=single_nucleotide_variant
+11	110	1002	CAG	C	.	.	CLNDN=Disease_B;CLNREVSTAT=criteria_provided,_single_submitter;CLNSIG=Uncertain_significance;GENEINFO=GENEA:1;CLNVC=Deletion
+11	120	1003	T	TCC	.	.	CLNDN=not_specified;CLNREVSTAT=reviewed_by_expert_panel;CLNSIG=Benign;GENEINFO=GENEA:1;CLNVC=Insertion
+12	900	1004	T	G	.	.	ONC=Oncogenic;ONCREVSTAT=criteria_provided,_single_submitter;ONCDN=Cancer_X;SCI=Tier_I_-_Strong;SCIREVSTAT=criteria_provided,_single_submitter;SCIDN=Cancer_X;GENEINFO=GENEB:2;CLNVC=single_nucleotide_variant

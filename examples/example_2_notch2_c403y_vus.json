@@ -1,0 +1,304 @@
+{
+  "report_id": "VERITUM-EXAMPLE-2-NOTCH2-C403Y-HCC",
+  "schema_version": "1.2.0",
+  "query": {
+    "chrom": "chr1",
+    "pos": 119968133,
+    "ref": "C",
+    "alt": "T",
+    "gene": "NOTCH2",
+    "protein_change": "C403Y"
+  },
+  "variant": {
+    "chrom": "chr1",
+    "pos": 119968133,
+    "ref": "C",
+    "alt": "T",
+    "build": "GRCh38"
+  },
+  "sample_id": "DO45227",
+  "cancer_type": "HCC",
+  "as_of": null,
+  "lines": [
+    {
+      "line_id": "L01",
+      "section": "predicted",
+      "source": "AlphaMissense",
+      "source_record_id": "Q04721:C403Y",
+      "tool_call_id": "tc-s1-examples-eec00bca",
+      "quote": null,
+      "record_date": "2023-09-19",
+      "direction": "supports_oncogenic",
+      "strength": "strong",
+      "cancer_type_match": "any",
+      "text": "AlphaMissense score 0.9989 in NOTCH2 (tumor suppressor): likelihood ratio for oncogenic 328.4 (95% lower bound 43.7), calibrated strength strong.",
+      "therapies": null,
+      "match_level": null
+    }
+  ],
+  "not_covered": [
+    {
+      "source": "Cancer Hotspots v2",
+      "tool_call_id": "tc-s1-examples-e379bd63",
+      "reason": "not_found"
+    },
+    {
+      "source": "ClinVar",
+      "tool_call_id": "tc-s1-examples-258af171",
+      "reason": "not_found"
+    },
+    {
+      "source": "CIViC",
+      "tool_call_id": "tc-s1-examples-3ba84069",
+      "reason": "not_found"
+    }
+  ],
+  "conflicts": [],
+  "summary": [
+    {
+      "sentence_id": "S01",
+      "text": "The only evidence on NOTCH2 C403Y is computational: AlphaMissense calibration rates it strong evidence for oncogenicity.",
+      "cites": [
+        "L01"
+      ],
+      "kind": "finding"
+    }
+  ],
+  "verdicts": [],
+  "tool_calls": [
+    {
+      "id": "tc-s1-examples-e379bd63",
+      "tool": "hotspot_lookup",
+      "tool_version": "hotspot_lookup/1+sha256:7856cb650b7f",
+      "inputs": {
+        "gene": "NOTCH2",
+        "protein_change": "C403Y"
+      },
+      "inputs_hash": "114519a29a0a89051a93ff09575eaf13f29602cd469edacf72c8464d13d02a2f",
+      "outputs": {
+        "cache": {
+          "hit": true,
+          "original_call_id": "tc-btm-DO45227-1121071641-kn-5ddd23e3",
+          "stored_at": "2026-11-21T07:29:30.968412+00:00"
+        },
+        "evidence": [],
+        "gene": "NOTCH2",
+        "protein_change": "C403Y",
+        "reason": "NOTCH2 residue 403 is not among the Cancer Hotspots v2 hotspots",
+        "status": "not_found"
+      },
+      "model_version": null,
+      "started_at": "2026-11-29T15:11:37.881475Z",
+      "finished_at": "2026-11-29T15:11:37.886066Z",
+      "as_of": null,
+      "data_release_date": "2018-12-14",
+      "freezable": "static",
+      "released_after_cutoff": null
+    },
+    {
+      "id": "tc-s1-examples-258af171",
+      "tool": "clinvar_lookup",
+      "tool_version": "clinvar_lookup/1+clinvar:20261101:2026-11-01+sha256:0f0f848b8c23",
+      "inputs": {
+        "variant": {
+          "chrom": "chr1",
+          "pos": 119968133,
+          "ref": "C",
+          "alt": "T",
+          "gene": "NOTCH2",
+          "protein_change": "C403Y"
+        },
+        "as_of": null
+      },
+      "inputs_hash": "43413ffd63d29cbf6c2939cc0506fa34a3b36b967114ba7b17f342fc4d3ff16d",
+      "outputs": {
+        "cache": {
+          "hit": true,
+          "original_call_id": "tc-btm-DO45227-1121071641-kn-3f0a7f2e",
+          "stored_at": "2026-11-21T07:29:30.973921+00:00"
+        },
+        "evidence": [],
+        "query": "chr1:119968133 C>T",
+        "reason": "no ClinVar record with this exact allele in the snapshot",
+        "snapshot": {
+          "date": "2026-11-01",
+          "release": "20261101"
+        },
+        "status": "not_found"
+      },
+      "model_version": null,
+      "started_at": "2026-11-29T15:11:37.886328Z",
+      "finished_at": "2026-11-29T15:11:37.887266Z",
+      "as_of": null,
+      "data_release_date": "2026-11-01",
+      "freezable": "snapshot",
+      "released_after_cutoff": null
+    },
+    {
+      "id": "tc-s1-examples-3ba84069",
+      "tool": "civic_lookup",
+      "tool_version": "civic_lookup/2+civic:nightly-2026-11-07:2026-11-07+sha256:003678a5b64f+sha256:a13b8a033691+sha256:8e8e769829f2",
+      "inputs": {
+        "variant": {
+          "chrom": "chr1",
+          "pos": 119968133,
+          "ref": "C",
+          "alt": "T",
+          "gene": "NOTCH2",
+          "protein_change": "C403Y"
+        },
+        "as_of": null
+      },
+      "inputs_hash": "43413ffd63d29cbf6c2939cc0506fa34a3b36b967114ba7b17f342fc4d3ff16d",
+      "outputs": {
+        "cache": {
+          "hit": true,
+          "original_call_id": "tc-20261123T151157Z-69cf5b-d746f704",
+          "stored_at": "2026-11-23T15:11:59.859816+00:00"
+        },
+        "evidence": [],
+        "query": "chr1:119968133 C>T",
+        "reason": "no CIViC variant at these coordinates, with this gene and protein change, or covering it at codon, exon or class level",
+        "snapshot": {
+          "date": "2026-11-07",
+          "release": "nightly-2026-11-07"
+        },
+        "status": "not_found"
+      },
+      "model_version": null,
+      "started_at": "2026-11-29T15:11:37.887308Z",
+      "finished_at": "2026-11-29T15:11:37.888188Z",
+      "as_of": null,
+      "data_release_date": "2026-11-07",
+      "freezable": "snapshot",
+      "released_after_cutoff": null
+    },
+    {
+      "id": "tc-s1-examples-831bde1c",
+      "tool": "alphamissense_score",
+      "tool_version": "alphamissense_score/1+sha256:0516cfd71c07",
+      "inputs": {
+        "variant": {
+          "chrom": "chr1",
+          "pos": 119968133,
+          "ref": "C",
+          "alt": "T",
+          "gene": "NOTCH2",
+          "protein_change": "C403Y"
+        }
+      },
+      "inputs_hash": "48a4e76c78248aa70e74efc829551c681a40a05cb167cbfa168dbc1b2732115e",
+      "outputs": {
+        "cache": {
+          "hit": true,
+          "original_call_id": "tc-btm-DO45227-1121071641-gf-bc34e3e0",
+          "stored_at": "2026-11-21T07:30:19.177742+00:00"
+        },
+        "class": "pathogenic",
+        "evidence": [
+          {
+            "calibrated_strength": null,
+            "description": "AlphaMissense C403Y (ENST00000256646.7): 0.999, pathogenic",
+            "evidence_type": "predicted",
+            "model_version": "AlphaMissense (Cheng et al. 2023), hg38 file sha256:0516cfd71c07",
+            "source": "AlphaMissense",
+            "source_record_id": "Q04721:C403Y",
+            "tissue": null,
+            "unit": "AlphaMissense pathogenicity (0-1)",
+            "value": 0.9989
+          }
+        ],
+        "protein_variant": "C403Y",
+        "query": "chr1:119968133 C>T",
+        "score": 0.9989,
+        "status": "found",
+        "transcript_id": "ENST00000256646.7",
+        "uniprot_id": "Q04721"
+      },
+      "model_version": "AlphaMissense (Cheng et al. 2023), hg38 file sha256:0516cfd71c07",
+      "started_at": "2026-11-29T15:11:37.888210Z",
+      "finished_at": "2026-11-29T15:11:37.889421Z",
+      "as_of": null,
+      "data_release_date": "2023-09-19",
+      "freezable": "model",
+      "released_after_cutoff": null
+    },
+    {
+      "id": "tc-s1-examples-eec00bca",
+      "tool": "score_calibration",
+      "tool_version": "score_calibration/3+sha256:f826b5d70dc4",
+      "inputs": {
+        "model": "alphamissense",
+        "score": 0.9989,
+        "gene": "NOTCH2",
+        "variant": {
+          "chrom": "chr1",
+          "pos": 119968133,
+          "ref": "C",
+          "alt": "T",
+          "gene": "NOTCH2",
+          "protein_change": "C403Y"
+        }
+      },
+      "inputs_hash": "feb0ed5e94ff59fbc16605c8243151cf15dd7389602ee93199f09468aa2cd186",
+      "outputs": {
+        "cache": {
+          "hit": true,
+          "original_call_id": "tc-bts-DO45227-1121092217-sg-2541e884",
+          "stored_at": "2026-11-21T09:40:39.604509+00:00"
+        },
+        "calibrated_probability": {
+          "lower": 0.1173202614379085,
+          "note": "P(oncogenic) at the training prior (share of positives among the training labels of this stratum); it is not the probability that this variant is oncogenic in this tumour and must not be shown as a probability in a report. Use the likelihood ratio and strength.",
+          "training_negatives": 11167,
+          "training_positives": 34,
+          "training_prior": 0.003035443263994286,
+          "value": 0.5
+        },
+        "calibrated_range": [
+          0.0219,
+          0.9999
+        ],
+        "calibration": {
+          "artefact_sha256": "f826b5d70dc4",
+          "key": "alphamissense/with_gnomad",
+          "scope": "missense SNVs on the canonical transcript (AlphaMissense pathogenicity), by gene role"
+        },
+        "consequence": "missense",
+        "evidence": [
+          {
+            "calibrated_strength": "strong",
+            "description": "AlphaMissense 0.9989 in NOTCH2 (tumour suppressor): likelihood ratio for oncogenic 328.44 (95% lower bound 43.65); strength strong [calibration v0, labels as of 2025-01-06]",
+            "evidence_type": "predicted",
+            "model_version": "calibration v0 (isotonic by stratum; artefact sha256:f826b5d70dc4; labels clinvar:20250106:2025-01-06, civic:01-Jan-2025:2025-01-01, gnomAD v4.1) on alphamissense",
+            "source": "computed",
+            "source_record_id": "calibration_v0:alphamissense/with_gnomad:tumour_suppressor",
+            "tissue": null,
+            "unit": "likelihood ratio for oncogenic, 95% lower bound",
+            "value": 43.65434370712372
+          }
+        ],
+        "gene": "NOTCH2",
+        "intogen_role": "LoF",
+        "likelihood_ratio": 328.44117647058823,
+        "likelihood_ratio_lower": 43.65434370712372,
+        "model": "alphamissense",
+        "role": "tumour_suppressor",
+        "score": 0.9989,
+        "status": "found",
+        "stratum": "tumour_suppressor",
+        "strength": "strong",
+        "variant": "chr1:119968133 C>T"
+      },
+      "model_version": "calibration v0 (isotonic by stratum; artefact sha256:f826b5d70dc4; labels clinvar:20250106:2025-01-06, civic:01-Jan-2025:2025-01-01, gnomAD v4.1) on alphamissense",
+      "started_at": "2026-11-29T15:11:37.909126Z",
+      "finished_at": "2026-11-29T15:11:37.910374Z",
+      "as_of": null,
+      "data_release_date": "2025-01-06",
+      "freezable": "model",
+      "released_after_cutoff": null
+    }
+  ],
+  "models": [],
+  "created_at": "2026-11-29T15:11:37.910711Z"
+}
